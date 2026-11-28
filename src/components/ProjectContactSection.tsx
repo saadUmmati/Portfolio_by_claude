@@ -71,9 +71,9 @@ export default function ProjectContactSection() {
           <div className="flex items-center justify-between border-b border-border bg-surface-2 px-4 py-2.5">
             <div className="flex items-center gap-3">
               <span className="flex gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full border border-ink" />
-                <span className="h-2.5 w-2.5 rounded-full border border-ink" />
-                <span className="h-2.5 w-2.5 rounded-full border border-ink" />
+                <span className="h-2.5 w-2.5 rounded-full border border-line" />
+                <span className="h-2.5 w-2.5 rounded-full border border-line" />
+                <span className="h-2.5 w-2.5 rounded-full border border-line" />
               </span>
               <span className="font-mono text-xs text-muted">new_message.tsx</span>
             </div>

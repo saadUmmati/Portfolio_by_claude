@@ -11,7 +11,7 @@ const PORTRAIT: "mono" | "tritone" | "original" = "original";
 export default function About() {
   const [intro, focus] = site.about.body.split("\n\n");
   return (
-    <section id="about" className="scroll-mt-24 border-t border-ink py-20 md:py-32">
+    <section id="about" className="scroll-mt-24 py-20 md:py-32">
       <div className="container-page">
         <p className="mb-8 flex items-center gap-3 font-mono text-label uppercase">
           <span>02</span>
@@ -24,8 +24,8 @@ export default function About() {
           <div className="md:col-span-4">
             <div className="md:sticky md:top-28">
               <div className="relative mx-auto aspect-[928/1126] w-full max-w-sm md:mx-0">
-                <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 bg-accent" />
-                <div className="relative h-full overflow-hidden border border-ink bg-bg">
+                <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-3xl bg-accent" />
+                <div className="relative h-full overflow-hidden rounded-3xl bg-bg">
                   <Image
                     src="/images/profile-photo.jpg"
                     alt={`${site.name}, ${site.title}`}
@@ -35,7 +35,7 @@ export default function About() {
                     className={`object-cover ${PORTRAIT === "mono" ? "grayscale" : ""}`}
                     style={PORTRAIT === "tritone" ? { filter: "url(#tritone)" } : undefined}
                   />
-                  <p className="absolute bottom-0 left-0 border-t border-r border-ink bg-bg px-4 py-2 font-mono text-label uppercase">
+                  <p className="absolute bottom-0 left-0 rounded-tr-2xl bg-bg px-4 py-2 font-mono text-label uppercase">
                     {site.title}
                   </p>
                 </div>
@@ -64,7 +64,7 @@ export default function About() {
               <p className="text-body mt-10 max-w-2xl">{intro}</p>
             </Reveal>
 
-            <ul className="mt-14 grid border-t border-ink sm:grid-cols-2 [&>li]:border-b [&>li]:border-ink">
+            <ul className="mt-14 grid border-t border-line sm:grid-cols-2 [&>li]:border-b [&>li]:border-line">
               {site.about.specialties.map((s, i) => (
                 <li key={s} className="flex gap-4 py-4 sm:pr-6">
                   <span className="font-mono text-label pt-0.5">{String(i + 1).padStart(2, "0")}</span>
@@ -81,18 +81,18 @@ export default function About() {
                 href={`https://wa.me/${site.whatsapp}`}
                 target="_blank"
                 rel="noreferrer"
-                className="cursor-hover border border-ink px-6 py-3 text-sm font-medium"
+                className="cursor-hover border border-line px-6 py-3 text-sm font-medium"
               >
                 Hire Now
               </a>
-              <Link href="/resume" target="_blank" className="cursor-hover border border-ink px-6 py-3 text-sm font-medium">
+              <Link href="/resume" target="_blank" className="cursor-hover border border-line px-6 py-3 text-sm font-medium">
                 View Resume
               </Link>
               <a
                 href={site.socials.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="cursor-hover border border-ink px-6 py-3 text-sm font-medium"
+                className="cursor-hover border border-line px-6 py-3 text-sm font-medium"
               >
                 Connect on LinkedIn
               </a>

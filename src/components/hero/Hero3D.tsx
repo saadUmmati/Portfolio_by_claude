@@ -79,7 +79,7 @@ export default function Hero3D() {
       if (!capable || !root.current) return;
       ScrollTrigger.create({
         trigger: root.current,
-        start: "top 72px",
+        start: "top top",
         end: "+=250%",
         pin: true,
         scrub: true,
@@ -98,7 +98,7 @@ export default function Hero3D() {
     <section
       ref={root}
       aria-label="Introduction"
-      className={`${display.className} relative h-[calc(100svh-72px)] min-h-[600px] w-full overflow-hidden bg-black text-paper`}
+      className={`${display.className} relative h-svh min-h-[640px] w-full overflow-hidden bg-black text-paper`}
     >
       <HeroPoster className="absolute inset-0 h-full w-full" />
 
@@ -113,9 +113,7 @@ export default function Hero3D() {
         </div>
       )}
 
-      <div className="pointer-events-none absolute inset-4 border border-paper" />
-
-      <div ref={text} className="absolute inset-x-6 top-[6vh] md:inset-x-12">
+      <div ref={text} className="absolute inset-x-6 top-[16vh] md:inset-x-12">
         <p className="mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs tracking-[0.08em] uppercase">
           <span className="inline-block h-2.5 w-2.5 bg-accent" />
           {site.availability}
@@ -138,10 +136,10 @@ export default function Hero3D() {
         </div>
       </div>
 
-      <p className="absolute bottom-4 left-4 border border-paper bg-black px-4 py-2.5 font-mono text-xs tracking-[0.08em] uppercase">
+      <p className="absolute bottom-4 left-4 glass rounded-full px-4 py-2.5 font-mono text-xs tracking-[0.08em] uppercase">
         Scroll &#8595;
       </p>
-      <p className="absolute right-4 bottom-4 border border-paper bg-black px-4 py-2.5 font-mono text-xs tracking-[0.08em] uppercase">
+      <p className="absolute right-4 bottom-4 glass rounded-full px-4 py-2.5 font-mono text-xs tracking-[0.08em] uppercase">
         {debug ? <span ref={fpsEl}>-- fps</span> : site.location}
       </p>
 

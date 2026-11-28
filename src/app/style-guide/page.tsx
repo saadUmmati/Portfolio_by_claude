@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 const H = ({ children, id }: { children: React.ReactNode; id: string }) => (
-  <h2 id={id} className="mb-8 flex items-center gap-4 border-t border-ink pt-10 font-mono text-label uppercase">
+  <h2 id={id} className="mb-8 flex items-center gap-4 border-t border-line pt-10 font-mono text-label uppercase">
     <span className="h-2.5 w-2.5 bg-accent" />
     {children}
   </h2>
@@ -34,7 +34,7 @@ const TYPE = [
 export default function StyleGuide() {
   return (
     <main className="bg-bg text-ink">
-      <header className="glass sticky top-0 z-50 border-b border-ink">
+      <header className="glass sticky top-0 z-50 border-b border-line">
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 md:px-10">
           <Link href="/" className="text-xl font-extrabold" style={{ fontVariationSettings: "'wdth' 125" }}>SAAD</Link>
           <Link href="/" className="font-mono text-xs tracking-[0.08em] uppercase underline underline-offset-4">Back to home</Link>
@@ -51,7 +51,7 @@ export default function StyleGuide() {
 
         <nav aria-label="Sections" className="mt-10 flex flex-wrap gap-3 font-mono text-label uppercase">
           {["colors", "typography", "buttons", "forms", "rich-text", "cards", "surfaces", "motion", "spacing"].map((s) => (
-            <a key={s} href={`#${s}`} className="border border-ink px-3 py-1.5 hover:bg-accent hover:text-on-accent">{s.replace("-", " ")}</a>
+            <a key={s} href={`#${s}`} className="border border-line px-3 py-1.5 hover:bg-accent hover:text-on-accent">{s.replace("-", " ")}</a>
           ))}
         </nav>
 
@@ -60,18 +60,18 @@ export default function StyleGuide() {
           <p className="text-body mb-8 max-w-2xl">Only three hues exist: black <code>#000000</code>, slate <code>#e2e8f0</code> and violet <code>#8b5cf6</code>. Roles swap between themes.</p>
           <div className="grid gap-6 md:grid-cols-2">
             {(["light", "dark"] as const).map((t) => (
-              <div key={t} className={`${t} border border-ink bg-bg text-ink`}>
-                <p className="border-b border-ink px-5 py-3 font-mono text-label uppercase">{t} theme</p>
+              <div key={t} className={`${t} border border-line bg-bg text-ink`}>
+                <p className="border-b border-line px-5 py-3 font-mono text-label uppercase">{t} theme</p>
                 <div className="grid grid-cols-2 sm:grid-cols-3">
                   {SWATCHES.map((s) => (
-                    <div key={s.name} className="border-r border-b border-ink">
-                      <div className={`h-20 border-b border-ink ${s.name === "bg" ? "bg-bg" : s.name === "ink" ? "bg-ink" : s.name === "accent" ? "bg-accent" : s.name === "accent-text" ? "bg-accent-text" : "bg-on-accent"}`} />
+                    <div key={s.name} className="border-r border-b border-line">
+                      <div className={`h-20 border-b border-line ${s.name === "bg" ? "bg-bg" : s.name === "ink" ? "bg-ink" : s.name === "accent" ? "bg-accent" : s.name === "accent-text" ? "bg-accent-text" : "bg-on-accent"}`} />
                       <p className="px-3 pt-2 font-mono text-[11px] uppercase">{s.name}</p>
                       <p className="px-3 pb-3 text-xs">{s.note}</p>
                     </div>
                   ))}
-                  <div className="glass border-r border-b border-ink">
-                    <div className="h-20 border-b border-ink" />
+                  <div className="glass border-r border-b border-line">
+                    <div className="h-20 border-b border-line" />
                     <p className="px-3 pt-2 font-mono text-[11px] uppercase">glass</p>
                     <p className="px-3 pb-3 text-xs">frosted bars</p>
                   </div>
@@ -85,7 +85,7 @@ export default function StyleGuide() {
         <section className="mt-20">
           <H id="typography">Typography</H>
           <p className="text-body mb-10 max-w-2xl">Archivo (variable: weight 100-900, width 62-125) for everything, JetBrains Mono for labels. Headlines are short; paragraphs stay in sentence case.</p>
-          <div className="divide-y divide-ink border-y border-ink">
+          <div className="divide-y divide-line border-y border-line">
             {TYPE.map(([name, cls, use]) => (
               <div key={name} className="grid gap-3 py-6 md:grid-cols-[14rem_1fr] md:items-baseline">
                 <div>
@@ -120,9 +120,9 @@ export default function StyleGuide() {
           <H id="buttons">Buttons</H>
           <div className="flex flex-wrap items-center gap-4">
             <span className="bg-accent px-6 py-3.5 font-mono text-xs tracking-[0.08em] text-on-accent uppercase">Primary</span>
-            <span className="border border-ink px-6 py-3.5 font-mono text-xs tracking-[0.08em] uppercase">Secondary</span>
+            <span className="border border-line px-6 py-3.5 font-mono text-xs tracking-[0.08em] uppercase">Secondary</span>
             <span className="font-mono text-label uppercase underline underline-offset-4">Text link</span>
-            <span className="glass inline-flex items-center gap-6 rounded-full border border-ink py-2 pr-2 pl-6">
+            <span className="glass inline-flex items-center gap-6 rounded-full border border-line py-2 pr-2 pl-6">
               Got an AI product in mind?
               <span className="rounded-full bg-accent px-5 py-3 font-mono text-xs tracking-[0.08em] text-on-accent uppercase">Start a project</span>
             </span>
@@ -134,11 +134,11 @@ export default function StyleGuide() {
         <section className="mt-20">
           <H id="forms">Forms</H>
           <form className="grid max-w-3xl gap-5 md:grid-cols-2" aria-label="Form samples">
-            <label className="block"><span className="mb-2 block font-mono text-label uppercase">Your name</span><input className="w-full border border-ink bg-transparent px-4 py-3 outline-none focus:border-accent" placeholder="Jane Doe" /></label>
-            <label className="block"><span className="mb-2 block font-mono text-label uppercase">Email</span><input type="email" className="w-full border border-ink bg-transparent px-4 py-3 outline-none focus:border-accent" placeholder="jane@company.com" /></label>
+            <label className="block"><span className="mb-2 block font-mono text-label uppercase">Your name</span><input className="w-full border border-line bg-transparent px-4 py-3 outline-none focus:border-accent" placeholder="Jane Doe" /></label>
+            <label className="block"><span className="mb-2 block font-mono text-label uppercase">Email</span><input type="email" className="w-full border border-line bg-transparent px-4 py-3 outline-none focus:border-accent" placeholder="jane@company.com" /></label>
             <label className="block md:col-span-2"><span className="mb-2 block font-mono text-label uppercase">Project type</span>
-              <select className="w-full border border-ink bg-bg px-4 py-3 outline-none focus:border-accent"><option>New app</option><option>Consulting</option><option>Hiring</option></select></label>
-            <label className="block md:col-span-2"><span className="mb-2 block font-mono text-label uppercase">Message</span><textarea rows={4} className="w-full border border-ink bg-transparent px-4 py-3 outline-none focus:border-accent" placeholder="Tell me what you are building" /></label>
+              <select className="w-full border border-line bg-bg px-4 py-3 outline-none focus:border-accent"><option>New app</option><option>Consulting</option><option>Hiring</option></select></label>
+            <label className="block md:col-span-2"><span className="mb-2 block font-mono text-label uppercase">Message</span><textarea rows={4} className="w-full border border-line bg-transparent px-4 py-3 outline-none focus:border-accent" placeholder="Tell me what you are building" /></label>
             <label className="flex items-center gap-3 text-sm"><input type="checkbox" className="h-4 w-4 accent-[#8b5cf6]" /> Send me a copy</label>
           </form>
         </section>
@@ -164,11 +164,11 @@ export default function StyleGuide() {
         <section className="mt-20">
           <H id="cards">Cards and rows</H>
           <div className="grid gap-6 md:grid-cols-3">
-            <div className="border border-ink p-6"><p className="font-mono text-label uppercase">Stat</p><p className="mt-4 text-5xl leading-none font-extrabold" style={{ fontVariationSettings: "'wdth' 112" }}>12K+</p><p className="mt-3 font-mono text-label uppercase">LinkedIn followers</p></div>
+            <div className="border border-line p-6"><p className="font-mono text-label uppercase">Stat</p><p className="mt-4 text-5xl leading-none font-extrabold" style={{ fontVariationSettings: "'wdth' 112" }}>12K+</p><p className="mt-3 font-mono text-label uppercase">LinkedIn followers</p></div>
             <div className="bg-accent p-6 text-on-accent"><p className="font-mono text-label uppercase">Stat (highlight)</p><p className="mt-4 text-5xl leading-none font-extrabold" style={{ fontVariationSettings: "'wdth' 112" }}>4.96</p><p className="mt-3 font-mono text-label uppercase">Average rating</p></div>
-            <div className="border border-ink p-6"><p className="font-mono text-label uppercase">Tags</p><ul className="mt-4 flex flex-wrap gap-2">{["ONNX", "Kotlin", "CLIP"].map((t) => (<li key={t} className="border border-ink px-2.5 py-1 font-mono text-[11px] uppercase">{t}</li>))}</ul></div>
+            <div className="border border-line p-6"><p className="font-mono text-label uppercase">Tags</p><ul className="mt-4 flex flex-wrap gap-2">{["ONNX", "Kotlin", "CLIP"].map((t) => (<li key={t} className="rounded-full bg-line px-3 py-1 font-mono text-[11px] uppercase">{t}</li>))}</ul></div>
           </div>
-          <div className="mt-6 border-y border-ink">
+          <div className="mt-6 border-y border-line">
             <div className="flex items-center justify-between px-6 py-7"><span className="text-3xl font-bold" style={{ fontVariationSettings: "'wdth' 108" }}>Project row</span><span>→</span></div>
             <div className="flex items-center justify-between bg-accent px-6 py-7 text-on-accent"><span className="text-3xl font-bold" style={{ fontVariationSettings: "'wdth' 108" }}>Project row (hover)</span><span>→</span></div>
           </div>
@@ -177,9 +177,9 @@ export default function StyleGuide() {
         <section className="mt-20">
           <H id="surfaces">Surfaces</H>
           <div className="grid gap-6 md:grid-cols-3">
-            <div className="border border-ink p-6"><p className="font-mono text-label uppercase">Solid + hairline</p><p className="text-body mt-3">Default panel: transparent, 1px ink border.</p></div>
-            <div className="glass border border-ink p-6"><p className="font-mono text-label uppercase">Glass</p><p className="text-body mt-3">Navbar, pill and ask bar: tinted and blurred so text stays readable over the 3D scene.</p></div>
-            <div className="border border-ink p-6"><p className="font-mono text-label uppercase">Film grain</p><p className="text-body mt-3">A faint noise layer sits over the whole page. Flat colour only.</p></div>
+            <div className="border border-line p-6"><p className="font-mono text-label uppercase">Solid + hairline</p><p className="text-body mt-3">Default panel: transparent, 1px ink border.</p></div>
+            <div className="glass border border-line p-6"><p className="font-mono text-label uppercase">Glass</p><p className="text-body mt-3">Navbar, pill and ask bar: tinted and blurred so text stays readable over the 3D scene.</p></div>
+            <div className="border border-line p-6"><p className="font-mono text-label uppercase">Film grain</p><p className="text-body mt-3">A faint noise layer sits over the whole page. Flat colour only.</p></div>
           </div>
         </section>
 
@@ -187,7 +187,7 @@ export default function StyleGuide() {
           <H id="motion">Motion</H>
           <div className="grid gap-6 md:grid-cols-4">
             {[["Easings", Object.entries(ease)], ["Durations (s)", Object.entries(dur)], ["Distances (px)", Object.entries(dist)], ["Stagger (s)", Object.entries(stagger)]].map(([title, rows]) => (
-              <div key={title as string} className="border border-ink p-5">
+              <div key={title as string} className="border border-line p-5">
                 <p className="font-mono text-label uppercase">{title as string}</p>
                 <ul className="mt-4 space-y-2 font-mono text-xs">
                   {(rows as [string, string | number][]).map(([k, v]) => (<li key={k} className="flex justify-between gap-3"><span>{k}</span><span>{v}</span></li>))}

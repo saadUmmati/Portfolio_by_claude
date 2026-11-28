@@ -23,7 +23,7 @@ export default function FloatingCta() {
 
   return (
     <div
-      className={`glass fixed bottom-5 left-1/2 z-[70] flex -translate-x-1/2 items-center gap-4 rounded-full border border-ink py-2 pr-2 pl-5 whitespace-nowrap transition-all duration-300 sm:gap-8 sm:pl-7 ${
+      className={`glass fixed bottom-5 left-1/2 z-[70] flex -translate-x-1/2 items-center gap-4 rounded-full py-2 pr-2 pl-5 whitespace-nowrap transition-all duration-300 sm:gap-8 sm:pl-7 ${
         hide ? "pointer-events-none translate-y-5 opacity-0" : ""
       }`}
     >

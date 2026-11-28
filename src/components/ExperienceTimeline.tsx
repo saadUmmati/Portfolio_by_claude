@@ -36,7 +36,7 @@ export default function ExperienceTimeline() {
   );
 
   return (
-    <section id="experience" className="scroll-mt-28 border-t border-ink py-20 md:py-32">
+    <section id="experience" className="scroll-mt-28 py-20 md:py-32">
       <div className="container-page">
         <SectionHeader
           index="07"
@@ -52,7 +52,7 @@ export default function ExperienceTimeline() {
               onClick={() => setFilter(f)}
               aria-pressed={filter === f}
               className={`cursor-hover border px-4 py-2 font-mono text-label uppercase transition-colors ${
-                filter === f ? "border-accent bg-accent text-on-accent" : "border-ink hover:bg-ink hover:text-bg"
+                filter === f ? "border-accent bg-accent text-on-accent" : "border-line hover:bg-ink hover:text-bg"
               }`}
             >
               {f}
@@ -74,12 +74,12 @@ export default function ExperienceTimeline() {
                   <span className="block h-[13px] w-[13px] bg-accent" />
                 </div>
 
-                <div className="ml-5 border border-ink bg-bg p-6 md:p-8">
+                <div className="ml-5 rounded-3xl bg-line p-6 md:p-8">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="flex items-center gap-4">
                       {item.logoSrc ? (
                         <div
-                          className={`flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden border border-ink p-1.5 ${
+                          className={`flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden border border-line p-1.5 ${
                             item.logoBg === "dark" ? "bg-black" : "bg-paper"
                           }`}
                         >
@@ -117,7 +117,7 @@ export default function ExperienceTimeline() {
                     <div data-lenis-prevent className="mt-6 flex gap-3 overflow-x-auto [scrollbar-width:none]">
                       {item.gallery.map((g) =>
                         g.src ? (
-                          <div key={g.label} className="group relative h-24 w-40 shrink-0 overflow-hidden border border-ink">
+                          <div key={g.label} className="group relative h-24 w-40 shrink-0 overflow-hidden rounded-xl">
                             <Image quality={90}
                               src={g.src}
                               alt={g.label}
@@ -129,7 +129,7 @@ export default function ExperienceTimeline() {
                         ) : (
                           <div
                             key={g.label}
-                            className="flex h-24 w-40 shrink-0 items-center justify-center border border-ink px-2 text-center font-mono text-[11px] uppercase"
+                            className="flex h-24 w-40 shrink-0 items-center justify-center border border-line px-2 text-center font-mono text-[11px] uppercase"
                           >
                             {g.label}
                           </div>
@@ -140,7 +140,7 @@ export default function ExperienceTimeline() {
 
                   <ul className="mt-6 flex flex-wrap gap-2">
                     {item.tags.map((t) => (
-                      <li key={t} className="border border-ink px-2.5 py-1 font-mono text-[11px] uppercase">
+                      <li key={t} className="rounded-full bg-line px-3 py-1 font-mono text-[11px] uppercase">
                         {t}
                       </li>
                     ))}

@@ -49,12 +49,12 @@ export default function DesignPage() {
 
             <div className="flex flex-wrap items-center gap-4">
               <button className="bg-accent text-on-accent px-6 py-3 font-medium">Primary</button>
-              <button className="border border-ink px-6 py-3 font-medium">Secondary</button>
+              <button className="border border-line px-6 py-3 font-medium">Secondary</button>
               <a href="#" className="text-accent-text underline underline-offset-4">Text link</a>
               <span className="outline-accent px-3 py-2 outline-2 outline-offset-2">Focus ring</span>
             </div>
 
-            <div className="flex gap-0 border border-ink">
+            <div className="flex gap-0 border border-line">
               {[["bg", t.bg], ["ink", t.ink], ["accent", t.accent]].map(([n, hex]) => (
                 <div key={n} className="flex-1 p-4" style={{ background: hex, color: n === "ink" ? t.bg : t.ink }}>
                   <p className="font-mono text-label uppercase">{n}</p>
@@ -65,7 +65,7 @@ export default function DesignPage() {
 
             <table className="w-full border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-ink font-mono text-label uppercase">
+                <tr className="border-b border-line font-mono text-label uppercase">
                   <th className="py-2 pr-2">Pair</th><th className="py-2 pr-2">Ratio</th><th className="py-2">Need</th>
                 </tr>
               </thead>
@@ -73,7 +73,7 @@ export default function DesignPage() {
                 {rows.map(([label, fg, bg, min]) => {
                   const r = ratio(fg, bg);
                   return (
-                    <tr key={label} className="border-b border-ink">
+                    <tr key={label} className="border-b border-line">
                       <td className="py-2 pr-2">{label}</td>
                       <td className="py-2 pr-2 font-mono">{r.toFixed(2)}:1</td>
                       <td className="py-2 font-mono">{r >= min ? "PASS" : "FAIL"} ({min}:1)</td>

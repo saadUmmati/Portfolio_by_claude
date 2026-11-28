@@ -14,6 +14,7 @@
   --accent-text: #000000;  /* small accent text: violet on #e2e8f0 is only 3.43:1 */
   --on-accent: #000000;    /* label colour on violet fills (4.96:1 in both themes) */
   --glass: rgb(226 232 240 / 0.62); /* frosted bars (navbar, pill, ask bar) */
+  --line: rgb(0 0 0 / 0.12);        /* soft dividers and filled surfaces */
 }
 
 /* ---- Dark theme ---- */
@@ -24,6 +25,7 @@
   --accent-text: #8b5cf6;  /* violet on black is 4.96:1 -> fine for body text */
   --on-accent: #000000;
   --glass: rgb(0 0 0 / 0.55);
+  --line: rgb(226 232 240 / 0.12);
 }
 
 /* ---- LEGACY ALIASES: keep the old components compiling during the rebuild.
@@ -52,6 +54,7 @@
   --color-accent: var(--accent);
   --color-accent-text: var(--accent-text);
   --color-on-accent: var(--on-accent);
+  --color-line: var(--line);
   /* fixed (non-themed) palette colours: bg-black, bg-paper, text-paper */
   --color-black: #000000;
   --color-paper: #e2e8f0;

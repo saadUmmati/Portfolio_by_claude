@@ -6,14 +6,14 @@ import { display } from "@/components/hero/fonts";
 export default function Stats() {
   const last = site.stats.length - 1;
   return (
-    <section aria-label="Key numbers" className="border-t border-ink">
+    <section aria-label="Key numbers" className="">
       <div className="container-page">
-        <div className="grid grid-cols-2 border-ink sm:grid-cols-3 lg:grid-cols-5 [&>*]:border-b [&>*]:border-l [&>*]:border-ink lg:border-r">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
           {site.stats.map((s, i) => (
             <Reveal
               key={s.label}
               delay={i * 80}
-              className={i === last ? "bg-accent text-on-accent" : ""}
+              className={i === last ? "rounded-2xl bg-accent text-on-accent" : ""}
             >
               <div className="px-5 py-8 md:px-7 md:py-12">
                 <div className={`${display.className} text-[clamp(1.7rem,2.9vw,2.9rem)] leading-none font-medium tabular-nums`}>

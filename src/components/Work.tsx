@@ -44,7 +44,7 @@ export default function Work() {
   const preview = projects[active];
 
   return (
-    <section ref={root} id="work" className="scroll-mt-20 border-t border-ink pt-20 md:pt-28">
+    <section ref={root} id="work" className="scroll-mt-20 pt-20 md:pt-28">
       <div className="container-page flex items-end justify-between gap-8 pb-10 md:pb-14">
         <SectionHeader index="01" label="Selected work" title="Things I’ve built" />
         <Link href="/projects" className="cursor-hover hidden shrink-0 font-mono text-label uppercase underline underline-offset-4 md:block">
@@ -54,7 +54,7 @@ export default function Work() {
 
       <ul>
         {projects.map((p, i) => (
-          <li key={p.slug} className="border-t border-ink last:border-b">
+          <li key={p.slug} className="border-t border-line last:border-b">
             <Link
               href={`/projects/${p.slug}`}
               onMouseEnter={desktop ? () => show(i) : undefined}
@@ -76,7 +76,7 @@ export default function Work() {
               </span>
 
               {!desktop && p.image && (
-                <span className="relative mt-5 block aspect-[16/10] w-full overflow-hidden border border-ink">
+                <span className="relative mt-5 block aspect-[16/10] w-full overflow-hidden rounded-2xl">
                   <Image quality={90} src={p.image} alt={`Screenshot of ${p.title}`} fill sizes="100vw" className="object-cover" />
                 </span>
               )}
@@ -86,7 +86,7 @@ export default function Work() {
       </ul>
 
       {desktop && (
-        <div ref={card} aria-hidden="true" className="pointer-events-none fixed top-0 left-0 z-[80] h-[238px] w-[380px] overflow-hidden border border-ink bg-bg">
+        <div ref={card} aria-hidden="true" className="pointer-events-none fixed top-0 left-0 z-[80] h-[238px] w-[380px] overflow-hidden rounded-2xl bg-bg">
           {preview.image ? (
             <Image quality={90} key={preview.slug} src={preview.image} alt="" fill sizes="380px" className="object-cover" />
           ) : (

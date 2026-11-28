@@ -1,0 +1,2 @@
+src/components/TechMarquee.tsx
+src/components/TestimonialsMarquee.tsx

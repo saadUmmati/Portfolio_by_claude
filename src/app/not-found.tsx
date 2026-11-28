@@ -8,64 +8,72 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const ROWS = 4;
-const line = "404 NOT FOUND / ".repeat(6);
+const LINKS = [
+  { href: "/projects", label: "Projects" },
+  { href: "/services", label: "Services" },
+  { href: "/blog", label: "Journal" },
+  { href: "/resume", label: "Resume" },
+];
 
-// 404: giant sliding "404 NOT FOUND" rows behind a cut-out of you, with one way home.
+// A calm 404: a clear message, three ways forward, and your portrait on a violet panel.
 export default function NotFound() {
   return (
-    <main className="relative flex min-h-svh flex-col overflow-hidden bg-black text-paper">
-      <header className="relative z-20 flex items-center justify-between px-5 py-5 md:px-10">
-        <Link href="/" className="text-xl font-extrabold tracking-wide" style={{ fontVariationSettings: "'wdth' 125" }}>
+    <main className="relative min-h-svh overflow-hidden bg-black text-paper">
+      <header className="mx-auto flex max-w-[1280px] items-center justify-between px-6 py-6 md:px-10">
+        <Link href="/" className="text-lg font-extrabold tracking-wide" style={{ fontVariationSettings: "'wdth' 125" }}>
           SAAD
         </Link>
-        <nav aria-label="Helpful links" className="flex gap-6 font-mono text-xs tracking-[0.08em] uppercase">
-          <Link href="/#work">Work</Link>
-          <Link href="/services">Services</Link>
-          <Link href="/#contact">Contact</Link>
-        </nav>
+        <Link href="/#contact" className="glass rounded-full px-5 py-2.5 font-mono text-xs tracking-[0.06em] uppercase">
+          Contact
+        </Link>
       </header>
 
-      <div aria-hidden="true" className="absolute inset-0 z-0 flex flex-col justify-center gap-1 select-none md:gap-3">
-        {Array.from({ length: ROWS }).map((_, i) => (
-          <div key={i} className="overflow-hidden whitespace-nowrap">
-            <div className={`flex w-max ${i % 2 ? "nf-right" : "nf-left"}`}>
-              {[0, 1].map((c) => (
-                <span
-                  key={c}
-                  className={`px-2 text-[clamp(3rem,12vw,10rem)] leading-[0.95] font-black ${
-                    i % 2 ? "text-transparent [-webkit-text-stroke:1.5px_var(--paper)]" : "text-paper"
-                  }`}
-                  style={{ fontVariationSettings: "'wdth' 110" }}
-                >
-                  {line}
-                </span>
-              ))}
-            </div>
+      <div className="mx-auto grid max-w-[1280px] items-center gap-12 px-6 pt-6 pb-20 md:min-h-[calc(100svh-6rem)] md:grid-cols-12 md:px-10 md:pb-0">
+        <div className="md:col-span-7">
+          <p className="font-mono text-label uppercase">Error 404</p>
+          <h1 className="mt-6 text-[clamp(2.6rem,6.6vw,5.75rem)] leading-[0.98] font-black tracking-tight" style={{ fontVariationSettings: "'wdth' 100" }}>
+            This page took a different route.
+          </h1>
+          <p className="text-body mt-6 max-w-lg">
+            The page you’re looking for doesn’t exist or has moved. Here’s where to go next.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link href="/" className="rounded-full bg-accent px-7 py-3.5 font-mono text-xs tracking-[0.08em] text-on-accent uppercase">
+              Back to home
+            </Link>
+            <Link href="/#work" className="rounded-full bg-line px-7 py-3.5 font-mono text-xs tracking-[0.08em] uppercase transition-colors hover:bg-paper hover:text-black">
+              See my work
+            </Link>
           </div>
-        ))}
-      </div>
+          <ul className="mt-12 flex flex-wrap gap-x-6 gap-y-2 font-mono text-label uppercase">
+            {LINKS.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="underline underline-offset-4 hover:text-accent-text">{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center">
-        <Image
-          src="/images/saad-cutout.webp"
-          alt={`${site.name}, looking unimpressed that this page does not exist`}
-          width={928}
-          height={1126}
-          priority
-          quality={95}
-          sizes="(min-width: 768px) 560px, 80vw"
-          className="h-[min(74svh,760px)] w-auto object-contain"
-        />
-      </div>
-
-      <div className="relative z-20 mt-auto flex justify-center pb-8 md:pb-10">
-        <Link
-          href="/"
-          className="glass rounded-full border border-paper px-8 py-4 font-mono text-xs tracking-[0.1em] uppercase transition-colors hover:bg-accent hover:text-on-accent"
-        >
-          Back to home
-        </Link>
+        <div className="md:col-span-5">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[26rem] overflow-hidden rounded-3xl bg-accent md:ml-auto">
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-[8%] text-center text-[clamp(7rem,20vw,14rem)] leading-none font-black text-black/15 select-none"
+              style={{ fontVariationSettings: "'wdth' 125" }}
+            >
+              404
+            </span>
+            <Image
+              src="/images/saad-cutout.webp"
+              alt={`${site.name}`}
+              fill
+              priority
+              quality={95}
+              sizes="(min-width: 768px) 416px, 90vw"
+              className="object-contain object-bottom"
+            />
+          </div>
+        </div>
       </div>
     </main>
   );

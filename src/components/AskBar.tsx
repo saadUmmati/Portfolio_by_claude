@@ -13,7 +13,7 @@ const CHIPS = ["On-device AI projects", "What can you build for me?", "Show your
 export default function AskBar() {
   const [q, setQ] = useState("");
   return (
-    <div className="glass w-full max-w-3xl border border-paper">
+    <div className="glass w-full max-w-3xl rounded-3xl">
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -30,7 +30,7 @@ export default function AskBar() {
           placeholder="Ask anything about my work…"
           className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-paper md:text-lg"
         />
-        <button type="submit" className="cursor-hover bg-accent px-5 py-3 font-mono text-xs tracking-[0.08em] text-on-accent uppercase">
+        <button type="submit" className="cursor-hover rounded-full bg-accent px-5 py-3 font-mono text-xs tracking-[0.08em] text-on-accent uppercase">
           Ask &#8629;
         </button>
       </form>
@@ -40,7 +40,7 @@ export default function AskBar() {
             key={c}
             type="button"
             onClick={() => openChat(c)}
-            className="cursor-hover border border-paper px-3 py-1.5 font-mono text-[11px] tracking-[0.06em] uppercase transition-colors hover:border-accent hover:bg-accent hover:text-on-accent"
+            className="cursor-hover rounded-full bg-paper/10 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.06em] uppercase transition-colors hover:bg-accent hover:text-on-accent"
           >
             {c}
           </button>

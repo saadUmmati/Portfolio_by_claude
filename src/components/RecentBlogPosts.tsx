@@ -8,7 +8,7 @@ export default function RecentBlogPosts() {
   const recent = blogPosts.slice(0, 3);
 
   return (
-    <section className="border-t border-ink py-20 md:py-32">
+    <section className=" py-20 md:py-32">
       <div className="container-page">
         <div className="flex items-end justify-between gap-8">
           <SectionHeader
@@ -22,14 +22,14 @@ export default function RecentBlogPosts() {
           </Link>
         </div>
 
-        <div className="mt-14 grid border-ink md:grid-cols-3 md:border-r [&>*]:border-b [&>*]:border-l [&>*]:border-ink">
+        <div className="mt-14 grid gap-5 md:grid-cols-3">
           {recent.map((post, i) => (
             <Reveal key={post.slug} delay={i * 100} className="h-full">
               <Link
                 href={`/blog/${post.slug}`}
-                className="cursor-hover group flex h-full flex-col transition-colors hover:bg-accent hover:text-on-accent"
+                className="cursor-hover group flex h-full flex-col overflow-hidden rounded-3xl bg-line transition-colors hover:bg-accent hover:text-on-accent"
               >
-                <div className="h-36 w-full overflow-hidden border-b border-ink">
+                <div className="h-36 w-full overflow-hidden">
                   <BlogHeaderArt slug={post.slug} className="h-full w-full" />
                 </div>
                 <div className="flex flex-1 flex-col p-6">

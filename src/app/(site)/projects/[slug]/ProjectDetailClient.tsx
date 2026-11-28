@@ -135,9 +135,9 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
         </p>
         <div data-lenis-prevent className="mt-4 overflow-x-auto rounded-2xl border border-border bg-surface p-5">
           <div className="mb-3 flex items-center gap-2 text-xs text-muted">
-            <span className="h-2.5 w-2.5 rounded-full border border-ink" />
-            <span className="h-2.5 w-2.5 rounded-full border border-ink" />
-            <span className="h-2.5 w-2.5 rounded-full border border-ink" />
+            <span className="h-2.5 w-2.5 rounded-full border border-line" />
+            <span className="h-2.5 w-2.5 rounded-full border border-line" />
+            <span className="h-2.5 w-2.5 rounded-full border border-line" />
             <span className="ml-2 font-mono">{project.codeSnippet.language}</span>
           </div>
           <pre className="font-mono text-[13px] leading-relaxed text-foreground/90">

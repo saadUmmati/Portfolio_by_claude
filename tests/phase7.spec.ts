@@ -20,10 +20,11 @@ test.describe("desktop", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
   test.beforeEach(async ({ page }) => { await page.addInitScript(skipLoader); });
 
-  test("404 page: status, rows, your cut-out and a way home", async ({ page }) => {
+  test("404 page: status, message, your portrait and a way home", async ({ page }) => {
     const res = await page.goto(`${BASE}/this-page-does-not-exist`);
     expect(res?.status()).toBe(404);
-    await expect(page.getByText("404 NOT FOUND").first()).toBeAttached();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("different route");
+    await expect(page.getByText("Error 404")).toBeVisible();
     await expect(page.getByRole("img", { name: /Ahmed/ })).toBeVisible();
     await expect(page.getByRole("link", { name: "Back to home" })).toHaveAttribute("href", "/");
   });
@@ -68,7 +69,7 @@ test.describe("desktop", () => {
 
   test("tools & integrations: the tools panel sits in the right half", async ({ page }) => {
     await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
-    const panel = page.locator("#stack [data-track]").first().locator("xpath=ancestor::div[contains(@class,'border')][1]");
+    const panel = page.locator("#stack [data-track]").first().locator("xpath=ancestor::div[contains(@class,'rounded-3xl')][1]");
     await panel.scrollIntoViewIfNeeded();
     const box = (await panel.boundingBox())!;
     expect(box.x + box.width / 2).toBeGreaterThan(720);

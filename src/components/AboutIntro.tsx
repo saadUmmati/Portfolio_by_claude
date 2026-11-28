@@ -27,7 +27,7 @@ export default function AboutIntro() {
           <span className="transition-colors duration-300 group-hover:text-accent-text group-focus-visible:text-accent-text">{p.text}</span>
           <span
             aria-hidden="true"
-            className="relative inline-block h-[0.82em] w-[1.1em] overflow-hidden border border-ink transition-[width,transform] duration-[600ms] ease-[cubic-bezier(.7,0,.2,1)] group-hover:w-[3.1em] group-hover:-rotate-2 group-focus:w-[3.1em] group-focus:-rotate-2 [@media(hover:none)]:w-[2.2em]"
+            className="relative inline-block h-[0.82em] w-[1.1em] overflow-hidden rounded-[0.18em] transition-[width,transform] duration-[600ms] ease-[cubic-bezier(.7,0,.2,1)] group-hover:w-[3.1em] group-hover:-rotate-2 group-focus:w-[3.1em] group-focus:-rotate-2 [@media(hover:none)]:w-[2.2em]"
           >
             <Image src={p.img} alt={p.alt} fill sizes="320px" quality={90} className="object-cover transition-transform duration-[600ms] group-hover:scale-110" />
           </span>

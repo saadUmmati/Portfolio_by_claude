@@ -37,7 +37,7 @@ export default function ServiceRow({ s, index }: { s: ServiceRowData; index: num
   );
 
   return (
-    <div ref={row} className="group relative border-t border-ink">
+    <div ref={row} className="group relative border-t border-line">
       <div className="container-page grid items-center gap-8 py-10 md:min-h-[26rem] md:grid-cols-12 md:py-16">
         <div className="relative z-10 md:col-span-7">
           <p className="font-mono text-label uppercase">/{String(index + 1).padStart(2, "0")}</p>
@@ -47,16 +47,16 @@ export default function ServiceRow({ s, index }: { s: ServiceRowData; index: num
           <p className="text-body mt-5 max-w-xl">{s.blurb}</p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {s.tags.slice(0, 4).map((t) => (
-              <li key={t} className="border border-ink px-2.5 py-1 font-mono text-[11px] uppercase">{t}</li>
+              <li key={t} className="rounded-full bg-line px-3 py-1 font-mono text-[11px] uppercase">{t}</li>
             ))}
           </ul>
-          <Link href={`/services/${s.slug}`} className="cursor-hover mt-8 inline-flex items-center gap-3 border border-ink px-6 py-3.5 font-mono text-xs tracking-[0.08em] uppercase transition-colors hover:bg-accent hover:text-on-accent">
+          <Link href={`/services/${s.slug}`} className="cursor-hover mt-8 inline-flex items-center gap-3 rounded-full bg-line px-6 py-3.5 font-mono text-xs tracking-[0.08em] uppercase transition-colors hover:bg-accent hover:text-on-accent">
             View service <span aria-hidden="true">&#8599;</span>
           </Link>
         </div>
 
         <div className="md:col-span-5">
-          <div ref={pic} className="relative aspect-[4/3] w-full overflow-hidden border border-ink bg-accent will-change-transform md:ml-auto md:max-w-[34rem]">
+          <div ref={pic} className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-accent will-change-transform md:ml-auto md:max-w-[34rem]">
             {s.image && <Image src={s.image} alt={`${s.title}: example deliverable`} fill sizes="(min-width: 768px) 540px, 100vw" quality={90} className="object-cover" />}
           </div>
         </div>

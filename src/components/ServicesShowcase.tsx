@@ -25,7 +25,7 @@ export default function ServicesShowcase() {
     .map((s) => ({ slug: s.slug, title: s.title.replace(/\s*\(.*\)$/, ""), blurb: s.shortDescription, image: best(s.gallery.find((g) => g.src)?.src), tags: s.tags }));
 
   return (
-    <section id="services" className="scroll-mt-20 border-t border-ink pt-20 md:pt-32">
+    <section id="services" className="scroll-mt-20 pt-20 md:pt-32">
       <div className="container-page grid gap-8 pb-14 md:grid-cols-12 md:pb-20">
         <div className="md:col-span-8">
           <SectionHeader index="03" label="Services" title="I build AI that runs where your users are." />
@@ -37,7 +37,7 @@ export default function ServicesShowcase() {
       {rows.map((s, i) => (
         <ServiceRow key={s.slug} s={s} index={i} />
       ))}
-      <div className="border-t border-ink">
+      <div className="border-t border-line">
         <div className="container-page py-8">
           <Link href="/services" className="cursor-hover font-mono text-label uppercase underline underline-offset-4">
             All {services.length} services &#8594;

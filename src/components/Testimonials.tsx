@@ -61,17 +61,17 @@ export default function Testimonials() {
   );
 
   return (
-    <section ref={root} id="testimonials" className="border-t border-ink py-20 md:py-32">
+    <section ref={root} id="testimonials" className=" py-20 md:py-32">
       <div className="container-page mb-12 flex items-end justify-between gap-8">
         <SectionHeader index="08" label="Testimonials" title="Don’t take my word for it." />
         <div className="flex shrink-0 items-center gap-3">
-          <button onClick={() => api.current?.nudge(420)} aria-label="Previous testimonials" className="cursor-hover border border-ink px-3 py-2 font-mono text-xs">&#8592;</button>
-          <button onClick={() => api.current?.nudge(-420)} aria-label="Next testimonials" className="cursor-hover border border-ink px-3 py-2 font-mono text-xs">&#8594;</button>
+          <button onClick={() => api.current?.nudge(420)} aria-label="Previous testimonials" className="cursor-hover border border-line px-3 py-2 font-mono text-xs">&#8592;</button>
+          <button onClick={() => api.current?.nudge(-420)} aria-label="Next testimonials" className="cursor-hover border border-line px-3 py-2 font-mono text-xs">&#8594;</button>
           <Link href="/testimonials" className="cursor-hover ml-3 hidden font-mono text-label uppercase underline underline-offset-4 md:block">All &#8594;</Link>
         </div>
       </div>
 
-      <div ref={wrap} className="relative cursor-grab overflow-hidden border-y border-ink">
+      <div ref={wrap} className="relative cursor-grab overflow-hidden">
         <div ref={track} className="flex w-max select-none">
           {[0, 1].map((copy) =>
             testimonials.map((t) => {
@@ -80,10 +80,10 @@ export default function Testimonials() {
                 <figure
                   key={`${copy}-${t.name}-${t.platform}`}
                   aria-hidden={copy === 1 || undefined}
-                  className="flex min-h-[30rem] w-[min(86vw,34rem)] shrink-0 flex-col justify-between gap-8 border-r border-ink p-6 transition-colors duration-200 hover:bg-ink hover:text-bg md:p-9"
+                  className="flex min-h-[30rem] w-[min(86vw,34rem)] mr-4 shrink-0 flex-col justify-between gap-8 rounded-3xl bg-line p-6 transition-colors duration-200 hover:bg-ink hover:text-bg md:p-9"
                 >
                   <div className="flex items-start justify-between gap-4">
-                    <span className="flex h-16 w-16 items-center justify-center bg-accent text-xl font-black text-on-accent" aria-hidden="true">{t.initials}</span>
+                    <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-accent text-xl font-black text-on-accent" aria-hidden="true">{t.initials}</span>
                     <span className="flex flex-col items-end gap-2">
                       <span className="flex items-center gap-1.5 font-mono text-label uppercase">
                         {PlatformIcon && <PlatformIcon size={13} />}

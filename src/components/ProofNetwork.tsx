@@ -94,7 +94,7 @@ export default function ProofNetwork() {
   const hoveredNode = allNodes.find((n) => n.id === hovered);
 
   return (
-    <section className="border-t border-ink py-20 md:py-32">
+    <section className=" py-20 md:py-32">
       <div className="container-page">
         <SectionHeader
           index="04"
@@ -108,7 +108,7 @@ export default function ProofNetwork() {
             precision. */}
         <div
           ref={panelRef}
-          className="relative mt-14 hidden h-[640px] w-full overflow-hidden border border-ink bg-bg sm:block"
+          className="relative mt-14 hidden h-[640px] w-full overflow-hidden border border-line bg-bg sm:block"
         >
           {size.width > 0 && (
             <svg className="pointer-events-none absolute inset-0 h-full w-full" width={size.width} height={size.height}>
@@ -203,7 +203,7 @@ export default function ProofNetwork() {
 
               return (
                 <div
-                  className="pointer-events-none absolute isolate z-30 w-56 border border-ink bg-bg p-3 text-xs before:absolute before:inset-0 before:-z-10 before:translate-x-1.5 before:translate-y-1.5 before:bg-accent"
+                  className="pointer-events-none absolute isolate z-30 w-56 border border-line bg-bg p-3 text-xs before:absolute before:inset-0 before:-z-10 before:translate-x-1.5 before:translate-y-1.5 before:bg-accent"
                   style={{ left, top: Math.max(MARGIN, top) }}
                 >
                   <p className="font-semibold" style={{ color: txt(hoveredNode.color) }}>

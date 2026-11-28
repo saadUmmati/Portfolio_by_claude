@@ -57,7 +57,7 @@ export default function MotionLab() {
     <MotionProvider>
       <ScrollProgress />
       <main className="bg-bg text-ink">
-        <section className="flex min-h-screen flex-col justify-between border-b border-ink p-8 md:p-12">
+        <section className="flex min-h-screen flex-col justify-between border-b border-line p-8 md:p-12">
           <Status />
           <SplitReveal as="h1" className="text-display max-w-5xl font-semibold">
             Motion foundation. One engine, one spec.
@@ -68,7 +68,7 @@ export default function MotionLab() {
         <section className="mx-auto grid max-w-5xl gap-6 p-8 md:grid-cols-3 md:p-12">
           {Array.from({ length: 9 }).map((_, i) => (
             <Reveal key={i} delay={(i % 3) * 100}>
-              <div data-testid="card" className="border border-ink p-6">
+              <div data-testid="card" className="border border-line p-6">
                 <p className="font-mono text-label uppercase">Reveal {String(i + 1).padStart(2, "0")}</p>
                 <p className="text-body mt-4">Fades and lifts once, using the shared easing and duration.</p>
               </div>
@@ -78,7 +78,7 @@ export default function MotionLab() {
 
         <Pinned />
 
-        <section className="flex min-h-[70vh] items-center border-t border-ink p-8 md:p-12">
+        <section className="flex min-h-[70vh] items-center p-8 md:p-12">
           <SplitReveal as="h2" className="text-h1 max-w-4xl font-semibold">
             If you can read this, the scroll engine and the triggers stayed in sync.
           </SplitReveal>
