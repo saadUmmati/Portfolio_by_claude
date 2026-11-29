@@ -52,7 +52,7 @@ export default function ProjectContactSection() {
                 href={c.href}
                 target={c.href.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
-                className="flex items-center gap-3 rounded-2xl border border-border bg-surface p-4 transition-colors hover:border-accent/60"
+                className="flex items-center gap-3 rounded-3xl bg-line p-4 transition-colors duration-500 hover:bg-accent/15"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent-text">
                   <c.Icon size={16} />
@@ -67,7 +67,7 @@ export default function ProjectContactSection() {
         </div>
 
         {/* Code-editor styled message form */}
-        <div className="overflow-hidden rounded-2xl border border-border bg-surface">
+        <div className="overflow-hidden rounded-3xl bg-line">
           <div className="flex items-center justify-between border-b border-border bg-surface-2 px-4 py-2.5">
             <div className="flex items-center gap-3">
               <span className="flex gap-1.5">
@@ -97,7 +97,7 @@ export default function ProjectContactSection() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Jane Doe"
-                className="mt-1.5 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm outline-none focus:border-accent"
+                className="mt-1.5 w-full rounded-lg border border-transparent bg-line px-3 py-2.5 text-sm outline-none focus:border-accent"
               />
             </div>
             <div>
@@ -108,7 +108,7 @@ export default function ProjectContactSection() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="jane@company.com"
-                className="mt-1.5 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm outline-none focus:border-accent"
+                className="mt-1.5 w-full rounded-lg border border-transparent bg-line px-3 py-2.5 text-sm outline-none focus:border-accent"
               />
             </div>
             <div>
@@ -123,7 +123,7 @@ export default function ProjectContactSection() {
                 onChange={(e) => setDetails(e.target.value)}
                 placeholder="What would you like to build or automate?"
                 rows={5}
-                className="mt-1.5 w-full resize-none rounded-lg border border-border bg-background px-3 py-2.5 text-sm outline-none focus:border-accent"
+                className="mt-1.5 w-full resize-none rounded-lg border border-transparent bg-line px-3 py-2.5 text-sm outline-none focus:border-accent"
               />
             </div>
             <button

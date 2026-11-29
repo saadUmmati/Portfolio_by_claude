@@ -27,7 +27,7 @@ export default function ProjectsPage() {
           <Reveal key={p.slug} delay={(i % 3) * 80}>
             <Link
               href={`/projects/${p.slug}`}
-              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors hover:border-accent/60"
+              className="group flex h-full flex-col overflow-hidden rounded-3xl bg-line transition-colors duration-500 hover:bg-accent/15"
             >
               <div className="relative h-44 w-full overflow-hidden bg-surface-2">
                 {p.image ? (
@@ -68,7 +68,7 @@ export default function ProjectsPage() {
         ))}
       </div>
 
-      <div className="mt-12 rounded-2xl border border-border bg-surface p-6 text-center">
+      <div className="mt-12 rounded-3xl bg-line p-6 text-center">
         <p className="text-sm text-muted">
           More projects and experiments live on GitHub.
         </p>

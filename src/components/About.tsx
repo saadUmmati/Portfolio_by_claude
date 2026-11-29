@@ -74,25 +74,25 @@ export default function About() {
             </ul>
 
             <div className="mt-12 flex flex-wrap gap-4">
-              <Link href="/services" className="cursor-hover bg-accent px-6 py-3 text-sm font-medium text-on-accent">
+              <Link href="/services" className="cursor-hover rounded-full bg-accent px-6 py-3 text-sm font-medium text-on-accent">
                 View Services
               </Link>
               <a
                 href={`https://wa.me/${site.whatsapp}`}
                 target="_blank"
                 rel="noreferrer"
-                className="cursor-hover border border-line px-6 py-3 text-sm font-medium"
+                className="cursor-hover rounded-full bg-line px-6 py-3 text-sm font-medium"
               >
                 Hire Now
               </a>
-              <Link href="/resume" target="_blank" className="cursor-hover border border-line px-6 py-3 text-sm font-medium">
+              <Link href="/resume" target="_blank" className="cursor-hover rounded-full bg-line px-6 py-3 text-sm font-medium">
                 View Resume
               </Link>
               <a
                 href={site.socials.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="cursor-hover border border-line px-6 py-3 text-sm font-medium"
+                className="cursor-hover rounded-full bg-line px-6 py-3 text-sm font-medium"
               >
                 Connect on LinkedIn
               </a>

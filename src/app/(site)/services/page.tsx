@@ -28,10 +28,10 @@ export default function ServicesPage() {
           <button
             key={c}
             onClick={() => setCategory(c)}
-            className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
+            className={`rounded-full px-4 py-1.5 text-sm transition-colors duration-500 ${
               category === c
-                ? "border-accent bg-accent text-on-accent"
-                : "border-border text-muted hover:bg-surface"
+                ? "bg-accent text-on-accent"
+                : "bg-line text-muted hover:bg-accent/15"
             }`}
           >
             {c}
@@ -46,7 +46,7 @@ export default function ServicesPage() {
           <Reveal key={s.slug} delay={(i % 3) * 80}>
             <Link
               href={`/services/${s.slug}`}
-              className="flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-accent/60"
+              className="flex h-full flex-col rounded-3xl bg-line p-6 transition-colors duration-500 hover:bg-accent/15"
             >
               {s.gallery[0]?.src ? (
                 <div className="relative h-32 overflow-hidden rounded-xl bg-surface-2">

@@ -54,7 +54,7 @@ export default function SchedulePage() {
             <Reveal key={m.slug} delay={i * 60}>
               <Link
                 href={`/schedule/${m.slug}`}
-                className="cursor-hover group flex h-full flex-col rounded-2xl border border-accent/20 bg-surface p-6 transition-all hover:-translate-y-0.5 hover:border-accent/60"
+                className="cursor-hover group flex h-full flex-col rounded-3xl bg-line p-6 transition-all hover:-translate-y-0.5 hover:border-accent/60"
               >
                 <span className="flex w-fit items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1 text-xs text-muted">
                   <Clock size={11} />

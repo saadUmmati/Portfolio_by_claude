@@ -9,7 +9,7 @@ const best = (src: string) => {
   return png !== src && fs.existsSync(path.join(process.cwd(), "public", png)) ? png : src;
 };
 
-const PHRASES = [
+const ROWS = [
   { text: `Hey, I’m ${site.name.split(" ")[1] ?? site.name}!`, img: "/images/profile-image.jpg", alt: "Portrait" },
   { text: "AI engineer", img: best("/images/projects/clipgallery-hero.jpg"), alt: "ClipGallery on-device AI app" },
   { text: "On-device AI", img: best("/images/projects/ar-measurement-hero.jpg"), alt: "AR measurement app" },
@@ -17,22 +17,34 @@ const PHRASES = [
   { text: "Automation", img: best("/images/gallery/customer-support-automation.jpg"), alt: "Support automation flow" },
 ];
 
-/* Big statement where each phrase carries a small picture. Hover (or tap / keyboard focus) a phrase
-   and its picture swells open while the line makes room. */
+const EASE = "ease-[cubic-bezier(.65,0,.35,1)]";
+
+/* Stacked headline rows. Hover (or tap / focus) a row: it fills like a bar, and its picture opens at the
+   left, growing in width AND height while the text slides over to make room. Slow and smooth on purpose. */
 export default function AboutIntro() {
   return (
-    <h2 className="flex flex-wrap items-center gap-x-[0.35em] gap-y-[0.2em] text-[clamp(2rem,6.4vw,6rem)] leading-[1.02] font-black tracking-tight uppercase" style={{ fontVariationSettings: "'wdth' 100" }}>
-      {PHRASES.map((p) => (
-        <span key={p.text} tabIndex={0} className="cursor-hover group inline-flex items-center gap-[0.3em] outline-none">
-          <span className="transition-colors duration-300 group-hover:text-accent-text group-focus-visible:text-accent-text">{p.text}</span>
-          <span
-            aria-hidden="true"
-            className="relative inline-block h-[0.82em] w-[1.1em] overflow-hidden rounded-[0.18em] transition-[width,transform] duration-[600ms] ease-[cubic-bezier(.7,0,.2,1)] group-hover:w-[3.1em] group-hover:-rotate-2 group-focus:w-[3.1em] group-focus:-rotate-2 [@media(hover:none)]:w-[2.2em]"
+    <ul className="border-t border-line">
+      {ROWS.map((r) => (
+        <li key={r.text} className="border-b border-line">
+          <div
+            tabIndex={0}
+            className={`cursor-hover group relative block outline-none transition-colors duration-700 ${EASE} hover:bg-ink hover:text-bg focus-visible:bg-ink focus-visible:text-bg`}
           >
-            <Image src={p.img} alt={p.alt} fill sizes="320px" quality={90} className="object-cover transition-transform duration-[600ms] group-hover:scale-110" />
-          </span>
-        </span>
+            <span
+              aria-hidden="true"
+              className={`absolute top-1/2 left-0 z-20 block h-0 w-0 -translate-y-1/2 overflow-hidden rounded-md transition-[width,height] duration-700 ${EASE} group-hover:h-40 group-hover:w-32 group-focus-visible:h-40 group-focus-visible:w-32 md:group-hover:h-52 md:group-hover:w-40 md:group-focus-visible:h-52 md:group-focus-visible:w-40 [@media(hover:none)]:h-[4.25rem] [@media(hover:none)]:w-14`}
+            >
+              <Image src={r.img} alt={r.alt} fill sizes="200px" quality={90} className="object-cover" />
+            </span>
+            <span
+              className={`block py-4 pl-0 text-[clamp(2.1rem,6.6vw,6.25rem)] leading-none font-black tracking-tight uppercase transition-[padding] duration-700 ${EASE} group-hover:pl-36 group-focus-visible:pl-36 md:py-6 md:group-hover:pl-48 md:group-focus-visible:pl-48 [@media(hover:none)]:pl-[4.5rem]`}
+              style={{ fontVariationSettings: "'wdth' 100" }}
+            >
+              {r.text}
+            </span>
+          </div>
+        </li>
       ))}
-    </h2>
+    </ul>
   );
 }

@@ -147,7 +147,7 @@ export default function ServiceDetailClient({ service }: { service: Service }) {
         </div>
 
         {/* Sidebar */}
-        <div className="h-fit rounded-2xl border border-border bg-surface p-6">
+        <div className="h-fit rounded-3xl bg-line p-6">
           <p className="text-xs text-muted">Pricing</p>
           <p className="mt-1 text-2xl font-semibold">Custom Quote</p>
           <p className="mt-1 text-sm text-muted">

@@ -22,13 +22,13 @@ export default async function ResumePage() {
         className="h-full w-full border-0"
       />
       <div className="absolute top-4 right-4 flex gap-2 font-mono text-xs tracking-[0.08em] uppercase">
-        <a href={url} target="_blank" rel="noreferrer" className="border border-paper bg-black px-4 py-2.5 text-paper">
+        <a href={url} target="_blank" rel="noreferrer" className="glass rounded-full px-4 py-2.5 text-paper">
           Open PDF
         </a>
-        <a href={url} download className="border border-paper bg-black px-4 py-2.5 text-paper">
+        <a href={url} download className="glass rounded-full px-4 py-2.5 text-paper">
           Download
         </a>
-        <Link href="/" className="bg-accent px-4 py-2.5 text-on-accent">
+        <Link href="/" className="rounded-full bg-accent px-4 py-2.5 text-on-accent">
           Close
         </Link>
       </div>

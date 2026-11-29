@@ -143,7 +143,7 @@ export default function Contact({ resumeUrl }: { resumeUrl: string }) {
           </div>
 
           {/* AI Outreach Helper */}
-          <div className="mt-8 rounded-2xl border border-border bg-surface p-6">
+          <div className="mt-8 rounded-3xl bg-line p-6">
             <p className="flex items-center gap-2 text-xs font-semibold tracking-widest text-accent-text uppercase">
               <Sparkles size={13} /> AI Outreach Helper
             </p>
@@ -157,13 +157,13 @@ export default function Contact({ resumeUrl }: { resumeUrl: string }) {
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
                 placeholder="Company name"
-                className="cursor-hover rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm outline-none focus:border-accent"
+                className="cursor-hover rounded-xl border border-transparent bg-line px-3.5 py-2.5 text-sm outline-none focus:border-accent"
               />
               <input
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
                 placeholder="Role title (e.g. ML Engineer)"
-                className="cursor-hover rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm outline-none focus:border-accent"
+                className="cursor-hover rounded-xl border border-transparent bg-line px-3.5 py-2.5 text-sm outline-none focus:border-accent"
               />
             </div>
 
@@ -209,7 +209,7 @@ export default function Contact({ resumeUrl }: { resumeUrl: string }) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your name"
-                className="cursor-hover mt-1.5 w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm outline-none focus:border-accent"
+                className="cursor-hover mt-1.5 w-full rounded-xl border border-transparent bg-line px-3.5 py-2.5 text-sm outline-none focus:border-accent"
               />
             </div>
             <div>
@@ -220,7 +220,7 @@ export default function Contact({ resumeUrl }: { resumeUrl: string }) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="cursor-hover mt-1.5 w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm outline-none focus:border-accent"
+                className="cursor-hover mt-1.5 w-full rounded-xl border border-transparent bg-line px-3.5 py-2.5 text-sm outline-none focus:border-accent"
               />
             </div>
             <div>
@@ -252,7 +252,7 @@ export default function Contact({ resumeUrl }: { resumeUrl: string }) {
                         }
                       }}
                       placeholder="e.g. I need a chatbot for my Shopify store"
-                      className="cursor-hover flex-1 rounded-lg border border-border bg-background px-3 py-2 text-xs outline-none focus:border-accent"
+                      className="cursor-hover flex-1 rounded-lg border border-transparent bg-line px-3 py-2 text-xs outline-none focus:border-accent"
                     />
                     <button
                       type="button"
@@ -272,7 +272,7 @@ export default function Contact({ resumeUrl }: { resumeUrl: string }) {
                 onChange={(e) => setMsg(e.target.value)}
                 placeholder="Tell me a bit about your project or idea..."
                 rows={5}
-                className="cursor-hover mt-2 w-full resize-none rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm outline-none focus:border-accent"
+                className="cursor-hover mt-2 w-full resize-none rounded-xl border border-transparent bg-line px-3.5 py-2.5 text-sm outline-none focus:border-accent"
               />
             </div>
             <button

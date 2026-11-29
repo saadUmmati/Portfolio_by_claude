@@ -22,7 +22,7 @@ export default function TestimonialsPage() {
           const PlatformIcon = platformIcons[t.platform];
           return (
             <Reveal key={i} delay={(i % 3) * 80}>
-              <div className="h-full rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-accent/40">
+              <div className="h-full rounded-3xl bg-line p-6 transition-colors duration-500 hover:bg-accent/15">
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5 text-xs text-muted">
                     {PlatformIcon && <PlatformIcon size={13} />}

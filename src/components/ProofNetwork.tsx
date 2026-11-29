@@ -108,7 +108,7 @@ export default function ProofNetwork() {
             precision. */}
         <div
           ref={panelRef}
-          className="relative mt-14 hidden h-[640px] w-full overflow-hidden border border-line bg-bg sm:block"
+          className="relative mt-14 hidden h-[640px] w-full overflow-hidden rounded-3xl bg-line sm:block"
         >
           {size.width > 0 && (
             <svg className="pointer-events-none absolute inset-0 h-full w-full" width={size.width} height={size.height}>

@@ -17,16 +17,13 @@ test.describe("desktop", () => {
     expect(body.length).toBeLessThan(1_000_000); // was ~1.96 MB
   });
 
-  test("work list: hovering a row shows a preview that follows the cursor", async ({ page }) => {
+  test("work: project cards stack (sticky) and open their own page", async ({ page }) => {
     await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
-    const row = page.locator("#work ul a").first();
-    await row.scrollIntoViewIfNeeded();
-    await row.hover();
-    await page.mouse.move(600, 400);
-    await page.waitForTimeout(500);
-    const card = page.locator("#work div[aria-hidden='true']").first();
-    expect(Number(await card.evaluate((el) => getComputedStyle(el).opacity))).toBeGreaterThan(0.9);
-    await expect(row).toHaveAttribute("href", /\/projects\//);
+    const cards = page.locator("#work a[href^='/projects/']");
+    expect(await cards.count()).toBeGreaterThanOrEqual(5);
+    const sticky = await cards.first().locator("xpath=..").evaluate((el) => getComputedStyle(el).position);
+    expect(sticky).toBe("sticky");
+    await expect(cards.first()).toContainText(/View project/);
   });
 
   test("stats count up and show their final values", async ({ page }) => {
@@ -69,7 +66,7 @@ test.describe("phone", () => {
   test("work rows show their image inline and the page never scrolls sideways", async ({ page }) => {
     await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
     await page.waitForTimeout(800);
-    expect(await page.locator("#work ul a img").count()).toBeGreaterThan(0);
+    expect(await page.locator("#work a img").count()).toBeGreaterThan(0);
     expect(await page.locator(".pin-spacer").count()).toBe(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
   });

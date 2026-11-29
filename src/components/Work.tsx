@@ -1,99 +1,73 @@
-"use client";
-
-import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
 import { projects } from "@/data/projects";
 import SectionHeader from "@/components/kit/SectionHeader";
-import { useDesktopMotion } from "@/lib/useDesktopMotion";
-import "@/lib/motion";
 
-/* Selected work as a big-type list. On desktop, hovering a row turns it violet and a preview of the
-   project follows the cursor. On phones every row shows its image inline. Each row opens its own page. */
+const FEATURED = 5; // the rest live on /projects
+
+/* Selected work as big picture cards that STACK: each card sticks near the top as you scroll and the next one
+   slides over it. Title top-left, category top-right, "View project" in the middle of the bottom edge. */
 export default function Work() {
-  const desktop = useDesktopMotion();
-  const root = useRef<HTMLElement>(null);
-  const card = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-
-  const move = useRef<{ x: (v: number) => void; y: (v: number) => void } | null>(null);
-  useGSAP(
-    () => {
-      if (!desktop || !card.current) return;
-      gsap.set(card.current, { xPercent: 0, yPercent: -50, autoAlpha: 0 });
-      move.current = {
-        x: gsap.quickTo(card.current, "x", { duration: 0.45, ease: "power3" }),
-        y: gsap.quickTo(card.current, "y", { duration: 0.45, ease: "power3" }),
-      };
-    },
-    { scope: root, dependencies: [desktop] }
-  );
-
-  const show = (i: number) => {
-    setActive(i);
-    if (card.current) gsap.to(card.current, { autoAlpha: 1, duration: 0.2 });
-  };
-  const hide = () => card.current && gsap.to(card.current, { autoAlpha: 0, duration: 0.2 });
-  const follow = (e: React.MouseEvent) => {
-    move.current?.x(e.clientX + 32);
-    move.current?.y(e.clientY);
-  };
-
-  const preview = projects[active];
+  const list = projects.slice(0, FEATURED);
 
   return (
-    <section ref={root} id="work" className="scroll-mt-20 pt-20 md:pt-28">
-      <div className="container-page flex items-end justify-between gap-8 pb-10 md:pb-14">
+    <section id="work" className="scroll-mt-20 pt-20 md:pt-32">
+      <div className="container-page flex items-end justify-between gap-8 pb-10 md:pb-16">
         <SectionHeader index="01" label="Selected work" title="Things I’ve built" />
         <Link href="/projects" className="cursor-hover hidden shrink-0 font-mono text-label uppercase underline underline-offset-4 md:block">
           All {projects.length} projects &#8594;
         </Link>
       </div>
 
-      <ul>
-        {projects.map((p, i) => (
-          <li key={p.slug} className="border-t border-line last:border-b">
+      <div className="container-page">
+        {list.map((p, i) => (
+          <div key={p.slug} className="sticky pb-5 md:pb-8" style={{ top: `calc(5.25rem + ${i * 0.8}rem)` }}>
             <Link
               href={`/projects/${p.slug}`}
-              onMouseEnter={desktop ? () => show(i) : undefined}
-              onMouseMove={desktop ? follow : undefined}
-              onMouseLeave={desktop ? hide : undefined}
-              className="cursor-hover group block px-5 py-7 transition-colors duration-200 hover:bg-accent hover:text-on-accent md:px-8 md:py-9 lg:px-12"
+              aria-label={`${p.title}: view project`}
+              className="cursor-hover group relative block h-[min(72svh,660px)] min-h-[420px] overflow-hidden rounded-[1.75rem] bg-line md:rounded-[2.25rem]"
             >
-              <span className="grid items-center gap-x-6 md:grid-cols-[4rem_1fr_18rem_3rem]">
-                <span className="hidden font-mono text-label uppercase md:block">{String(i + 1).padStart(2, "0")}</span>
-                <span className="text-[clamp(1.7rem,3.8vw,3.2rem)] leading-[1.05] font-bold" style={{ fontVariationSettings: "'wdth' 108" }}>
+              {p.image && (
+                <Image
+                  src={p.image}
+                  alt={`Screenshot of ${p.title}, a ${p.category.toLowerCase()} project`}
+                  fill
+                  sizes="(min-width: 1024px) 1180px, 100vw"
+                  quality={92}
+                  priority={i === 0}
+                  className="object-cover transition-transform duration-[1600ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.05]"
+                />
+              )}
+              <span aria-hidden="true" className="absolute inset-0 bg-black/35 transition-colors duration-700 group-hover:bg-black/15" />
+
+              <span className="absolute inset-x-5 top-5 flex items-start justify-between gap-4 md:inset-x-9 md:top-8">
+                <span className="text-[clamp(2rem,6vw,5.5rem)] leading-[0.95] font-black tracking-tight text-paper uppercase" style={{ fontVariationSettings: "'wdth' 100" }}>
                   {p.title}
                 </span>
-                <span className="mt-3 block font-mono text-label uppercase md:mt-0">
-                  {p.category}
-                  <br />
-                  {p.tags.slice(0, 4).join(" / ")}
+                <span className="hidden shrink-0 text-right font-mono text-label text-paper uppercase md:block">
+                  {String(i + 1).padStart(2, "0")} / {p.category}
                 </span>
-                <span className="hidden text-3xl md:block md:text-right">&#8594;</span>
               </span>
 
-              {!desktop && p.image && (
-                <span className="relative mt-5 block aspect-[16/10] w-full overflow-hidden rounded-2xl">
-                  <Image quality={90} src={p.image} alt={`Screenshot of ${p.title}`} fill sizes="100vw" className="object-cover" />
-                </span>
-              )}
-            </Link>
-          </li>
-        ))}
-      </ul>
+              <span className="absolute bottom-5 left-5 hidden gap-2 md:flex">
+                {p.tags.slice(0, 3).map((t) => (
+                  <span key={t} className="glass rounded-full px-3 py-1 font-mono text-[11px] text-paper uppercase">{t}</span>
+                ))}
+              </span>
 
-      {desktop && (
-        <div ref={card} aria-hidden="true" className="pointer-events-none fixed top-0 left-0 z-[80] h-[238px] w-[380px] overflow-hidden rounded-2xl bg-bg">
-          {preview.image ? (
-            <Image quality={90} key={preview.slug} src={preview.image} alt="" fill sizes="380px" className="object-cover" />
-          ) : (
-            <span className="flex h-full items-center justify-center bg-accent p-6 text-center text-2xl font-bold text-on-accent">{preview.title}</span>
-          )}
+              <span className="glass absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full px-7 py-3 font-mono text-xs tracking-[0.1em] whitespace-nowrap text-paper uppercase transition-colors duration-700 group-hover:bg-accent group-hover:text-on-accent">
+                View project &#9670;
+              </span>
+            </Link>
+          </div>
+        ))}
+
+        <div className="pt-4 pb-6 md:pb-10">
+          <Link href="/projects" className="cursor-hover glass inline-flex items-center gap-3 rounded-full px-7 py-3.5 font-mono text-xs tracking-[0.1em] uppercase transition-colors duration-500 hover:bg-accent hover:text-on-accent">
+            All {projects.length} projects &#8594;
+          </Link>
         </div>
-      )}
+      </div>
     </section>
   );
 }

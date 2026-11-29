@@ -135,7 +135,7 @@ export default function CustomCursor() {
       <div
         ref={orbRef}
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[9999] rounded-full transition-[width,height,opacity] duration-200 ease-out"
+        className="pointer-events-none fixed top-0 left-0 z-[9999] rounded-full transition-[width,height,opacity] duration-500 ease-out"
         style={{
           background: "var(--accent)",
         }}

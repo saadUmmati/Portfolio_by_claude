@@ -118,7 +118,7 @@ export default function ChatWidget({ autoFocus = true, initialPrompt }: { autoFo
             <button
               key={p}
               onClick={() => sendMessage(p)}
-              className="cursor-hover rounded-full border border-border px-3 py-1.5 text-xs text-muted transition-colors hover:border-accent hover:text-foreground"
+              className="cursor-hover rounded-full bg-line px-3 py-1.5 text-xs text-muted transition-colors hover:border-accent hover:text-foreground"
             >
               {p}
             </button>
@@ -139,7 +139,7 @@ export default function ChatWidget({ autoFocus = true, initialPrompt }: { autoFo
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask a question…"
           autoFocus={autoFocus}
-          className="cursor-hover flex-1 rounded-full border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-accent"
+          className="cursor-hover flex-1 rounded-full border border-transparent bg-line px-4 py-2.5 text-sm outline-none focus:border-accent"
         />
         <button
           type="submit"

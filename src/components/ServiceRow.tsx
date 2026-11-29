@@ -25,8 +25,8 @@ export default function ServiceRow({ s, index }: { s: ServiceRowData; index: num
         yPercent: -18, rotate: index % 2 ? -2 : 2, ease: "none",
         scrollTrigger: { trigger: r, start: "top bottom", end: "bottom top", scrub: true },
       });
-      const qx = gsap.quickTo(el, "x", { duration: 0.6, ease: "power3" });
-      const qy = gsap.quickTo(el, "scale", { duration: 0.5, ease: "power3" });
+      const qx = gsap.quickTo(el, "x", { duration: 0.95, ease: "power3" });
+      const qy = gsap.quickTo(el, "scale", { duration: 0.8, ease: "power3" });
       const move = (e: PointerEvent) => { const b = r.getBoundingClientRect(); qx(((e.clientX - b.left) / b.width - 0.5) * 60); };
       const enter = () => qy(1.05);
       const leave = () => { qx(0); qy(1); };

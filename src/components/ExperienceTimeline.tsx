@@ -51,8 +51,8 @@ export default function ExperienceTimeline() {
               key={f}
               onClick={() => setFilter(f)}
               aria-pressed={filter === f}
-              className={`cursor-hover border px-4 py-2 font-mono text-label uppercase transition-colors ${
-                filter === f ? "border-accent bg-accent text-on-accent" : "border-line hover:bg-ink hover:text-bg"
+              className={`cursor-hover rounded-full px-4 py-2 font-mono text-label uppercase transition-colors duration-500 ${
+                filter === f ? "bg-accent text-on-accent" : "border-line hover:bg-ink hover:text-bg"
               }`}
             >
               {f}
@@ -79,7 +79,7 @@ export default function ExperienceTimeline() {
                     <div className="flex items-center gap-4">
                       {item.logoSrc ? (
                         <div
-                          className={`flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden border border-line p-1.5 ${
+                          className={`flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-line p-1.5 ${
                             item.logoBg === "dark" ? "bg-black" : "bg-paper"
                           }`}
                         >
@@ -129,7 +129,7 @@ export default function ExperienceTimeline() {
                         ) : (
                           <div
                             key={g.label}
-                            className="flex h-24 w-40 shrink-0 items-center justify-center border border-line px-2 text-center font-mono text-[11px] uppercase"
+                            className="flex h-24 w-40 shrink-0 items-center justify-center rounded-xl bg-line px-2 text-center font-mono text-[11px] uppercase"
                           >
                             {g.label}
                           </div>

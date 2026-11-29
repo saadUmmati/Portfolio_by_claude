@@ -40,7 +40,7 @@ export default function ScheduleEmbed() {
 
   if (!CALENDLY_URL) {
     return (
-      <div className="flex h-[600px] flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-surface p-10 text-center">
+      <div className="flex h-[600px] flex-col items-center justify-center rounded-3xl bg-line p-10 text-center">
         <p className="font-medium">Calendly not connected yet</p>
         <p className="mt-2 max-w-sm text-sm text-muted">
           Add your Calendly link as <code className="text-accent-text">NEXT_PUBLIC_CALENDLY_URL</code> in{" "}
@@ -53,7 +53,7 @@ export default function ScheduleEmbed() {
 
   if (status === "error") {
     return (
-      <div className="flex h-[400px] flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-surface p-10 text-center">
+      <div className="flex h-[400px] flex-col items-center justify-center gap-3 rounded-3xl bg-line p-10 text-center">
         <p className="font-medium">Couldn&apos;t load the booking calendar here</p>
         <p className="max-w-sm text-sm text-muted">
           This can happen if an ad-blocker or privacy extension blocks Calendly&apos;s widget. You can
@@ -76,7 +76,7 @@ export default function ScheduleEmbed() {
       {/* Loading state -- Calendly's script takes a moment to inject the real iframe,
           so this avoids a blank/broken-looking box while it initializes. */}
       {status === "loading" && (
-        <div className="flex h-[650px] flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-surface sm:h-[700px]">
+        <div className="flex h-[650px] flex-col items-center justify-center gap-3 rounded-3xl bg-line sm:h-[700px]">
           <Loader2 className="animate-spin text-accent-text" size={22} />
           <p className="text-sm text-muted">Loading available times...</p>
         </div>

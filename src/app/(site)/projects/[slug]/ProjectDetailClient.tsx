@@ -102,7 +102,7 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
       {project.gallery && project.gallery.length > 0 && (
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {project.gallery.map((g) => (
-            <div key={g.label} className="overflow-hidden rounded-2xl border border-border bg-surface-2">
+            <div key={g.label} className="overflow-hidden rounded-3xl bg-line">
               <div className="relative h-48 w-full">
                 <Image quality={90} src={g.src} alt={g.label} fill sizes="400px" className="object-cover" />
               </div>
@@ -118,7 +118,7 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
           <h2 className="text-xl font-semibold">My Role</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {project.roleHighlights.map((r) => (
-              <div key={r.title} className="rounded-2xl border border-border bg-surface p-4">
+              <div key={r.title} className="rounded-3xl bg-line p-4">
                 <p className="text-sm font-semibold text-accent-text">{r.title}</p>
                 <p className="mt-1.5 text-sm text-muted">{r.detail}</p>
               </div>
@@ -133,7 +133,7 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
         <p className="mt-1 text-sm text-muted">
           A representative snippet showing the core approach -- not the full source.
         </p>
-        <div data-lenis-prevent className="mt-4 overflow-x-auto rounded-2xl border border-border bg-surface p-5">
+        <div data-lenis-prevent className="mt-4 overflow-x-auto rounded-3xl bg-line p-5">
           <div className="mb-3 flex items-center gap-2 text-xs text-muted">
             <span className="h-2.5 w-2.5 rounded-full border border-line" />
             <span className="h-2.5 w-2.5 rounded-full border border-line" />
@@ -147,7 +147,7 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
       </div>
 
       {/* AI explainer */}
-      <div className="mt-10 rounded-2xl border border-border bg-surface p-6">
+      <div className="mt-10 rounded-3xl bg-line p-6">
         {!explanation && !loading && (
           <button
             onClick={handleExplain}

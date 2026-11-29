@@ -55,23 +55,23 @@ export default function NotFound() {
         </div>
 
         <div className="md:col-span-5">
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-[26rem] overflow-hidden rounded-3xl bg-accent md:ml-auto">
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-0 top-[8%] text-center text-[clamp(7rem,20vw,14rem)] leading-none font-black text-black/15 select-none"
-              style={{ fontVariationSettings: "'wdth' 125" }}
-            >
-              404
-            </span>
+          <div className="relative mx-auto aspect-[928/1152] w-full max-w-[26rem] overflow-hidden rounded-3xl bg-black md:ml-auto">
             <Image
-              src="/images/saad-cutout.webp"
-              alt={`${site.name}`}
+              src="/images/saad-404.webp"
+              alt={`${site.name}, shrugging: no idea where this page went`}
               fill
               priority
               quality={95}
               sizes="(min-width: 768px) 416px, 90vw"
-              className="object-contain object-bottom"
+              className="object-cover"
             />
+            <span
+              aria-hidden="true"
+              className="absolute bottom-3 left-5 text-[clamp(5rem,12vw,8.5rem)] leading-none font-black text-paper select-none"
+              style={{ fontVariationSettings: "'wdth' 125" }}
+            >
+              404
+            </span>
           </div>
         </div>
       </div>

@@ -21,7 +21,7 @@ export default function ChatPage() {
           </div>
         </div>
 
-        <div className="mt-6 h-[65vh] min-h-[420px] rounded-2xl border border-border bg-surface sm:h-[600px]">
+        <div className="mt-6 h-[65vh] min-h-[420px] rounded-3xl bg-line sm:h-[600px]">
           <ChatWidget />
         </div>
 

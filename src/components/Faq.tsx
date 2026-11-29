@@ -9,7 +9,7 @@ export default function Faq() {
 
   return (
     <section id="faq" className="scroll-mt-28 py-12 sm:py-16 md:py-20">
-      <div className="relative overflow-hidden rounded-3xl border border-accent/15 py-14">
+      <div className="relative overflow-hidden rounded-3xl bg-line py-14">
         <div className="container-page relative">
           <h2 className="text-center text-6xl font-black tracking-tight sm:text-8xl">
             FAQ&apos;S
@@ -31,7 +31,7 @@ export default function Faq() {
                       {f.question}
                     </span>
                     <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-accent/30 transition-transform duration-200 ${
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-line transition-transform duration-500 ${
                         isOpen ? "-rotate-180 bg-accent/15" : ""
                       }`}
                     >
@@ -39,7 +39,7 @@ export default function Faq() {
                     </span>
                   </button>
                   <div
-                    className={`grid transition-all duration-200 ease-out ${
+                    className={`grid transition-all duration-500 ease-out ${
                       isOpen ? "grid-rows-[1fr] pb-5 opacity-100" : "grid-rows-[0fr] opacity-0"
                     }`}
                   >

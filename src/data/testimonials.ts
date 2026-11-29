@@ -19,6 +19,7 @@ export interface Testimonial {
   platform: TestimonialPlatform;
   quote: string;
   initials: string;
+  image?: string; // optional real photo (with permission); otherwise a monogram panel is shown
   rating: number;
 }
 

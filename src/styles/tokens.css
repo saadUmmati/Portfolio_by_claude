@@ -39,7 +39,7 @@
   --surface-2: var(--bg);
   --muted: var(--ink);
   --accent-2: var(--accent);
-  --border: var(--ink);
+  --border: var(--line);
 }
 
 /* ---- Remove Tailwind's default colour palette: any leftover bg-emerald-400 etc. now renders nothing ---- */
@@ -66,7 +66,7 @@
   --color-surface-2: var(--bg);
   --color-muted: var(--ink);
   --color-accent-2: var(--accent);
-  --color-border: var(--ink);
+  --color-border: var(--line);
 
   --font-sans: var(--font-face-body), ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
   --font-mono: var(--font-face-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;

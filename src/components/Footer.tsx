@@ -13,7 +13,7 @@ export default function Footer() {
       <div className="container-page">
         {/* Newsletter CTA moved up top, made the visual anchor of the footer with a
             gradient border and glow instead of a plain glass card easy to skim past. */}
-        <div className="relative overflow-hidden rounded-3xl border border-line bg-surface p-6 sm:p-8">
+        <div className="relative overflow-hidden rounded-3xl bg-line p-6 sm:p-8">
           <div className="relative flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
             <div>
               <p className="flex items-center gap-1.5 text-xs font-semibold tracking-widest text-accent-text uppercase">

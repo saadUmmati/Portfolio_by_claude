@@ -34,7 +34,7 @@ export default function BlogSummarizeButton({
   }
 
   return (
-    <div className="mt-12 rounded-2xl border border-border bg-surface p-6">
+    <div className="mt-12 rounded-3xl bg-line p-6">
       {!summary && !loading && (
         <button
           onClick={handleSummarize}

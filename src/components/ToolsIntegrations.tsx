@@ -8,13 +8,15 @@ import { useVelocityMarquee } from "@/lib/useVelocityMarquee";
 const REPEATS = 2;
 const DURATIONS = [80, 100];
 
-const EXPERTISE = ["On-device AI", "LLM agents", "Automation", "Android (Kotlin)"];
+const EXPERTISE = ["On-device AI", "LLM agents", "Automation", "Agentic AI"];
 // Short, factual one-liners for tools that are already in the stack above.
 const SYSTEMS: [string, string][] = [
   ["LangGraph", "Orchestrates multi-step agents so every step runs in order."],
   ["n8n", "Connects apps and automates the work between them."],
   ["MLflow", "Tracks experiments and keeps deployments reproducible."],
   ["Kotlin", "Native Android apps with models running on the device."],
+  ["Android Studio", "Builds, debugs and profiles the apps that host the models."],
+  ["TensorFlow", "Trains models and converts them to run on mobile hardware."],
 ];
 const all = techIconRows.flat();
 const icon = (label: string) => all.find((t) => t.label === label)?.Icon;
@@ -58,7 +60,7 @@ export default function ToolsIntegrations() {
                         <div
                           key={`${copy}-${item.label}-${j}`}
                           data-dup={copy === 1 || j >= row.length ? "" : undefined}
-                          className="flex h-28 w-28 shrink-0 flex-col items-center justify-center gap-3 transition-colors duration-200 hover:bg-accent hover:text-on-accent md:h-32 md:w-32"
+                          className="flex h-28 w-28 shrink-0 flex-col items-center justify-center gap-3 transition-colors duration-500 hover:bg-accent hover:text-on-accent md:h-32 md:w-32"
                         >
                           <item.Icon size={34} />
                           <span className="px-1 text-center font-mono text-[10px] leading-tight uppercase">{item.label}</span>

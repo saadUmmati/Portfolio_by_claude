@@ -38,15 +38,19 @@ test.describe("desktop", () => {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   });
 
-  test("about: hovering a phrase swells its picture", async ({ page }) => {
+  test("about: hovering a row fills it and opens its picture in width and height", async ({ page }) => {
     await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
-    const phrase = page.locator("#about h2 > span").nth(1);
-    await phrase.scrollIntoViewIfNeeded();
-    const pic = phrase.locator("span[aria-hidden='true']");
-    const before = (await pic.boundingBox())!.width;
-    await phrase.hover();
-    await page.waitForTimeout(900);
-    expect((await pic.boundingBox())!.width).toBeGreaterThan(before * 1.8);
+    const row = page.locator("#about ul > li > div").nth(1);
+    await row.scrollIntoViewIfNeeded();
+    const pic = row.locator("span[aria-hidden='true']");
+    const before = (await pic.boundingBox())!;
+    await row.hover();
+    await page.waitForTimeout(1100);
+    const after = (await pic.boundingBox())!;
+    expect(after.width).toBeGreaterThan(before.width + 60);
+    expect(after.height).toBeGreaterThan(before.height + 80);
+    const bg = await row.evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(bg).not.toBe("rgba(0, 0, 0, 0)");
   });
 
   test("services: 4 highlighted services and a link to the full list", async ({ page }) => {
