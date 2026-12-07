@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Sparkles, Loader2 } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import ReactMarkdown from "react-markdown";
+import AiThinking from "@/components/AiThinking";
 
 export default function BlogSummarizeButton({
   title,
@@ -45,10 +46,7 @@ export default function BlogSummarizeButton({
         </button>
       )}
       {loading && (
-        <div className="flex items-center gap-2 text-sm text-muted">
-          <Loader2 size={16} className="animate-spin text-accent-text" />
-          Reading the post...
-        </div>
+        <AiThinking label="Summarizing" steps={["Reading the article", "Finding the key points", "Writing the summary"]} />
       )}
       {summary && !loading && (
         <div>

@@ -9,6 +9,9 @@ const only = args.flatMap((a, i) => (a === "--only" && args[i + 1] ? [args[i + 1
 const SCAN_DIRS = only.length ? only : ["src"];   // --only src/styles --only src/app/design
 const EXT = new Set([".ts", ".tsx", ".js", ".jsx", ".css", ".mjs", ".svg"]);
 const SKIP = new Set(["node_modules", ".next", ".git", "sanity"]); // sanity = CMS schema, not visual
+// React Bits: GlassSurface builds an invisible SVG displacement map, AnimatedList has a fade mask we switch off. Neither paints a visible gradient.
+const VENDOR = ["src/components/rb/"]; // adapted React Bits code: reported separately, never counted as site violations
+let vendorNotes = 0;
 const ALLOWED_HEX = new Set(["#000", "#000000", "#e2e8f0", "#8b5cf6"]);
 
 const TW_COLORS = "slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose";
@@ -36,7 +39,7 @@ function* walk(dir) {
 
 const hits = {};   // category -> [{file,line,text}]
 const SEV = {};    // category -> "error" | "warn"
-const add = (cat, file, line, text) => (SEV[cat] ??= (cat === "off-palette-hex" ? "error" : "warn"), hits[cat] ??= []).push({ file, line, text: text.trim().slice(0, 140) });
+const add = (cat, file, line, text) => VENDOR.some((p) => file.replace(/\\/g, "/").startsWith(p)) ? void vendorNotes++ : (SEV[cat] ??= (cat === "off-palette-hex" ? "error" : "warn"), hits[cat] ??= []).push({ file, line, text: text.trim().slice(0, 140) });
 
 for (const d of SCAN_DIRS) {
   let base, st; try { base = join(ROOT, d); st = statSync(base); } catch { console.log(`  (skipping missing path: ${d})`); continue; }
@@ -66,6 +69,7 @@ for (const s of ["error", "warn"]) {
     if (verbose) hits[c].forEach((h) => console.log(`        ${h.file}:${h.line}  ${h.text}`));
   }
 }
+console.log(`\n  (adapted React Bits files, reviewed separately: ${vendorNotes} notes)`);
 console.log(`\n  ERRORS: ${errors}    WARNINGS: ${warns}${strict ? "   (strict mode: warnings fail)" : ""}\n`);
 if (!verbose && (errors || warns)) console.log("  (re-run with --verbose to list every line)\n");
 process.exit(errors || (strict && warns) ? 1 : 0);

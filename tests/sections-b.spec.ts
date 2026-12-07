@@ -10,24 +10,21 @@ test.beforeEach(async ({ page }) => {
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("experience: the violet rail draws as you scroll, and filters work", async ({ page }) => {
+test("experience: chroma grid cards, click shows details, filters work", async ({ page }) => {
   await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
   const section = page.locator("#experience");
   await section.evaluate((el) => el.scrollIntoView({ block: "start" }));
-  const fill = section.locator("div[aria-hidden='true'] > div").first();
-  const scale = () => fill.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).d);
-  const before = await scale();
-  for (let i = 0; i < 20; i++) { await page.mouse.wheel(0, 500); await page.waitForTimeout(100); }
-  await page.waitForTimeout(500);
-  const after = await scale();
-  console.log(`rail scaleY: ${before.toFixed(2)} -> ${after.toFixed(2)}`);
-  expect(after).toBeGreaterThan(before);
-
+  const cards = section.locator("a[href^='#']");
+  const n = await cards.count();
+  expect(n).toBeGreaterThan(2);
+  await cards.nth(1).click();
+  const title = await section.locator("article h3").innerText();
+  await cards.nth(2).click();
+  expect(await section.locator("article h3").innerText()).not.toBe(title);
   const buttons = page.getByRole("group", { name: "Filter experience" }).getByRole("button");
-  const all = await section.locator("h3").count();
   await buttons.nth(1).click();
   await expect(buttons.nth(1)).toHaveAttribute("aria-pressed", "true");
-  expect(await section.locator("h3").count()).toBeLessThanOrEqual(all);
+  expect(await section.locator("a[href^='#']").count()).toBeLessThanOrEqual(n);
 });
 
 test("proof network: hovering a point shows a solid tooltip", async ({ page }) => {

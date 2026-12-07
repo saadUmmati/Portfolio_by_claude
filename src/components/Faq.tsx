@@ -1,56 +1,54 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { Plus } from "lucide-react";
+import AnimatedList, { type AnimatedListEntry } from "@/components/rb/AnimatedList/AnimatedList";
+import SectionHeader from "@/components/kit/SectionHeader";
 import { faqs } from "@/data/misc";
 
+// FAQ as an animated list: rows slide into view as you scroll, arrow keys move between them, click or Enter opens one.
 export default function Faq() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [open, setOpen] = useState<number | null>(0);
+  const items: AnimatedListEntry[] = faqs.map((f, i) => ({ id: i, title: f.question, description: f.answer }));
 
   return (
-    <section id="faq" className="scroll-mt-28 py-12 sm:py-16 md:py-20">
-      <div className="relative overflow-hidden rounded-3xl bg-line py-14">
-        <div className="container-page relative">
-          <h2 className="text-center text-6xl font-black tracking-tight sm:text-8xl">
-            FAQ&apos;S
-          </h2>
-
-          <div className="mx-auto mt-14 max-w-3xl">
-            {faqs.map((f, i) => {
-              const isOpen = openIndex === i;
+    <section id="faq" className="py-20 md:py-32">
+      <div className="container-page">
+        <SectionHeader index="09" label="FAQ" title="Questions, answered." intro="Straight answers on how I work, what it costs to get started, and what to expect." />
+        <div className="mt-12 max-w-4xl">
+          <AnimatedList
+            items={items}
+            animation="slide"
+            stagger={0.06}
+            animateOnce={false}
+            enableArrowNavigation
+            selectOnHover={false}
+            frame={false}
+            displayScrollbar={false}
+            width="100%"
+            maxHeight="none"
+            radius={24}
+            gap={10}
+            accentColor="#8b5cf6"
+            onItemSelect={(_, i) => setOpen((o) => (o === i ? null : i))}
+            renderItem={(item, i) => {
+              const e = item as AnimatedListEntry;
+              const isOpen = open === i;
               return (
-                <div key={f.question} className="border-t border-border last:border-b">
-                  <button
-                    onClick={() => setOpenIndex(isOpen ? null : i)}
-                    className="cursor-hover flex w-full items-center gap-4 py-5 text-left sm:gap-6"
-                  >
-                    <span className="font-mono text-xs text-muted">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="flex-1 text-base font-medium sm:text-lg">
-                      {f.question}
-                    </span>
-                    <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-line transition-transform duration-500 ${
-                        isOpen ? "-rotate-180 bg-accent/15" : ""
-                      }`}
-                    >
-                      <ChevronDown size={15} />
-                    </span>
-                  </button>
-                  <div
-                    className={`grid transition-all duration-500 ease-out ${
-                      isOpen ? "grid-rows-[1fr] pb-5 opacity-100" : "grid-rows-[0fr] opacity-0"
-                    }`}
-                  >
-                    <p className="overflow-hidden pl-9 text-sm text-muted sm:pl-11">
-                      {f.answer}
-                    </p>
+                <div className="w-full py-1 text-left">
+                  <div className="flex items-center justify-between gap-6">
+                    <span className="text-[clamp(1.05rem,1.7vw,1.3rem)] font-semibold">{e.title}</span>
+                    <Plus size={20} className={`shrink-0 transition-transform duration-500 ${isOpen ? "rotate-45 text-accent-text" : ""}`} aria-hidden="true" />
+                  </div>
+                  <div className={`grid transition-[grid-template-rows] duration-500 ease-out ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+                    <div className="overflow-hidden">
+                      <p className="max-w-3xl pt-4 text-[15px] leading-relaxed">{e.description}</p>
+                    </div>
                   </div>
                 </div>
               );
-            })}
-          </div>
+            }}
+          />
         </div>
       </div>
     </section>

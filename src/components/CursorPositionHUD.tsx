@@ -29,7 +29,7 @@ export default function CursorPositionHUD() {
   if (!visible) return null;
 
   return (
-    <div className="pointer-events-none fixed bottom-4 left-4 z-40 hidden rounded-full border border-accent/20 bg-background/60 px-3 py-1.5 font-mono text-xs text-muted backdrop-blur-md lg:block">
+    <div className="pointer-events-none fixed bottom-4 left-24 z-40 hidden rounded-full border border-accent/20 bg-background/60 px-3 py-1.5 font-mono text-xs text-muted backdrop-blur-md lg:block">
       X {coords.x.toFixed(4)} · Y {coords.y.toFixed(4)}
     </div>
   );

@@ -136,7 +136,7 @@ export default function Hero3D() {
         </div>
       </div>
 
-      <p className="absolute bottom-4 left-4 glass rounded-full px-4 py-2.5 font-mono text-xs tracking-[0.08em] uppercase">
+      <p className="absolute bottom-4 left-24 glass rounded-full px-4 py-2.5 font-mono text-xs tracking-[0.08em] uppercase">
         Scroll &#8595;
       </p>
       <p className="absolute right-4 bottom-4 glass rounded-full px-4 py-2.5 font-mono text-xs tracking-[0.08em] uppercase">

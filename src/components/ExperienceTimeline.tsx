@@ -1,49 +1,38 @@
 "use client";
 
-import { useRef, useState } from "react";
-import Image from "next/image";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
+import { useMemo, useState } from "react";
+import ChromaGrid, { type ChromaItem } from "@/components/rb/ChromaGrid/ChromaGrid";
 import { experience, experienceFilters, ExperienceCategory } from "@/data/experience";
-import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/kit/SectionHeader";
-import { prefersReducedMotion } from "@/lib/motion";
 
+// A palette-only monogram, used when a role has no screenshot to show on its card.
+const monogram = (ch: string, i: number) => {
+  const [bg, fg] = [["#8b5cf6", "#000000"], ["#000000", "#8b5cf6"], ["#e2e8f0", "#000000"]][i % 3];
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='640' height='640'><rect width='640' height='640' fill='${bg}'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black, sans-serif' font-size='380' font-weight='900' fill='${fg}'>${ch}</text></svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+};
+
+/* Experience as a grid of cards. Move the mouse over the grid: a hard-edged circle follows it and reveals each card in
+   full colour (the rest stays greyscale). Click a card for the details underneath. */
 export default function ExperienceTimeline() {
   const [filter, setFilter] = useState<"All" | ExperienceCategory>("All");
-  const list = useRef<HTMLDivElement>(null);
-  const fill = useRef<HTMLDivElement>(null);
+  const [selected, setSelected] = useState<string | null>(experience[0]?.id ?? null);
 
-  const items = filter === "All" ? experience : experience.filter((e) => e.categories.includes(filter));
-
-  // The violet line down the rail "draws" as you scroll through the list.
-  useGSAP(
-    () => {
-      const el = fill.current;
-      const l = list.current;
-      if (!el || !l) return;
-      if (prefersReducedMotion()) {
-        gsap.set(el, { scaleY: 1 });
-        return;
-      }
-      gsap.fromTo(
-        el,
-        { scaleY: 0 },
-        { scaleY: 1, ease: "none", scrollTrigger: { trigger: l, start: "top 65%", end: "bottom 65%", scrub: true } }
-      );
-    },
-    { scope: list, dependencies: [filter], revertOnUpdate: true }
-  );
+  const items = useMemo(() => (filter === "All" ? experience : experience.filter((e) => e.categories.includes(filter))), [filter]);
+  const cards: ChromaItem[] = items.map((e, i) => ({
+    image: e.gallery.find((g) => g.src)?.src ?? monogram(e.company.charAt(0).toUpperCase(), i),
+    title: e.company,
+    subtitle: `${e.role} · ${e.period}`,
+    accent: "#8b5cf6",
+    url: `#${e.id}`,
+    alt: `${e.company}: ${e.role}`,
+  }));
+  const active = items.find((e) => e.id === selected) ?? items[0];
 
   return (
     <section id="experience" className="scroll-mt-28 py-20 md:py-32">
       <div className="container-page">
-        <SectionHeader
-          index="07"
-          label="Experience"
-          title="Where I’ve worked"
-          intro="My professional journey and the roles I’ve held throughout my career."
-        />
+        <SectionHeader index="07" label="Experience" title="Where I’ve worked" intro="My professional journey and the roles I’ve held throughout my career." />
 
         <div className="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filter experience">
           {experienceFilters.map((f) => (
@@ -51,105 +40,58 @@ export default function ExperienceTimeline() {
               key={f}
               onClick={() => setFilter(f)}
               aria-pressed={filter === f}
-              className={`cursor-hover rounded-full px-4 py-2 font-mono text-label uppercase transition-colors duration-500 ${
-                filter === f ? "bg-accent text-on-accent" : "border-line hover:bg-ink hover:text-bg"
-              }`}
+              className={`cursor-hover rounded-full px-4 py-2 font-mono text-label uppercase transition-colors duration-500 ${filter === f ? "bg-accent text-on-accent" : "bg-line hover:bg-ink hover:text-bg"}`}
             >
               {f}
             </button>
           ))}
         </div>
 
-        <div ref={list} className="relative mt-14">
-          <div aria-hidden="true" className="absolute top-0 bottom-0 left-[11px] w-px bg-ink md:left-[calc(10rem+11px)]">
-            <div ref={fill} className="absolute inset-y-0 -left-px w-[3px] origin-top bg-accent" />
-          </div>
-
-          <div className="space-y-10">
-            {items.map((item, i) => (
-              <Reveal key={item.id} delay={i * 80} className="grid grid-cols-[24px_1fr] md:grid-cols-[10rem_24px_1fr]">
-                <p className="hidden pr-6 pt-7 text-right font-mono text-label uppercase md:block">{item.period}</p>
-
-                <div className="flex justify-center pt-8">
-                  <span className="block h-[13px] w-[13px] bg-accent" />
-                </div>
-
-                <div className="ml-5 rounded-3xl bg-line p-6 md:p-8">
-                  <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div className="flex items-center gap-4">
-                      {item.logoSrc ? (
-                        <div
-                          className={`flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-line p-1.5 ${
-                            item.logoBg === "dark" ? "bg-black" : "bg-paper"
-                          }`}
-                        >
-                          {/* eslint-disable-next-line @next/next/no-img-element -- external company logo, avoids Next/Image remote-domain config */}
-                          <img src={item.logoSrc} alt={`${item.company} logo`} className="h-full w-full object-contain" />
-                        </div>
-                      ) : (
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-accent font-mono text-sm font-semibold text-on-accent">
-                          {item.logoInitial}
-                        </div>
-                      )}
-                      <div>
-                        <h3 className="text-lg font-semibold">{item.company}</h3>
-                        <p className="font-mono text-label uppercase">{item.location}</p>
-                      </div>
-                    </div>
-
-                    {item.companyUrl && (
-                      <a
-                        href={item.companyUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="cursor-hover font-mono text-label uppercase underline underline-offset-4"
-                      >
-                        Visit {item.company} &#8599;
-                      </a>
-                    )}
-                  </div>
-
-                  <p className="mt-6 text-xl font-semibold">{item.role}</p>
-                  <p className="mt-1 font-mono text-label text-accent-text uppercase md:hidden">{item.period}</p>
-                  <p className="mt-3 max-w-3xl text-[15px] leading-relaxed">{item.description}</p>
-
-                  {item.gallery.length > 0 && (
-                    <div data-lenis-prevent className="mt-6 flex gap-3 overflow-x-auto [scrollbar-width:none]">
-                      {item.gallery.map((g) =>
-                        g.src ? (
-                          <div key={g.label} className="group relative h-24 w-40 shrink-0 overflow-hidden rounded-xl">
-                            <Image quality={90}
-                              src={g.src}
-                              alt={g.label}
-                              fill
-                              sizes="160px"
-                              className="object-cover grayscale transition-[filter] duration-500 group-hover:grayscale-0"
-                            />
-                          </div>
-                        ) : (
-                          <div
-                            key={g.label}
-                            className="flex h-24 w-40 shrink-0 items-center justify-center rounded-xl bg-line px-2 text-center font-mono text-[11px] uppercase"
-                          >
-                            {g.label}
-                          </div>
-                        )
-                      )}
-                    </div>
-                  )}
-
-                  <ul className="mt-6 flex flex-wrap gap-2">
-                    {item.tags.map((t) => (
-                      <li key={t} className="rounded-full bg-line px-3 py-1 font-mono text-[11px] uppercase">
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+        <div
+          className="mt-12"
+          onClickCapture={(e) => {
+            const a = (e.target as HTMLElement).closest("a");
+            if (!a) return;
+            e.preventDefault();
+            const id = a.getAttribute("href")?.slice(1);
+            if (id) setSelected(id);
+          }}
+        >
+          <ChromaGrid items={cards} columns={3} minCardWidth={260} gap={16} radius={260} softness={0} grayscale={1} dim={0.5} glow={0} borderGlow={0} reveal="spotlight" aspectRatio="4 / 3" cardRadius={24} showInfo frame={false} />
         </div>
+
+        {active && (
+          <article key={active.id} className="mt-8 rounded-3xl bg-line p-6 md:p-10" aria-live="polite">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="flex items-center gap-4">
+                {active.logoSrc ? (
+                  <span className={`flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl p-1.5 ${active.logoBg === "dark" ? "bg-black" : "bg-paper"}`}>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- external company logo */}
+                    <img src={active.logoSrc} alt={`${active.company} logo`} className="h-full w-full object-contain" />
+                  </span>
+                ) : (
+                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-accent text-lg font-black text-on-accent">{active.logoInitial}</span>
+                )}
+                <div>
+                  <h3 className="text-2xl font-bold">{active.company}</h3>
+                  <p className="font-mono text-label uppercase">{active.location} · {active.period}</p>
+                </div>
+              </div>
+              {active.companyUrl && (
+                <a href={active.companyUrl} target="_blank" rel="noreferrer" className="cursor-hover font-mono text-label uppercase underline underline-offset-4">
+                  Visit {active.company} &#8599;
+                </a>
+              )}
+            </div>
+            <p className="mt-6 text-xl font-semibold">{active.role}</p>
+            <p className="mt-3 max-w-3xl text-[15px] leading-relaxed">{active.description}</p>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {active.tags.map((t) => (
+                <li key={t} className="rounded-full bg-line px-3 py-1 font-mono text-[11px] uppercase">{t}</li>
+              ))}
+            </ul>
+          </article>
+        )}
       </div>
     </section>
   );

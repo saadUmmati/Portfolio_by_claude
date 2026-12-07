@@ -4,9 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import ReactMarkdown from "react-markdown";
-import { ArrowUpRight, ArrowLeft, Sparkles, Loader2 } from "lucide-react";
+import { ArrowUpRight, ArrowLeft, Sparkles } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import type { Project } from "@/data/projects";
+import AiThinking from "@/components/AiThinking";
 
 export default function ProjectDetailClient({ project }: { project: Project }) {
   const [loading, setLoading] = useState(false);
@@ -157,12 +158,7 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
             Explain This Project
           </button>
         )}
-        {loading && (
-          <div className="flex items-center gap-2 text-sm text-muted">
-            <Loader2 size={16} className="animate-spin text-accent-text" />
-            Looking at the code...
-          </div>
-        )}
+        {loading && <AiThinking label="Explaining this project" steps={["Reading the project notes", "Picking the parts that matter", "Writing it in plain words"]} />}
         {explanation && !loading && (
           <div>
             <p className="flex items-center gap-2 text-xs font-semibold tracking-widest text-accent-text uppercase">

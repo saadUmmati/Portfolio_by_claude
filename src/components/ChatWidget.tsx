@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { Send, Bot, User } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { site } from "@/data/site";
+import AiThinking from "@/components/AiThinking";
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -102,10 +103,8 @@ export default function ChatWidget({ autoFocus = true, initialPrompt }: { autoFo
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent-text">
               <Bot size={15} />
             </div>
-            <div className="flex items-center gap-1.5 rounded-2xl bg-surface-2 px-4 py-3">
-              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted [animation-delay:-0.3s]" />
-              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted [animation-delay:-0.15s]" />
-              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted" />
+            <div className="rounded-2xl bg-line px-4 py-3">
+              <AiThinking label="Assistant is thinking" steps={["Reading your question", "Looking through my projects and experience", "Writing a reply"]} />
             </div>
           </div>
         )}

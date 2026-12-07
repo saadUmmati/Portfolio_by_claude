@@ -1,2 +1,2 @@
-src/components/TechMarquee.tsx
-src/components/TestimonialsMarquee.tsx
+src/components/FloatingCta.tsx
+src/components/Navbar.tsx

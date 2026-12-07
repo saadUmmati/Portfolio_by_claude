@@ -1,3 +1,4 @@
+import BackToTop from "@/components/BackToTop";
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, ArrowUp, Sparkles } from "lucide-react";
@@ -121,13 +122,7 @@ export default function Footer() {
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
 
-          <a
-            href="#top"
-            className="cursor-hover liquid-glass-light flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-foreground/90 transition-transform hover:scale-105"
-          >
-            Back to top
-            <ArrowUp size={13} />
-          </a>
+          <BackToTop />
         </div>
       </div>
     </footer>

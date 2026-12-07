@@ -49,14 +49,14 @@ export default function ChatFab() {
       {/* Sized to hug only the visible 56px button -- the popout below is
           absolutely positioned so it never expands this hoverable area. */}
       <div
-        className="fixed bottom-6 right-6 z-40 h-14 w-14"
+        className="fixed bottom-6 left-6 z-40 h-14 w-14"
         onMouseEnter={canHover ? () => setOpen(true) : undefined}
         onMouseLeave={canHover ? () => setOpen(false) : undefined}
       >
         {/* Sub-options -- only mounted while open, so there's no DOM element for
             the browser to hit-test against when closed. */}
         {open && (
-          <div className="animate-fade-up absolute right-0 bottom-full mb-3 flex flex-col items-end gap-3">
+          <div className="animate-fade-up absolute left-0 bottom-full mb-3 flex flex-col items-start gap-3">
             <a
               href={`https://wa.me/${site.whatsapp}`}
               target="_blank"

@@ -229,3 +229,6 @@ html.is-loading body {
 .nf-right { animation: nf-slide 60s linear infinite reverse; }
 @keyframes nf-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .nf-left, .nf-right { animation: none; } }
+
+/* Dock (vertical, right edge): the host ignores the mouse, the dock itself does not */
+.dock-host .dock { pointer-events: auto; }

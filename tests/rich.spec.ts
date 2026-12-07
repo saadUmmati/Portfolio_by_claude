@@ -9,25 +9,54 @@ test.beforeEach(async ({ page }) => {
 });
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("floating pill shows 'Got an AI product in mind?' and hides at the contact section", async ({ page }) => {
+test("top glass bar: 'Got an AI product in mind?' with a Start a project button, draggable", async ({ page }) => {
   await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
-  const pill = page.getByText("Got an AI product in mind?").first();
-  await expect(pill).toBeVisible();
-  await page.locator("#contact").evaluate((el) => el.scrollIntoView({ block: "center" }));
-  await page.waitForTimeout(800);
-  const opacity = await page.locator("div.glass.fixed").first().evaluate((el) => getComputedStyle(el).opacity);
-  expect(Number(opacity)).toBeLessThan(0.1);
+  const bar = page.getByText("Got an AI product in mind?").first();
+  await expect(bar).toBeVisible();
+  const holder = page.locator("[title^='Drag me anywhere']");
+  const before = (await holder.boundingBox())!;
+  await page.mouse.move(before.x + 30, before.y + before.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(before.x + 330, before.y + 260, { steps: 14 });
+  await page.mouse.up();
+  const after = (await holder.boundingBox())!;
+  expect(Math.abs(after.x - before.x)).toBeGreaterThan(150);
+  await expect(page.getByRole("button", { name: "Start a project" })).toBeVisible();
 });
 
-test("mega menu opens on Services and lists real services and projects", async ({ page }) => {
+test("vertical dock on the right with a label on hover; Menu button replaces it on phones", async ({ page }) => {
   await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: /^Services/ }).hover();
-  const mega = page.locator("#mega");
-  await expect(mega).toBeVisible();
-  await expect(mega.getByText(/All \d+ services/)).toBeVisible();
-  await expect(mega.getByText("ClipGallery")).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(mega).toHaveCount(0);
+  const dock = page.locator(".dock").first();
+  await expect(dock).toBeVisible();
+  const box = (await dock.boundingBox())!;
+  expect(box.x + box.width / 2).toBeGreaterThan(1440 * 0.85);
+  await page.getByRole("button", { name: /^Work$/ }).first().hover();
+  await expect(page.getByText("Work", { exact: true }).first()).toBeVisible();
+});
+
+test("sling button sends you back to the top", async ({ page }) => {
+  await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+  await page.locator("footer").evaluate((el) => el.scrollIntoView({ block: "end" }));
+  await page.waitForTimeout(600);
+  await page.getByRole("button", { name: "Back to top" }).click();
+  await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 6000 }).toBeLessThan(200);
+});
+
+test("FAQ is an animated list: click opens an answer", async ({ page }) => {
+  await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+  const faq = page.locator("#faq");
+  await faq.scrollIntoViewIfNeeded();
+  const second = faq.locator("[role='option'], li, .al-item").nth(1);
+  await second.click();
+  await expect(faq.locator("p.leading-relaxed").nth(1)).toBeVisible();
+});
+
+test("thought line shows while the AI is working", async ({ page }) => {
+  await page.route("**/api/chat", async (route) => { await new Promise((r) => setTimeout(r, 3500)); await route.fulfill({ status: 200, contentType: "text/plain", body: "ok" }); });
+  await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+  await page.getByLabel(/Ask .*AI assistant/).fill("Hello");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("[role='status']").getByText(/thinking/i).first()).toBeVisible();
 });
 
 test("the name stretches under the mouse (letter widths change)", async ({ page }) => {

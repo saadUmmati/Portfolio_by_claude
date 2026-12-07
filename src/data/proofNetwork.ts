@@ -16,6 +16,9 @@ export interface ProofCategory {
   nodes: ProofNode[];
 }
 
+// VERIFY: every number below is still an EXAMPLE value. Confirm each with your own project
+// data (or replace it) before presenting any of them as fact. The section intro no longer
+// claims they are real results.
 // Example values in the same spirit/structure as the reference that inspired this
 // section — swap these for your own real numbers whenever you have them.
 // Coordinates are hand-placed on a generous grid (min ~6% spacing between any two

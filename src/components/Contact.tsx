@@ -5,6 +5,7 @@ import { Mail, Sparkles, Copy, Check, Loader2, Download } from "lucide-react";
 import { FaLinkedin } from "react-icons/fa6";
 import { site } from "@/data/site";
 import Reveal from "@/components/Reveal";
+import AiThinking from "@/components/AiThinking";
 
 export default function Contact({ resumeUrl }: { resumeUrl: string }) {
   // Outreach helper state
@@ -172,14 +173,9 @@ export default function Contact({ resumeUrl }: { resumeUrl: string }) {
               disabled={!company || !role || generating}
               className="cursor-hover mt-3 flex w-fit items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-on-accent transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              {generating ? (
-                <>
-                  <Loader2 size={14} className="animate-spin" /> Generating...
-                </>
-              ) : (
-                "Generate outreach message"
-              )}
+              {generating ? "Generating..." : "Generate outreach message"}
             </button>
+            {generating && <AiThinking className="mt-3" label="Drafting your message" steps={["Reading the role and company", "Matching it to my experience", "Writing the message"]} />}
 
             {outreachMessage && (
               <div className="animate-fade-up mt-4 rounded-xl border border-accent/30 bg-accent/5 p-4">
@@ -260,8 +256,9 @@ export default function Contact({ resumeUrl }: { resumeUrl: string }) {
                       disabled={!brief.trim() || drafting}
                       className="cursor-hover flex shrink-0 items-center gap-1.5 rounded-lg bg-accent px-3 py-2 text-xs font-medium text-on-accent transition-opacity hover:opacity-90 disabled:opacity-40"
                     >
-                      {drafting ? <Loader2 size={12} className="animate-spin" /> : "Draft it"}
+                      {drafting ? "Drafting..." : "Draft it"}
                     </button>
+                    {drafting && <AiThinking className="mt-2" label="Drafting your message" steps={["Reading your brief", "Writing a first version"]} />}
                   </div>
                 </div>
               )}
