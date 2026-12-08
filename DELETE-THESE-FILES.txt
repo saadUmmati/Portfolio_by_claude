@@ -1,2 +1,0 @@
-src/components/FloatingCta.tsx
-src/components/Navbar.tsx

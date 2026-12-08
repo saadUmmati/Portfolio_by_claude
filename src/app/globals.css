@@ -232,3 +232,8 @@ html.is-loading body {
 
 /* Dock (vertical, right edge): the host ignores the mouse, the dock itself does not */
 .dock-host .dock { pointer-events: auto; }
+
+/* Project page hero: slow settle-in zoom (off for reduced motion) */
+@keyframes hero-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+.hero-zoom { animation: hero-zoom 2200ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) { .hero-zoom { animation: none; } }

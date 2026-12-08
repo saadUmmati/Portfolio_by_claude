@@ -2,16 +2,12 @@ import fs from "node:fs";
 import path from "node:path";
 import Link from "next/link";
 import { services } from "@/data/services";
+import { MAIN_SERVICE_PREFIXES } from "@/data/serviceMeta";
 import ServiceRow, { ServiceRowData } from "@/components/ServiceRow";
 import SectionHeader from "@/components/kit/SectionHeader";
 
 // The services that matter most for the kind of work I want; every other service lives on /services.
-const MAIN = [
-  "On-Device ML Model Integration",
-  "Multi-Step Autonomous Agent Systems",
-  "n8n / Zapier / Make Workflow Automation",
-  "Native Android App Development",
-];
+const MAIN = MAIN_SERVICE_PREFIXES;
 
 const best = (src?: string) => {
   if (!src) return undefined;

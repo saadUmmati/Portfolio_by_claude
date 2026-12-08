@@ -11,8 +11,8 @@ const best = (src: string) => {
 
 const ROWS = [
   { text: `Hey, I’m ${site.name.split(" ")[1] ?? site.name}!`, img: "/images/profile-image.jpg", alt: "Portrait" },
-  { text: "AI engineer", img: best("/images/projects/clipgallery-hero.jpg"), alt: "ClipGallery on-device AI app" },
-  { text: "On-device AI", img: best("/images/projects/ar-measurement-hero.jpg"), alt: "AR measurement app" },
+  { text: "AI engineer", img: best("/images/projects/clipgallery/hero.png"), alt: "ClipGallery on-device AI app" },
+  { text: "On-device AI", img: best("/images/projects/ar-measurement-app/hero.png"), alt: "AR measurement app" },
   { text: "LLM agents", img: best("/images/gallery/agent-tool-calling-diagram.jpg"), alt: "Agent tool-calling diagram" },
   { text: "Automation", img: best("/images/gallery/customer-support-automation.jpg"), alt: "Support automation flow" },
 ];
