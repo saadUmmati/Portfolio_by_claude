@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Clock, ArrowRight } from "lucide-react";
 import { meetingTypes, scheduleStats } from "@/data/meetings";
 import { site } from "@/data/site";
+import SectionHeader from "@/components/kit/SectionHeader";
 import Reveal from "@/components/Reveal";
 import ProjectContactSection from "@/components/ProjectContactSection";
 
@@ -16,70 +17,58 @@ export default function SchedulePage() {
   return (
     <>
       <div className="container-page py-10 sm:py-12 md:py-16">
-        <span className="liquid-glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs text-muted">
+        <p className="mb-8 inline-flex items-center gap-2 rounded-full bg-line px-4 py-2 text-xs">
           <span className="h-2 w-2 animate-pulse rounded-full bg-accent" />
           {site.availability}
-        </span>
-
-        <h1 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">
-          Schedule a{" "}
-          <span className="text-accent-text">
-            Meeting
-          </span>
-        </h1>
-        <p className="mt-3 max-w-xl text-muted">
-          Book a 1-1 session to discuss your project, get expert advice, or learn from my
-          experience in on-device AI, automation, and full-stack engineering.
         </p>
+        <SectionHeader
+          index="00"
+          label="Schedule"
+          title="Book a meeting"
+          intro="Book a 1-1 session to discuss your project, get expert advice, or learn from my experience in on-device AI, automation and full-stack engineering."
+        />
 
         <Reveal>
-          <div className="liquid-glass mt-10 grid grid-cols-3 gap-6 rounded-2xl p-6 sm:max-w-md">
+          <ul className="mt-10 grid max-w-xl grid-cols-3 gap-3">
             {scheduleStats.map((s) => (
-              <div key={s.label} className="text-center">
+              <li key={s.label} className="rounded-3xl bg-line px-4 py-5 text-center">
                 <div className="text-2xl font-semibold sm:text-3xl">{s.value}</div>
-                <div className="mt-1 text-xs text-muted">{s.label}</div>
-              </div>
+                <div className="mt-1 text-xs">{s.label}</div>
+              </li>
             ))}
-          </div>
+          </ul>
         </Reveal>
 
-        <h2 className="mt-16 text-2xl font-semibold tracking-tight">Choose Your Meeting Type</h2>
-        <p className="mt-2 text-muted">
-          Select the meeting format that best fits your needs. All sessions are conducted via
-          video call.
-        </p>
+        <h2 className="mt-16 text-2xl font-semibold tracking-tight">Choose your meeting type</h2>
+        <p className="mt-2 max-w-xl">Select the format that fits your needs. All sessions are held by video call.</p>
 
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {meetingTypes.map((m, i) => (
-            <Reveal key={m.slug} delay={i * 60}>
-              <Link
-                href={`/schedule/${m.slug}`}
-                className="cursor-hover group flex h-full flex-col rounded-3xl bg-line p-6 transition-all hover:-translate-y-0.5 hover:border-accent/60"
-              >
-                <span className="flex w-fit items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1 text-xs text-muted">
-                  <Clock size={11} />
-                  {m.duration}
-                </span>
-                <h3 className="mt-3 font-semibold">{m.title}</h3>
-                <p className="mt-2 flex-1 text-sm text-muted">{m.description}</p>
-                <span className="mt-4 flex items-center gap-1 text-sm font-medium text-accent-text">
-                  Schedule Now
-                  <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </Link>
-            </Reveal>
+            <li key={m.slug}>
+              <Reveal delay={i * 60} className="h-full">
+                <Link
+                  href={`/schedule/${m.slug}`}
+                  className="cursor-hover group flex h-full flex-col rounded-[1.75rem] bg-line p-6 transition-colors duration-700 hover:bg-accent/15"
+                >
+                  <span className="flex w-fit items-center gap-1.5 rounded-full bg-line px-3 py-1 text-xs">
+                    <Clock size={11} />
+                    {m.duration}
+                  </span>
+                  <h3 className="mt-4 text-lg font-semibold">{m.title}</h3>
+                  <p className="mt-2 flex-1 text-sm">{m.description}</p>
+                  <span className="mt-5 flex items-center gap-1 font-mono text-label uppercase">
+                    Schedule now
+                    <ArrowRight size={14} className="transition-transform duration-500 group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              </Reveal>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        <p className="mt-8 text-sm text-muted">
-          Choose a meeting type to view available time slots and book your session instantly.
-          Prefer WhatsApp instead?{" "}
-          <a
-            href={`https://wa.me/${site.whatsapp}`}
-            target="_blank"
-            rel="noreferrer"
-            className="cursor-hover text-accent-text hover:underline"
-          >
+        <p className="mt-8 text-sm">
+          Choose a meeting type to see available time slots and book instantly. Prefer WhatsApp?{" "}
+          <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer" className="cursor-hover underline underline-offset-4">
             Message me directly
           </a>
           .

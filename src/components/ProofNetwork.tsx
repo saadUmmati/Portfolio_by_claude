@@ -94,7 +94,7 @@ export default function ProofNetwork() {
   const hoveredNode = allNodes.find((n) => n.id === hovered);
 
   return (
-    <section className=" py-20 md:py-32">
+    <section id="proof" className="py-20 md:py-32">
       <div className="container-page">
         <SectionHeader
           index="04"
@@ -137,12 +137,11 @@ export default function ProofNetwork() {
               ref={(el) => {
                 if (el) labelRefs.current.set(cat.id, el);
               }}
-              className="absolute -translate-x-1/2 -translate-y-1/2 border px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wide whitespace-nowrap uppercase"
+              className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full px-3 py-1.5 font-mono text-[11px] font-semibold tracking-wide whitespace-nowrap uppercase"
               style={{
                 left: `${cat.labelX}%`,
                 top: `${cat.labelY}%`,
                 color: txt(cat.color),
-                borderColor: cat.color,
                 backgroundColor: "var(--bg)",
               }}
             >
@@ -158,7 +157,7 @@ export default function ProofNetwork() {
                 }}
                 onMouseEnter={() => setHovered(n.id)}
                 onMouseLeave={() => setHovered((h) => (h === n.id ? null : h))}
-                className="cursor-hover -translate-x-1/2 -translate-y-1/2 transition-transform"
+                className="cursor-hover -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-500"
                 style={{
                   width: n.size,
                   height: n.size,
@@ -203,7 +202,7 @@ export default function ProofNetwork() {
 
               return (
                 <div
-                  className="pointer-events-none absolute isolate z-30 w-56 border border-line bg-bg p-3 text-xs before:absolute before:inset-0 before:-z-10 before:translate-x-1.5 before:translate-y-1.5 before:bg-accent"
+                  className="pointer-events-none absolute isolate z-30 w-56 rounded-2xl bg-bg p-4 text-xs shadow-xl shadow-black/25"
                   style={{ left, top: Math.max(MARGIN, top) }}
                 >
                   <p className="font-semibold" style={{ color: txt(hoveredNode.color) }}>
@@ -231,8 +230,7 @@ export default function ProofNetwork() {
           {proofCategories.map((cat) => (
             <div
               key={cat.id}
-              className="border p-5"
-              style={{ borderColor: cat.color }}
+              className="rounded-3xl bg-line p-5"
             >
               <p className="font-mono text-xs font-semibold tracking-wide uppercase" style={{ color: txt(cat.color) }}>
                 {cat.label}
@@ -241,8 +239,7 @@ export default function ProofNetwork() {
                 {cat.nodes.map((n) => (
                   <div
                     key={n.id}
-                    className="border px-3 py-2 text-center"
-                    style={{ borderColor: cat.color }}
+                    className="rounded-full bg-line px-4 py-2 text-center"
                   >
                     <span className="text-sm font-semibold" style={{ color: txt(cat.color) }}>
                       {n.value}

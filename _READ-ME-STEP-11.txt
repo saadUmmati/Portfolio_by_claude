@@ -1,0 +1,58 @@
+STEP 11 - Remaining pages and home sections
+Branch to make: redesign/step-11   (made from redesign/phase10-fixes)
+
+Open PowerShell. Do each step in order. Copy one command at a time.
+
+STEP 1 - go to the project
+  cd C:\dev\saad-portfolio
+
+STEP 2 - make sure nothing is half-finished
+  git status
+  (It should say "nothing to commit, working tree clean".)
+
+STEP 3 - start from phase10-fixes and make the new branch
+  git checkout redesign/phase10-fixes
+  git pull
+  git checkout -b redesign/step-11
+
+STEP 4 - put the files in
+  Expand-Archive -Path "$HOME\Downloads\step-11.zip" -DestinationPath "C:\dev\saad-portfolio" -Force
+  Remove-Item "C:\dev\saad-portfolio\_READ-ME-STEP-11.txt"
+
+STEP 5 - run the checks
+  npm run audit:palette      <- last lines must say  ERRORS: 0
+  npx tsc --noEmit           <- must print nothing
+  npm run build              <- must finish without the word "error"
+
+STEP 6 - look at it in the browser (desktop, then a narrow window, then the light theme)
+  npm run dev
+  Open and check:
+   - a blog article, e.g. http://localhost:3000/blog/why-python-is-ideal-for-automation
+       big title, table of contents on the left (desktop) that highlights the section you read,
+       Summarize with AI at the top of the article, share buttons, "Keep reading" cards at the bottom
+   - /testimonials          large quote cards
+   - /schedule              soft cards; the "send details" form has no code-editor frame; click a meeting type
+   - /schedule/<type>       the Calendly booking inside a soft frame
+   - /chat                  the assistant in a soft box, no developer text
+   - /links                 link-in-bio style
+   - home page, Proof section: soft round dots, hover shows a rounded card
+   - on every inner page the top glass bar must not cover the page title
+  Ctrl + C to stop.
+
+STEP 7 - run the tests
+  Terminal 1:   npm run build
+                npm run start
+  Terminal 2 (a new PowerShell window, same folder):
+                npx playwright test tests/step11.spec.ts
+  Ctrl + C in Terminal 1 when done.
+
+STEP 8 - save and upload
+  git add -A
+  git commit -m "step 11: remaining pages and sections"
+  git push -u origin redesign/step-11
+
+STEP 9 - tell me what looks wrong (a screenshot helps)
+
+NOTES
+  - Blog posts, covers and Calendly links are used exactly as they are in the repo (as you asked).
+  - /resume is unchanged (full-screen PDF), as in the plan.

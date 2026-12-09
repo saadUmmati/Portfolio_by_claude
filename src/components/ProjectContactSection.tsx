@@ -36,7 +36,7 @@ export default function ProjectContactSection() {
     <section className="py-12 sm:py-16 md:py-20">
       <div className="container-page grid gap-10 lg:grid-cols-2 lg:items-start">
         <div>
-          <p className="text-xs font-medium tracking-wide text-accent-text">/ OR, SEND DETAILS DIRECTLY</p>
+          <p className="font-mono text-label uppercase">Or send details directly</p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight md:text-3xl">
             Prefer not to book a slot yet?
           </h2>
@@ -66,54 +66,47 @@ export default function ProjectContactSection() {
           </div>
         </div>
 
-        {/* Code-editor styled message form */}
-        <div className="overflow-hidden rounded-3xl bg-line">
-          <div className="flex items-center justify-between border-b border-border bg-surface-2 px-4 py-2.5">
-            <div className="flex items-center gap-3">
-              <span className="flex gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full border border-line" />
-                <span className="h-2.5 w-2.5 rounded-full border border-line" />
-                <span className="h-2.5 w-2.5 rounded-full border border-line" />
-              </span>
-              <span className="font-mono text-xs text-muted">new_message.tsx</span>
-            </div>
-            <span className="flex items-center gap-1.5 text-xs text-muted">
+        {/* Message form */}
+        <div className="overflow-hidden rounded-[1.75rem] bg-line md:rounded-[2.25rem]">
+          <div className="flex items-center justify-between px-6 pt-6">
+            <span className="font-mono text-label uppercase">Send details</span>
+            <span className="flex items-center gap-1.5 text-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" />
               online
             </span>
           </div>
 
           <form
-            className="space-y-4 p-5"
+            className="space-y-4 p-6"
             onSubmit={(e) => {
               e.preventDefault();
               window.location.href = mailtoHref;
             }}
           >
             <div>
-              <label className="font-mono text-xs text-muted">your_name</label>
+              <label className="font-mono text-label uppercase">Your name</label>
               <input
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Jane Doe"
-                className="mt-1.5 w-full rounded-lg border border-transparent bg-line px-3 py-2.5 text-sm outline-none focus:border-accent"
+                className="mt-1.5 w-full rounded-2xl bg-bg px-4 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-accent"
               />
             </div>
             <div>
-              <label className="font-mono text-xs text-muted">email</label>
+              <label className="font-mono text-label uppercase">Email</label>
               <input
                 required
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="jane@company.com"
-                className="mt-1.5 w-full rounded-lg border border-transparent bg-line px-3 py-2.5 text-sm outline-none focus:border-accent"
+                className="mt-1.5 w-full rounded-2xl bg-bg px-4 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-accent"
               />
             </div>
             <div>
               <div className="flex items-center justify-between">
-                <label className="font-mono text-xs text-muted">project_details</label>
+                <label className="font-mono text-label uppercase">Project details</label>
                 <span className="text-xs text-muted">{details.length}/500</span>
               </div>
               <textarea
@@ -123,12 +116,12 @@ export default function ProjectContactSection() {
                 onChange={(e) => setDetails(e.target.value)}
                 placeholder="What would you like to build or automate?"
                 rows={5}
-                className="mt-1.5 w-full resize-none rounded-lg border border-transparent bg-line px-3 py-2.5 text-sm outline-none focus:border-accent"
+                className="mt-1.5 w-full resize-none rounded-2xl bg-bg px-4 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-accent"
               />
             </div>
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-medium text-on-accent transition-opacity hover:opacity-90"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-on-accent transition-opacity hover:opacity-90"
             >
               Send message
               <Send size={15} />
