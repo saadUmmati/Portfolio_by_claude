@@ -17,13 +17,13 @@ test.describe("desktop", () => {
     expect(body.length).toBeLessThan(1_000_000); // was ~1.96 MB
   });
 
-  test("work: project cards stack (sticky) and open their own page", async ({ page }) => {
+  test("work: every project is a name card (pixel transition) and opens its own page", async ({ page }) => {
     await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
     const cards = page.locator("#work a[href^='/projects/']");
-    expect(await cards.count()).toBeGreaterThanOrEqual(5);
-    const sticky = await cards.first().locator("xpath=..").evaluate((el) => getComputedStyle(el).position);
-    expect(sticky).toBe("sticky");
-    await expect(cards.first()).toContainText(/View project/);
+    expect(await cards.count()).toBeGreaterThanOrEqual(8);
+    await expect(cards.first().locator("h3")).toBeVisible();
+    await cards.first().click();
+    await expect(page).toHaveURL(/\/projects\/.+/);
   });
 
   test("stats count up and show their final values", async ({ page }) => {
@@ -32,9 +32,9 @@ test.describe("desktop", () => {
     await expect(page.getByLabel("Key numbers").getByText("10+", { exact: true })).toBeVisible({ timeout: 6000 });
   });
 
-  test("tech marquee animates", async ({ page }) => {
+  test("tools logo scroller animates", async ({ page }) => {
     await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
-    const track = page.locator("[data-track]").first();
+    const track = page.locator(".logo-track").first();
     // a moving element is never "stable", so scroll with the DOM instead of Playwright's helper
     await track.evaluate((el) => el.scrollIntoView({ block: "center" }));
     const a = await track.evaluate((el) => getComputedStyle(el).transform);
@@ -75,10 +75,10 @@ test.describe("phone", () => {
 test.describe("reduced motion", () => {
   test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
 
-  test("marquee is a static grid and nothing is pinned", async ({ page }) => {
+  test("logo scroller stands still and nothing is pinned", async ({ page }) => {
     await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
     await page.waitForTimeout(800);
-    expect(await page.locator("[data-track] [data-dup]").first().isVisible()).toBe(false);
+    expect(await page.locator(".logo-track").first().evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
     expect(await page.locator(".pin-spacer").count()).toBe(0);
   });
 });

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { blogPosts } from "@/data/blog";
 import Reveal from "@/components/Reveal";
-import BlogHeaderArt from "@/components/BlogHeaderArt";
+import BlogCard from "@/components/BlogCard";
 import SectionHeader from "@/components/kit/SectionHeader";
 
 export default function RecentBlogPosts() {
@@ -25,22 +25,7 @@ export default function RecentBlogPosts() {
         <div className="mt-14 grid gap-5 md:grid-cols-3">
           {recent.map((post, i) => (
             <Reveal key={post.slug} delay={i * 100} className="h-full">
-              <Link
-                href={`/blog/${post.slug}`}
-                className="cursor-hover group flex h-full flex-col overflow-hidden rounded-3xl bg-line transition-colors hover:bg-accent hover:text-on-accent"
-              >
-                <div className="h-36 w-full overflow-hidden">
-                  <BlogHeaderArt slug={post.slug} className="h-full w-full" />
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <p className="font-mono text-label uppercase">
-                    {String(i + 1).padStart(2, "0")} / {post.date}
-                  </p>
-                  <h3 className="mt-4 text-xl leading-snug font-semibold">{post.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed">{post.excerpt}</p>
-                  <span className="mt-auto pt-6 font-mono text-label uppercase underline underline-offset-4">Read &#8594;</span>
-                </div>
-              </Link>
+              <BlogCard post={post} />
             </Reveal>
           ))}
         </div>

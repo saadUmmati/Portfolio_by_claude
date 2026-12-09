@@ -1,13 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { BookOpen, Briefcase, FileText, Home, Layers, Mail, Moon, Sun, User } from "lucide-react";
 import Dock, { type DockItemData } from "@/components/rb/Dock/Dock";
 import MenuOverlay from "@/components/MenuOverlay";
 import { useMotion } from "@/components/motion/MotionProvider";
-import { display } from "@/components/hero/fonts";
+import { switchTheme } from "@/lib/themeTransition";
 
 const SECTIONS = ["work", "about", "services", "experience", "contact"];
 
@@ -42,16 +41,18 @@ export default function DockNav() {
   };
   const toggleTheme = () => {
     const next = !document.documentElement.classList.contains("dark");
-    document.documentElement.classList.toggle("dark", next);
-    try { localStorage.setItem("theme", next ? "dark" : "light"); } catch {}
-    setDark(next);
+    switchTheme(() => {
+      document.documentElement.classList.toggle("dark", next);
+      try { localStorage.setItem("theme", next ? "dark" : "light"); } catch {}
+      setDark(next);
+    });
   };
 
   const items: DockItemData[] = [
     { icon: <Home size="1em" />, label: "Home", active: pathname === "/" && !section, onClick: () => (pathname === "/" ? toTop() : router.push("/")) },
-    { icon: <Briefcase size="1em" />, label: "Work", active: section === "work" || pathname.startsWith("/projects"), onClick: to("work") },
+    { icon: <Briefcase size="1em" />, label: "Work", active: pathname.startsWith("/projects"), onClick: () => router.push("/projects") },
     { icon: <User size="1em" />, label: "About", active: section === "about", onClick: to("about") },
-    { icon: <Layers size="1em" />, label: "Services", active: section === "services" || pathname.startsWith("/services"), onClick: to("services") },
+    { icon: <Layers size="1em" />, label: "Services", active: pathname.startsWith("/services"), onClick: () => router.push("/services") },
     { icon: <BookOpen size="1em" />, label: "Journal", active: pathname.startsWith("/blog"), onClick: () => router.push("/blog") },
     { icon: <Mail size="1em" />, label: "Contact", active: section === "contact", onClick: to("contact") },
     { icon: <FileText size="1em" />, label: "Resume", onClick: () => window.open("/resume", "_blank") },
@@ -65,9 +66,6 @@ export default function DockNav() {
       </div>
 
       <div className="fixed top-4 left-4 z-[60] flex items-center gap-3 md:top-6 md:left-6">
-        <Link href="/" className={`${display.className} cursor-hover hidden text-xl font-extrabold tracking-wide lg:block`} style={{ fontVariationSettings: "'wdth' 125" }}>
-          SAAD
-        </Link>
         <button onClick={() => setMenu(true)} className="glass cursor-hover rounded-full px-5 py-3 font-mono text-xs tracking-[0.08em] uppercase lg:hidden">
           Menu
         </button>

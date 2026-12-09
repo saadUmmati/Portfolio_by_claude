@@ -1,0 +1,69 @@
+PHASE 10 EXTRA - all the extra effects in one zip
+Branch to make: redesign/phase10-extra   (made from redesign/step-10)
+
+This zip already contains the three small fixes from "step 10b" (SAAD removed, Work/Services icons open their pages),
+so you do NOT need the step-10b zip any more.
+
+Open PowerShell. Do each step in order. Copy one command at a time.
+
+STEP 1 - go to the project
+  cd C:\dev\saad-portfolio
+
+STEP 2 - make sure nothing is half-finished
+  git status
+  (It should say "nothing to commit, working tree clean". If it lists files, tell me before going on.)
+
+STEP 3 - start from step 10 and make the new branch
+  git checkout redesign/step-10
+  git checkout -b redesign/phase10-extra
+
+STEP 4 - put the files in
+  Expand-Archive -Path "$HOME\Downloads\phase10-extra.zip" -DestinationPath "C:\dev\saad-portfolio" -Force
+  Remove-Item "C:\dev\saad-portfolio\_READ-ME-PHASE10-EXTRA.txt"
+
+STEP 5 - install the 3 new packages (for the globe on /services)
+  npm install three-globe topojson-client world-atlas --legacy-peer-deps
+  npm install -D @types/topojson-client --legacy-peer-deps
+
+STEP 6 - run the three checks
+  npm run audit:palette      <- last lines must say  ERRORS: 0
+  npx tsc --noEmit           <- must print nothing
+  npm run build              <- must finish without the word "error"
+
+STEP 7 - look at it in the browser (desktop first, then a narrow window)
+  npm run dev
+  Open  http://localhost:3000   and check, one by one:
+   - the grid background (a violet line scans across), the swarm cursor in the hero, the target cursor everywhere else
+   - Things I've built: only names; hover a card -> pixel transition shows the picture
+   - Let's build.: move the mouse over it -> project pictures trail behind it
+   - About: the sentence "I build LLM-powered AI agents..." decodes letter by letter
+   - Skills section: Tools & integrations scroller (hover pauses a row)
+   - FAQ: questions pop in one by one
+   - Footer: Cubes background, four columns; Stay in the loop box has its own pointer; Follow on LinkedIn leans toward the mouse
+   - Chat: hover the chat button (bottom-left) -> two buttons straight up. Open the chat -> violet electric border on the input
+   - Click the sun/moon icon in the Dock -> the theme grows out of the button as a circle
+   - /services: typewriter heading, globe at the bottom
+   - /blog and a blog article: categories; click "Summarize with AI" -> full-screen pixel loader, then the summary
+   - Contact: paper plane globe on the Send Message box; "Generate outreach message" -> confetti burst; slow AI clicks show the step loader
+  Ctrl + C to stop.
+
+STEP 8 - run the tests
+  Terminal 1:   npm run build
+                npm run start
+  Terminal 2 (a new PowerShell window, same folder):
+                npx playwright test tests/phase10.spec.ts
+                npx playwright test tests/phase7.spec.ts tests/sections.spec.ts
+  When done, press Ctrl + C in Terminal 1.
+
+STEP 9 - save and upload
+  git add -A
+  git commit -m "phase10-extra: extra effects"
+  git push -u origin redesign/phase10-extra
+
+STEP 10 - tell me what looks wrong (a screenshot or a short screen recording helps a lot)
+
+NOTES
+  - Grid Scan uses your violet #8b5cf6 at low strength (so the audit stays at 0 errors) instead of #2e0a6b.
+  - Heavy effects (WebGL background, Cubes, custom cursors, image trail, Magnet) run on desktop with a mouse only.
+    Phones and tablets get a still grid and the normal touch behaviour. Reduced-motion users get no motion effects.
+  - The globe's arcs are decoration (remote work), not client locations.

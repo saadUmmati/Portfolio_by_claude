@@ -4,6 +4,7 @@ import { categoryLabel, isMainService } from "@/data/serviceMeta";
 import { bestImage } from "@/lib/serviceImages";
 import { site } from "@/data/site";
 import SectionHeader from "@/components/kit/SectionHeader";
+import GlobeSection from "@/components/GlobeSection";
 import ServicesExplorer, { type ServiceCard } from "@/components/ServicesExplorer";
 
 const description = "AI agents, on-device AI, mobile, web and consulting services, with a clear scope and a custom quote.";
@@ -34,9 +35,11 @@ export default function ServicesPage() {
         index="00"
         label="Services"
         title="What I can build for you"
+        typewriter
         intro={`${services.length} services across AI agents and automation, on-device AI, mobile, web and consulting. Every one is scoped on a short call and quoted for your project.`}
       />
       <ServicesExplorer services={cards} />
+      <GlobeSection />
     </div>
   );
 }

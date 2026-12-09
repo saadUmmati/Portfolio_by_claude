@@ -24,7 +24,7 @@ export default function ServicesShowcase() {
     <section id="services" className="scroll-mt-20 pt-20 md:pt-32">
       <div className="container-page grid gap-8 pb-14 md:grid-cols-12 md:pb-20">
         <div className="md:col-span-8">
-          <SectionHeader index="03" label="Services" title="I build AI that runs where your users are." />
+          <SectionHeader index="03" label="Services" title="I build AI that runs where your users are." typewriter />
         </div>
         <p className="text-body self-end md:col-span-4">
           Four things I do best. Every other service, from RAG and voice agents to Play Store launches, is on the full list.

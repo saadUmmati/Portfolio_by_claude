@@ -1,12 +1,9 @@
 "use client";
 
-import { useRef } from "react";
 import { techIconRows } from "@/data/techIcons";
 import SectionHeader from "@/components/kit/SectionHeader";
-import { useVelocityMarquee } from "@/lib/useVelocityMarquee";
+import LogoScroller from "@/components/fx/LogoScroller";
 
-const REPEATS = 2;
-const DURATIONS = [80, 100];
 
 const EXPERTISE = ["On-device AI", "LLM agents", "Automation", "Agentic AI"];
 // Short, factual one-liners for tools that are already in the stack above.
@@ -23,11 +20,8 @@ const icon = (label: string) => all.find((t) => t.label === label)?.Icon;
 
 /* Skills block, Desyres-style: statement on the left, and the tools panel anchored to the right corner. */
 export default function ToolsIntegrations() {
-  const root = useRef<HTMLElement>(null);
-  useVelocityMarquee(root, DURATIONS);
-
   return (
-    <section ref={root} id="stack" className=" py-20 md:py-32">
+    <section id="stack" className=" py-20 md:py-32">
       <div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <SectionHeader index="06" label="Skills" title="The right tools change everything." />
@@ -49,28 +43,8 @@ export default function ToolsIntegrations() {
             {all.map((t) => (<li key={t.label}>{t.label}</li>))}
           </ul>
 
-          <div aria-hidden="true" className="mt-5 overflow-hidden rounded-3xl bg-line">
-            {techIconRows.map((row, i) => {
-              const half = Array(REPEATS).fill(row).flat() as typeof row;
-              return (
-                <div key={i} className="overflow-hidden ">
-                  <div data-track className="marquee-track flex w-max">
-                    {[0, 1].map((copy) =>
-                      half.map((item, j) => (
-                        <div
-                          key={`${copy}-${item.label}-${j}`}
-                          data-dup={copy === 1 || j >= row.length ? "" : undefined}
-                          className="flex h-28 w-28 shrink-0 flex-col items-center justify-center gap-3 transition-colors duration-500 hover:bg-accent hover:text-on-accent md:h-32 md:w-32"
-                        >
-                          <item.Icon size={34} />
-                          <span className="px-1 text-center font-mono text-[10px] leading-tight uppercase">{item.label}</span>
-                        </div>
-                      ))
-                    )}
-                  </div>
-                </div>
-              );
-            })}
+          <div className="mt-5">
+            <LogoScroller rows={techIconRows} durations={[70, 90]} />
           </div>
           <p className="text-body mt-5 lg:ml-auto lg:max-w-sm">The latest and most advanced technologies and tools, picked for what ships.</p>
 

@@ -1,7 +1,8 @@
 import DockNav from "@/components/DockNav";
 import Footer from "@/components/Footer";
 import ChatFab from "@/components/ChatFab";
-import CustomCursor from "@/components/CustomCursor";
+import CursorManager from "@/components/CursorManager";
+import SiteBackground from "@/components/SiteBackground";
 import CursorPositionHUD from "@/components/CursorPositionHUD";
 import MotionProvider from "@/components/motion/MotionProvider";
 import ScrollProgress from "@/components/motion/ScrollProgress";
@@ -13,7 +14,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     <MotionProvider>
       <Loader />
       <ScrollProgress />
-      <CustomCursor />
+      <SiteBackground />
+      <CursorManager />
       <CursorPositionHUD />
       <DockNav />
       <main className="flex-1">{children}</main>

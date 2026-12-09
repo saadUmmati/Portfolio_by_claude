@@ -89,14 +89,13 @@ test.describe("desktop", () => {
     expect(await x()).not.toBe(a);
   });
 
-  test("images are optimised at high quality (q=90) and large enough", async ({ page }) => {
+  test("work card pictures are optimised at high quality (q=90) and large enough", async ({ page }) => {
     await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
-    const row = page.locator("#work ul a").first();
-    await row.scrollIntoViewIfNeeded();
-    await row.hover();
-    await page.mouse.move(700, 450);
-    await page.waitForTimeout(800);
-    const img = page.locator("#work div[aria-hidden='true'] img").first();
+    const card = page.locator("#work .pixelated-image-card").first();
+    await card.scrollIntoViewIfNeeded();
+    await card.hover();
+    await page.waitForTimeout(1500);
+    const img = card.locator(".pixelated-image-card__active img").first();
     const src = await img.evaluate((el: HTMLImageElement) => el.currentSrc);
     expect(src).toMatch(/q=90/);
     expect(await img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThanOrEqual(640);

@@ -237,3 +237,24 @@ html.is-loading body {
 @keyframes hero-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
 .hero-zoom { animation: hero-zoom 2200ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 @media (prefers-reduced-motion: reduce) { .hero-zoom { animation: none; } }
+
+/* Hero swarm cursor: particles are drawn above the 3D scene */
+.swarm-hero .swarm-cursor-canvas { z-index: 30; }
+.swarm-hero .swarm-cursor-content { height: 100%; }
+
+/* Logo scroller (Tools & integrations) */
+@keyframes logo-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.logo-track { animation: logo-scroll var(--dur, 60s) linear infinite; }
+.logo-track-rev { animation-direction: reverse; }
+.logo-row:hover .logo-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .logo-track { animation: none; } }
+
+/* Paper plane globe: meridians that turn */
+@keyframes paper-meridian { 0% { transform: scaleX(1); } 50% { transform: scaleX(0.02); } 100% { transform: scaleX(1); } }
+.paper-meridian { animation: paper-meridian 7.8s linear infinite; transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) { .paper-meridian { animation: none; } }
+
+/* Animated theme switch: the new theme grows out of the toggle as a circle */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }

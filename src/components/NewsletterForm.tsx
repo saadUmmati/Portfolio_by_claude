@@ -3,15 +3,16 @@
 import { FaLinkedin } from "react-icons/fa6";
 import { ArrowUpRight } from "lucide-react";
 import { site } from "@/data/site";
+import Magnet from "@/components/rb/Magnet/Magnet";
+import { useDesktopFx } from "@/lib/usePointerFine";
 
 // Note: a true one-click "auto-follow" isn't something any browser or LinkedIn
 // itself allows -- following a page requires the visitor's own logged-in action,
-// by design (a site silently following pages on your behalf on visit would be a
-// real privacy problem, which is exactly why platforms block it). This does the
-// closest honest equivalent: one click opens your LinkedIn company page directly,
-// where they can follow with a single additional click of their own.
+// by design. This does the closest honest equivalent: one click opens your LinkedIn
+// company page, where they can follow with a single additional click of their own.
 export default function NewsletterForm() {
-  return (
+  const desktop = useDesktopFx();
+  const link = (
     <a
       href={site.socials.linkedinCompany}
       target="_blank"
@@ -22,5 +23,13 @@ export default function NewsletterForm() {
       Follow on LinkedIn
       <ArrowUpRight size={14} />
     </a>
+  );
+  // Magnet: the button leans toward the mouse as it gets close (desktop only)
+  return desktop ? (
+    <Magnet padding={90} magnetStrength={3} maxOffset={22}>
+      {link}
+    </Magnet>
+  ) : (
+    link
   );
 }

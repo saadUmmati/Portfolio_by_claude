@@ -2,14 +2,19 @@ import Link from "next/link";
 import Image from "next/image";
 import { site } from "@/data/site";
 import AboutIntro from "@/components/AboutIntro";
+import EncryptedText from "@/components/fx/EncryptedText";
 import ScrubText from "@/components/kit/ScrubText";
 import Reveal from "@/components/Reveal";
 
 // How the portrait is treated: "mono" (greyscale), "tritone" (only the 3 palette colours), "original".
 const PORTRAIT: "mono" | "tritone" | "original" = "original";
 
+// Only this sentence gets the encrypted-text reveal; the rest of the paragraph keeps its scroll-read effect.
+const SENTENCE = "I build LLM-powered AI agents, chatbots, and automation systems, and work as a trained automation engineer connecting tools, APIs, and workflows end to end.";
+
 export default function About() {
   const [intro, focus] = site.about.body.split("\n\n");
+  const cut = focus.indexOf(SENTENCE);
   return (
     <section id="about" className="scroll-mt-24 py-20 md:py-32">
       <div className="container-page">
@@ -57,9 +62,16 @@ export default function About() {
 
           <div className="md:col-span-8">
             <p className="font-mono text-label uppercase">{site.about.heading}</p>
-            <ScrubText className="mt-8 text-[clamp(1.4rem,2.5vw,2.3rem)] leading-[1.22] font-medium tracking-tight">
-              {focus}
-            </ScrubText>
+            <div className="mt-8 text-[clamp(1.4rem,2.5vw,2.3rem)] leading-[1.22] font-medium tracking-tight">
+              {cut > 0 ? (
+                <>
+                  <ScrubText className="inline">{focus.slice(0, cut).trimEnd()}</ScrubText>{" "}
+                  <EncryptedText text={SENTENCE} />
+                </>
+              ) : (
+                <ScrubText>{focus}</ScrubText>
+              )}
+            </div>
             <Reveal>
               <p className="text-body mt-10 max-w-2xl">{intro}</p>
             </Reveal>

@@ -6,6 +6,10 @@ import { FaLinkedin } from "react-icons/fa6";
 import { site } from "@/data/site";
 import Reveal from "@/components/Reveal";
 import AiThinking from "@/components/AiThinking";
+import CoolMode from "@/components/fx/CoolMode";
+import MultiStepLoader from "@/components/fx/MultiStepLoader";
+import PaperPlaneGlobe from "@/components/fx/PaperPlaneGlobe";
+import { useDelayedFlag } from "@/lib/useDelayedFlag";
 
 export default function Contact({ resumeUrl }: { resumeUrl: string }) {
   // Outreach helper state
@@ -100,8 +104,16 @@ export default function Contact({ resumeUrl }: { resumeUrl: string }) {
     }
   }
 
+  const slowOutreach = useDelayedFlag(generating, 900);
+  const slowDraft = useDelayedFlag(drafting, 900);
+
   return (
     <section id="contact" className="scroll-mt-28 py-12 sm:py-16 md:py-20">
+      <MultiStepLoader
+        open={slowOutreach || slowDraft}
+        title={slowDraft ? "Drafting your message" : "Writing your outreach message"}
+        steps={slowDraft ? ["Reading your brief", "Choosing the tone", "Writing a first version"] : ["Reading the role and company", "Matching it to my experience", "Writing the message"]}
+      />
       <div className="container-page grid gap-10 lg:grid-cols-2 lg:items-start">
         {/* Left column */}
         <Reveal>
@@ -168,6 +180,7 @@ export default function Contact({ resumeUrl }: { resumeUrl: string }) {
               />
             </div>
 
+            <CoolMode>
             <button
               onClick={handleGenerate}
               disabled={!company || !role || generating}
@@ -175,6 +188,7 @@ export default function Contact({ resumeUrl }: { resumeUrl: string }) {
             >
               {generating ? "Generating..." : "Generate outreach message"}
             </button>
+            </CoolMode>
             {generating && <AiThinking className="mt-3" label="Drafting your message" steps={["Reading the role and company", "Matching it to my experience", "Writing the message"]} />}
 
             {outreachMessage && (
@@ -198,6 +212,10 @@ export default function Contact({ resumeUrl }: { resumeUrl: string }) {
             onSubmit={handleSend}
             className="liquid-glass flex flex-col gap-4 rounded-3xl p-6"
           >
+            <div className="flex items-center justify-between">
+              <p className="font-mono text-label uppercase">Send a message</p>
+              <PaperPlaneGlobe state={sending ? "sending" : sendStatus === "sent" ? "sent" : "idle"} size={84} />
+            </div>
             <div>
               <label className="text-sm font-medium">Name</label>
               <input

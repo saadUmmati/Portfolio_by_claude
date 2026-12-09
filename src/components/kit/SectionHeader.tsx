@@ -1,3 +1,4 @@
+import TypewriterText from "@/components/fx/TypewriterText";
 import SplitReveal from "@/components/motion/SplitReveal";
 import { display } from "@/components/hero/fonts";
 
@@ -7,11 +8,13 @@ export default function SectionHeader({
   label,
   title,
   intro,
+  typewriter = false,
 }: {
   index: string;
   label: string;
   title: string;
   intro?: string;
+  typewriter?: boolean;
 }) {
   return (
     <div>
@@ -20,9 +23,13 @@ export default function SectionHeader({
         <span className="h-px w-10 bg-ink" />
         <span>{label}</span>
       </p>
-      <SplitReveal as="h2" className={`${display.className} text-h1 mt-6 max-w-5xl font-medium uppercase`}>
-        {title}
-      </SplitReveal>
+      {typewriter ? (
+        <TypewriterText as="h2" text={title} className={`${display.className} text-h1 mt-6 block max-w-5xl font-medium uppercase`} />
+      ) : (
+        <SplitReveal as="h2" className={`${display.className} text-h1 mt-6 max-w-5xl font-medium uppercase`}>
+          {title}
+        </SplitReveal>
+      )}
       {intro && <p className="text-body mt-6 max-w-xl">{intro}</p>}
     </div>
   );

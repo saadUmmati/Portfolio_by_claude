@@ -56,20 +56,18 @@ export default function ChatFab() {
         {/* Sub-options -- only mounted while open, so there's no DOM element for
             the browser to hit-test against when closed. */}
         {open && (
-          <div className="animate-fade-up absolute left-0 bottom-full mb-3 flex flex-col items-start gap-3">
+          <div className="animate-fade-up absolute bottom-full left-1 mb-1.5 flex flex-col items-start gap-1.5">
             <a
               href={`https://wa.me/${site.whatsapp}`}
               target="_blank"
               rel="noreferrer"
               aria-label="Chat on WhatsApp"
-              className="cursor-hover group flex items-center gap-2"
+              className="cursor-hover group relative flex items-center"
             >
-              <span className="liquid-glass-light rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap text-foreground/90 opacity-0 transition-opacity group-hover:opacity-100">
-                WhatsApp me directly
-              </span>
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent shadow-lg shadow-black/20 transition-transform hover:scale-105">
                 <FaWhatsapp size={20} />
               </span>
+              <span className="liquid-glass-light pointer-events-none absolute top-1/2 left-full ml-3 -translate-y-1/2 rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap text-foreground/90 opacity-0 transition-opacity duration-500 group-hover:opacity-100">WhatsApp me directly</span>
             </a>
             <button
               onClick={() => {
@@ -77,14 +75,12 @@ export default function ChatFab() {
                 setOpen(false);
               }}
               aria-label="Chat with AI assistant"
-              className="cursor-hover group flex items-center gap-2"
+              className="cursor-hover group relative flex items-center"
             >
-              <span className="liquid-glass-light rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap text-foreground/90 opacity-0 transition-opacity group-hover:opacity-100">
-                Ask my AI assistant
-              </span>
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent shadow-lg shadow-black/20 transition-transform hover:scale-105">
                 <Sparkles size={18} />
               </span>
+              <span className="liquid-glass-light pointer-events-none absolute top-1/2 left-full ml-3 -translate-y-1/2 rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap text-foreground/90 opacity-0 transition-opacity duration-500 group-hover:opacity-100">Ask my AI assistant</span>
             </button>
           </div>
         )}

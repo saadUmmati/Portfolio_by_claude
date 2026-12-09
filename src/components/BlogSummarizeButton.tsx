@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Sparkles } from "lucide-react";
 import ReactMarkdown from "react-markdown";
-import AiThinking from "@/components/AiThinking";
+import ImageGenLoader from "@/components/fx/ImageGenLoader";
 
 export default function BlogSummarizeButton({
   title,
@@ -20,11 +20,15 @@ export default function BlogSummarizeButton({
     setLoading(true);
     setSummary(null);
     try {
-      const res = await fetch("/api/summarize-blog", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title, text: plainText }),
-      });
+      // the loader stays up for at least ~2 seconds so the animation can be seen, even on a fast reply
+      const [res] = await Promise.all([
+        fetch("/api/summarize-blog", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title, text: plainText }),
+        }),
+        new Promise((r) => setTimeout(r, 2200)),
+      ]);
       const data = await res.json();
       setSummary(data.summary);
     } catch {
@@ -45,9 +49,7 @@ export default function BlogSummarizeButton({
           Summarize with AI
         </button>
       )}
-      {loading && (
-        <AiThinking label="Summarizing" steps={["Reading the article", "Finding the key points", "Writing the summary"]} />
-      )}
+      <ImageGenLoader open={loading} text={"READING"} caption="AI is reading the article" />
       {summary && !loading && (
         <div>
           <p className="flex items-center gap-2 text-xs font-semibold tracking-widest text-accent-text uppercase">

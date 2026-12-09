@@ -9,6 +9,8 @@ import { FaGithub } from "react-icons/fa6";
 import type { Project } from "@/data/projects";
 import type { ProjectStory } from "@/data/projectStories";
 import AiThinking from "@/components/AiThinking";
+import MultiStepLoader from "@/components/fx/MultiStepLoader";
+import { useDelayedFlag } from "@/lib/useDelayedFlag";
 import ArchitectureFlow from "@/components/ArchitectureFlow";
 import ProjectGallery, { type GalleryItem } from "@/components/ProjectGallery";
 import { display } from "@/components/hero/fonts";
@@ -46,6 +48,7 @@ export default function ProjectDetailClient({
 }) {
   const [loading, setLoading] = useState(false);
   const [explanation, setExplanation] = useState<string | null>(null);
+  const slow = useDelayedFlag(loading, 900);
 
   async function handleExplain() {
     if (loading) return;
@@ -84,6 +87,7 @@ export default function ProjectDetailClient({
 
   return (
     <div className="container-page py-8 sm:py-10 md:py-14">
+      <MultiStepLoader open={slow} title="Explaining this project" steps={["Opening the project notes", "Reading the code idea", "Picking the parts that matter", "Writing it in plain words"]} />
       <Link href="/projects" className="cursor-hover inline-flex items-center gap-1.5 font-mono text-label uppercase underline-offset-4 hover:underline">
         <ArrowLeft size={14} /> All projects
       </Link>

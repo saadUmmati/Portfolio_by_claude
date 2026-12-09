@@ -5,6 +5,7 @@ import { Send, Bot, User } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { site } from "@/data/site";
 import AiThinking from "@/components/AiThinking";
+import ElectricBorder from "@/components/rb/ElectricBorder/ElectricBorder";
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -132,14 +133,31 @@ export default function ChatWidget({ autoFocus = true, initialPrompt }: { autoFo
         }}
         className="flex items-center gap-2 border-t border-border p-3 sm:p-4"
       >
-        <input
-          ref={inputRef}
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask a question…"
-          autoFocus={autoFocus}
-          className="cursor-hover flex-1 rounded-full border border-transparent bg-line px-4 py-2.5 text-sm outline-none focus:border-accent"
-        />
+        <ElectricBorder
+          className="flex-1"
+          color="#8b5cf6"
+          glow={0}
+          strands={1}
+          arcs={0}
+          flicker={0.12}
+          chaos={0.22}
+          spread={0.35}
+          thickness={1.3}
+          intensity={0.7}
+          speed={0.6}
+          borderRadius={999}
+          interactive={false}
+          intro={false}
+        >
+          <input
+            ref={inputRef}
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Ask a question…"
+            autoFocus={autoFocus}
+            className="cursor-hover w-full rounded-full border border-transparent bg-line px-4 py-2.5 text-sm outline-none"
+          />
+        </ElectricBorder>
         <button
           type="submit"
           disabled={loading || !input.trim()}
