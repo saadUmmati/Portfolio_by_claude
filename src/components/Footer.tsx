@@ -23,13 +23,11 @@ export default function Footer() {
 
   return (
     <footer className="relative isolate mt-20 overflow-hidden bg-bg pt-20 pb-10">
-      <div className="absolute inset-x-0 top-0 z-20 h-px bg-ink" />
-
       {desktop && (
-        <div aria-hidden="true" className="absolute inset-0 z-0 opacity-70">
+        <div aria-hidden="true" className="absolute top-1/2 left-1/2 z-0 aspect-square w-full -translate-x-1/2 -translate-y-1/2 opacity-70 blur-[1.5px]">
           <Cubes
             key={dark ? "dark" : "light"}
-            gridSize={13}
+            gridSize={20}
             gap={4}
             faceColor={dark ? "#000000" : "#e2e8f0"}
             edgeColor="#8b5cf6"

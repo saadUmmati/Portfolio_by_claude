@@ -81,6 +81,41 @@ test.describe("desktop", () => {
     await expect(page.locator("section[aria-label='Where I work from'] canvas")).toBeVisible({ timeout: 8000 });
   });
 
+  test("/projects shows the same pixel-transition name cards as the home page", async ({ page }) => {
+    await page.goto(`${BASE}/projects`, { waitUntil: "networkidle" });
+    const cards = page.locator(".pixelated-image-card");
+    await expect(cards).toHaveCount(8);
+    await cards.first().hover();
+    await page.waitForTimeout(1600);
+    await expect(cards.first().locator(".pixelated-image-card__active img")).toBeVisible();
+  });
+
+  test("no borders: footer top line, Send a message box, chat window", async ({ page }) => {
+    await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+    const footerTop = await page.locator("footer").evaluate((el) => getComputedStyle(el).borderTopWidth);
+    expect(footerTop).toBe("0px");
+    expect(await page.locator("footer > div.h-px").count()).toBe(0);
+    const form = page.locator("#contact form").first();
+    expect(await form.evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe("0px");
+    await page.getByRole("button", { name: "Contact options" }).hover();
+    await page.getByRole("button", { name: "Chat with AI assistant" }).click();
+    const panel = page.locator(".animate-slide-in-right").first();
+    await expect(panel).toBeVisible();
+    expect(await panel.evaluate((el) => getComputedStyle(el).borderLeftWidth)).toBe("0px");
+  });
+
+  test("footer cubes fill the whole footer", async ({ page }) => {
+    await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+    const footer = page.locator("footer");
+    await footer.evaluate((el) => el.scrollIntoView({ block: "end" }));
+    const f = await footer.boundingBox();
+    const c = await footer.locator(".cubes-canvas").boundingBox();
+    expect(c!.x).toBeLessThanOrEqual(f!.x + 2);
+    expect(c!.x + c!.width).toBeGreaterThanOrEqual(f!.x + f!.width - 2);
+    expect(c!.y).toBeLessThanOrEqual(f!.y + 2);
+    expect(c!.y + c!.height).toBeGreaterThanOrEqual(f!.y + f!.height - 2);
+  });
+
   test("blog has category tabs and a featured article", async ({ page }) => {
     await page.goto(`${BASE}/blog`, { waitUntil: "networkidle" });
     const tabs = page.getByRole("group", { name: "Filter articles" }).getByRole("button");

@@ -22,7 +22,7 @@ export default function SiteBackground() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       {desktop ? (
-        <div className={dark ? "h-full w-full opacity-[0.55]" : "h-full w-full opacity-[0.28]"}>
+        <div className={`absolute -inset-3 blur-[2.5px] ${dark ? "opacity-[0.5]" : "opacity-[0.26]"}`}>
           <GridScan
             key={dark ? "dark" : "light"}
             linesColor={dark ? "#e2e8f0" : "#000000"}
@@ -45,7 +45,7 @@ export default function SiteBackground() {
           />
         </div>
       ) : (
-        <svg className="h-full w-full text-ink opacity-[0.07]" xmlns="http://www.w3.org/2000/svg">
+        <svg className="absolute -inset-3 h-[calc(100%+1.5rem)] w-[calc(100%+1.5rem)] text-ink opacity-[0.07] blur-[1.5px]" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <pattern id="site-grid" width="56" height="56" patternUnits="userSpaceOnUse">
               <path d="M56 0H0V56" fill="none" stroke="currentColor" strokeWidth="1" />

@@ -11,8 +11,12 @@ import { useIsDark } from "@/lib/useIsDark";
 // home: Wah Cantt. The arcs are decorative (remote work reaches anywhere), they are not client locations.
 const HOME = { lat: 33.77, lng: 72.75 };
 const HUBS = [
-  { lat: 25.2, lng: 55.27 }, { lat: 51.5, lng: -0.12 }, { lat: 40.7, lng: -74 },
-  { lat: 1.35, lng: 103.8 }, { lat: 43.65, lng: -79.38 }, { lat: -33.87, lng: 151.2 }, { lat: 24.7, lng: 46.7 },
+  { lat: 25.2, lng: 55.27 }, { lat: 51.5, lng: -0.12 }, { lat: 40.7, lng: -74 }, { lat: 1.35, lng: 103.8 },
+  { lat: 43.65, lng: -79.38 }, { lat: -33.87, lng: 151.2 }, { lat: 24.7, lng: 46.7 }, { lat: 52.52, lng: 13.4 },
+  { lat: 48.85, lng: 2.35 }, { lat: 41.0, lng: 28.97 }, { lat: 35.68, lng: 139.69 }, { lat: 37.56, lng: 126.97 },
+  { lat: -23.55, lng: -46.63 }, { lat: -26.2, lng: 28.04 }, { lat: -1.29, lng: 36.82 }, { lat: 30.04, lng: 31.24 },
+  { lat: 19.07, lng: 72.88 }, { lat: 3.14, lng: 101.69 }, { lat: 37.77, lng: -122.42 }, { lat: 19.43, lng: -99.13 },
+  { lat: 52.37, lng: 4.9 },
 ];
 const arcs = HUBS.map((h) => ({ startLat: HOME.lat, startLng: HOME.lng, endLat: h.lat, endLng: h.lng }));
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -42,6 +46,7 @@ function GlobeMesh({ dark, small }: { dark: boolean; small: boolean }) {
       .arcDashLength(0.45)
       .arcDashGap(2)
       .arcDashAnimateTime(2800)
+      .arcDashInitialGap(() => Math.random())
       .pointsData([HOME])
       .pointColor(() => "#8b5cf6")
       .pointAltitude(0.015)

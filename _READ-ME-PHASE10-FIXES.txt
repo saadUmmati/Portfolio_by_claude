@@ -1,0 +1,63 @@
+PHASE 10 FIXES - second round (apply on top of phase10-extra)
+Branch to make: redesign/phase10-fixes   (made from redesign/phase10-extra)
+
+Open PowerShell. Do each step in order. Copy one command at a time.
+
+STEP 1 - go to the project
+  cd C:\dev\saad-portfolio
+
+STEP 2 - make sure nothing is half-finished
+  git status
+  (It should say "nothing to commit, working tree clean".)
+
+STEP 3 - start from phase10-extra and make the new branch
+  git checkout redesign/phase10-extra
+  git pull
+  git checkout -b redesign/phase10-fixes
+
+STEP 4 - put the files in, and delete the old note files that were committed by accident
+  Expand-Archive -Path "$HOME\Downloads\phase10-fixes.zip" -DestinationPath "C:\dev\saad-portfolio" -Force
+  Remove-Item "C:\dev\saad-portfolio\_READ-ME-PHASE10-FIXES.txt"
+  Remove-Item "C:\dev\saad-portfolio\_READ-ME-PHASE10-EXTRA.txt","C:\dev\saad-portfolio\APPLY-STEP-9.txt","C:\dev\saad-portfolio\APPLY-STEP-10.txt","C:\dev\saad-portfolio\APPLY-PHASE-9A.txt","C:\dev\saad-portfolio\DELETE-THESE-FILES.txt" -ErrorAction SilentlyContinue
+
+STEP 5 - add your AI keys (.env.local, in the project folder; never commit this file)
+  Open .env.example, copy it to a new file named .env.local, and fill in:
+    GEMINI_API_KEY=...        <- already there, keep it
+    GROQ_API_KEY=...          <- new (console.groq.com)
+    OPENROUTER_API_KEY=...    <- new (openrouter.ai/keys)
+  The order used is always: Gemini, then Groq, then OpenRouter. A provider with an empty key is skipped.
+  Later, add the same two new keys on Vercel: Project, Settings, Environment Variables.
+
+STEP 6 - test the AI switching logic (uses fake answers, no real API calls)
+  node --experimental-strip-types scripts/test-ai-fallback.mjs
+  Every line must say PASS.
+
+STEP 7 - run the checks
+  npm run audit:palette      <- last lines must say  ERRORS: 0
+  npx tsc --noEmit           <- must print nothing
+  npm run build              <- must finish without the word "error"
+
+STEP 8 - look at it in the browser
+  npm run dev
+  Check:
+   - /projects: the same name cards and fine pixel transition as the home page
+   - the background grid is softer (small blur), the footer cubes fill the whole footer, no line on top of the footer
+   - Things I've built: much finer pixels on hover
+   - Let's build.: small square pictures in the trail
+   - Contact: no border around the Send a message box; chat window: no border
+   - /services bottom: many more arcs on the globe
+   - Ask the chat a question, then click "Summarize with AI" on a blog post: it should answer
+  Ctrl + C to stop.
+
+STEP 9 - run the tests
+  Terminal 1:   npm run build
+                npm run start
+  Terminal 2:   npx playwright test tests/phase10.spec.ts
+  Ctrl + C in Terminal 1 when done.
+
+STEP 10 - save and upload
+  git add -A
+  git commit -m "phase10 fixes: round 2 and AI fallback chain"
+  git push -u origin redesign/phase10-fixes
+
+STEP 11 - tell me what looks wrong

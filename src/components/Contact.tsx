@@ -210,7 +210,7 @@ export default function Contact({ resumeUrl }: { resumeUrl: string }) {
         <Reveal delay={100}>
           <form
             onSubmit={handleSend}
-            className="liquid-glass flex flex-col gap-4 rounded-3xl p-6"
+            className="flex flex-col gap-4 rounded-3xl bg-line p-6"
           >
             <div className="flex items-center justify-between">
               <p className="font-mono text-label uppercase">Send a message</p>
