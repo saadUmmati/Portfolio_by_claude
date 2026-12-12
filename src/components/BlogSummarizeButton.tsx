@@ -3,7 +3,10 @@
 import { useState } from "react";
 import { Sparkles } from "lucide-react";
 import ReactMarkdown from "react-markdown";
-import ImageGenLoader from "@/components/fx/ImageGenLoader";
+import dynamic from "next/dynamic";
+
+// the full-screen loader code downloads only when "Summarize with AI" is pressed
+const ImageGenLoader = dynamic(() => import("@/components/fx/ImageGenLoader"), { ssr: false });
 
 export default function BlogSummarizeButton({
   title,
@@ -49,7 +52,7 @@ export default function BlogSummarizeButton({
           Summarize with AI
         </button>
       )}
-      <ImageGenLoader open={loading} text={"READING"} caption="AI is reading the article" />
+      {loading && <ImageGenLoader open text={"READING"} caption="AI is reading the article" />}
       {summary && !loading && (
         <div>
           <p className="flex items-center gap-2 text-xs font-semibold tracking-widest text-accent-text uppercase">

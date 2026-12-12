@@ -1,13 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { GridScan } from "@/components/rb/GridScan/GridScan";
+import dynamic from "next/dynamic";
+import { useAfterIdle } from "@/lib/useAfterIdle";
+
+const GridScan = dynamic(() => import("@/components/rb/GridScan/GridScan").then((m) => m.GridScan), { ssr: false });
 import { useDesktopFx } from "@/lib/usePointerFine";
 
 /* Background of the whole portfolio: React Bits Grid Scan, flat violet scan line on thin grid lines.
    Desktop only. Phones and tablets get the same grid as a still SVG (no WebGL, so no battery cost). */
 export default function SiteBackground() {
   const desktop = useDesktopFx();
+  const idle = useAfterIdle();
   const [dark, setDark] = useState(true);
 
   useEffect(() => {
@@ -21,7 +25,7 @@ export default function SiteBackground() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      {desktop ? (
+      {desktop ? idle && (
         <div className={`absolute -inset-3 blur-[2.5px] ${dark ? "opacity-[0.5]" : "opacity-[0.26]"}`}>
           <GridScan
             key={dark ? "dark" : "light"}

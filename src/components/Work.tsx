@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { projects } from "@/data/projects";
+import { projects, homeProjectSlugs } from "@/data/projects";
 import SectionHeader from "@/components/kit/SectionHeader";
 import ProjectCard from "@/components/ProjectCard";
 
@@ -19,7 +19,7 @@ export default function Work() {
 
       <div className="container-page">
         <ul className="grid gap-5 md:grid-cols-2 md:gap-6">
-          {projects.map((p, i) => (
+          {homeProjectSlugs.map((slug) => projects.find((p) => p.slug === slug)!).map((p, i) => (
             <li key={p.slug}>
               <ProjectCard slug={p.slug} title={p.title} category={p.category} tags={p.tags} image={p.image} index={i} priority={i < 2} />
             </li>

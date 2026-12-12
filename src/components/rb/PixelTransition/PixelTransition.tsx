@@ -23,6 +23,7 @@ export interface PixelTransitionProps {
   fps?: number;
   trigger?: 'hover' | 'click';
   active?: boolean;
+  focusable?: boolean; // false when the card sits inside a link that already takes the keyboard focus
   once?: boolean;
   onActiveChange?: (active: boolean) => void;
   aspectRatio?: string;
@@ -68,6 +69,7 @@ function PixelTransition({
   fps = 0,
   trigger = 'hover',
   active,
+  focusable = true,
   once = false,
   onActiveChange,
   aspectRatio = '100%',
@@ -394,7 +396,7 @@ function PixelTransition({
       ref={rootRef}
       className={`pixelated-image-card${className ? ` ${className}` : ''}`}
       style={padded ? style : ({ aspectRatio: ratio, ...style } as React.CSSProperties)}
-      tabIndex={0}
+      tabIndex={focusable ? 0 : -1}
       role={hover ? undefined : 'button'}
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}

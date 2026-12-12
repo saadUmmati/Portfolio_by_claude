@@ -58,7 +58,7 @@ export default function ProjectGallery({ items }: { items: GalleryItem[] }) {
               <span className="relative block aspect-[4/3] w-full">
                 <Image
                   src={g.src}
-                  alt={g.label}
+                  alt=""
                   fill
                   quality={90}
                   sizes="(min-width: 1024px) 420px, (min-width: 640px) 45vw, 100vw"

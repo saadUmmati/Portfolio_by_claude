@@ -64,7 +64,6 @@ const personJsonLd = {
   jobTitle: site.title,
   description: site.tagline,
   email: `mailto:${site.email}`,
-  address: { "@type": "PostalAddress", addressLocality: site.location },
   sameAs: [site.socials.linkedin, site.socials.github].filter(Boolean),
   knowsAbout: site.about.specialties,
 };

@@ -158,6 +158,7 @@ export default function ServiceDetailClient({
 
           {gallery.length > 0 && (
             <Block n={num()} label="Example deliverables">
+              <p className="mb-5 max-w-2xl text-sm opacity-80">Illustrative examples of what this kind of work can look like. They are not screenshots of client work.</p>
               <ProjectGallery items={gallery} />
             </Block>
           )}

@@ -6,8 +6,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { Draggable } from "gsap/Draggable";
 import { useGSAP } from "@gsap/react";
-import { Star } from "lucide-react";
-import { testimonials, platformIcons } from "@/data/testimonials";
+import { testimonials, testimonialWho } from "@/data/testimonials";
 import SectionHeader from "@/components/kit/SectionHeader";
 import { prefersReducedMotion } from "@/lib/motion";
 import "@/lib/motion";
@@ -92,10 +91,9 @@ export default function Testimonials() {
         <div ref={track} className="flex w-max select-none">
           {[0, 1].map((copy) =>
             testimonials.map((t, i) => {
-              const PlatformIcon = platformIcons[t.platform];
               return (
                 <figure
-                  key={`${copy}-${t.name}-${t.platform}`}
+                  key={`${copy}-${t.name}`}
                   data-card
                   aria-hidden={copy === 1 || undefined}
                   className="mr-10 flex w-[min(90vw,46rem)] shrink-0 items-start gap-5 md:mr-20 md:gap-9"
@@ -112,16 +110,10 @@ export default function Testimonials() {
                   <div className="min-w-0 pt-1">
                     <p className="text-[clamp(1.6rem,3.2vw,2.6rem)] leading-none font-bold tracking-tight uppercase">{t.name}</p>
                     <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase">
-                      <span>{t.role}, {t.company}</span>
-                      <span className="flex items-center gap-1.5 text-accent-text">
-                        {PlatformIcon && <PlatformIcon size={12} />}
-                        {t.platform}
-                        <span className="flex" aria-label={`${t.rating} out of 5 stars`}>
-                          {Array.from({ length: 5 }).map((_, j) => (
-                            <Star key={j} size={11} fill={j < t.rating ? "currentColor" : "none"} strokeWidth={j < t.rating ? 0 : 1.5} />
-                          ))}
-                        </span>
-                      </span>
+                      {testimonialWho(t) && <span>{testimonialWho(t)}</span>}
+                      <Link href={`/projects/${t.projectSlug}`} tabIndex={copy === 1 ? -1 : undefined} className="cursor-hover text-accent-text underline underline-offset-4">
+                        {t.project}
+                      </Link>
                     </p>
                     <blockquote className="mt-5 text-[15px] leading-relaxed md:text-base">&ldquo;{t.quote}&rdquo;</blockquote>
                   </div>

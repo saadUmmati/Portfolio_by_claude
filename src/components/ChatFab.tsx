@@ -5,7 +5,10 @@ import { usePathname } from "next/navigation";
 import { MessageCircle, Sparkles, X } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { site } from "@/data/site";
-import ChatPanel from "@/components/ChatPanel";
+import dynamic from "next/dynamic";
+
+// The chat window (markdown renderer, electric border) loads the first time it is opened, not with the page.
+const ChatPanel = dynamic(() => import("@/components/ChatPanel"), { ssr: false });
 import { OPEN_CHAT_EVENT } from "@/components/AskBar";
 
 // matchMedia doesn't fire change events for this particular check in practice (a
@@ -25,6 +28,8 @@ export default function ChatFab() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
+  const [chatSeen, setChatSeen] = useState(false);
+  if (chatOpen && !chatSeen) setChatSeen(true); // keeps it mounted after the first open so the close animation still plays
   const [prompt, setPrompt] = useState<string | undefined>();
 
   // Anything on the page (hero ask bar, chips) can open the chat with a question
@@ -52,6 +57,8 @@ export default function ChatFab() {
         className="fixed bottom-6 left-6 z-40 h-14 w-14"
         onMouseEnter={canHover ? () => setOpen(true) : undefined}
         onMouseLeave={canHover ? () => setOpen(false) : undefined}
+        onFocusCapture={(e) => { if ((e.target as HTMLElement).matches(":focus-visible")) setOpen(true); }}
+        onBlurCapture={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false); }}
       >
         {/* Sub-options -- only mounted while open, so there's no DOM element for
             the browser to hit-test against when closed. */}
@@ -97,7 +104,7 @@ export default function ChatFab() {
         </button>
       </div>
 
-      <ChatPanel open={chatOpen} onClose={() => { setChatOpen(false); setPrompt(undefined); }} initialPrompt={prompt} />
+      {chatSeen && <ChatPanel open={chatOpen} onClose={() => { setChatOpen(false); setPrompt(undefined); }} initialPrompt={prompt} />}
     </>
   );
 }

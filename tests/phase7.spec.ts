@@ -73,7 +73,9 @@ test.describe("desktop", () => {
 
   test("tools & integrations: the tools panel sits in the right half", async ({ page }) => {
     await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
-    const panel = page.locator("#stack [data-track]").first().locator("xpath=ancestor::div[contains(@class,'rounded-3xl')][1]");
+    await page.locator("#stack").scrollIntoViewIfNeeded(); // the section loads when you scroll near it
+    const panel = page.locator("#stack .logo-scroller");
+    await panel.waitFor({ state: "attached" });
     await panel.scrollIntoViewIfNeeded();
     const box = (await panel.boundingBox())!;
     expect(box.x + box.width / 2).toBeGreaterThan(720);

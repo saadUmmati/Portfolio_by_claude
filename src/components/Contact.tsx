@@ -108,7 +108,7 @@ export default function Contact({ resumeUrl }: { resumeUrl: string }) {
   const slowDraft = useDelayedFlag(drafting, 900);
 
   return (
-    <section id="contact" className="scroll-mt-28 py-12 sm:py-16 md:py-20">
+    <section className="py-12 sm:py-16 md:py-20">
       <MultiStepLoader
         open={slowOutreach || slowDraft}
         title={slowDraft ? "Drafting your message" : "Writing your outreach message"}
@@ -167,12 +167,14 @@ export default function Contact({ resumeUrl }: { resumeUrl: string }) {
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <input
+                aria-label="Company name"
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
                 placeholder="Company name"
                 className="cursor-hover rounded-xl border border-transparent bg-line px-3.5 py-2.5 text-sm outline-none focus:border-accent"
               />
               <input
+                aria-label="Role title"
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
                 placeholder="Role title (e.g. ML Engineer)"
@@ -217,8 +219,10 @@ export default function Contact({ resumeUrl }: { resumeUrl: string }) {
               <PaperPlaneGlobe state={sending ? "sending" : sendStatus === "sent" ? "sent" : "idle"} size={84} />
             </div>
             <div>
-              <label className="text-sm font-medium">Name</label>
+              <label htmlFor="contact-name" className="text-sm font-medium">Name</label>
               <input
+                id="contact-name"
+                autoComplete="name"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -227,8 +231,10 @@ export default function Contact({ resumeUrl }: { resumeUrl: string }) {
               />
             </div>
             <div>
-              <label className="text-sm font-medium">Email</label>
+              <label htmlFor="contact-email" className="text-sm font-medium">Email</label>
               <input
+                id="contact-email"
+                autoComplete="email"
                 required
                 type="email"
                 value={email}
@@ -239,7 +245,7 @@ export default function Contact({ resumeUrl }: { resumeUrl: string }) {
             </div>
             <div>
               <div className="flex items-center justify-between">
-                <label className="text-sm font-medium">Message</label>
+                <label htmlFor="contact-message" className="text-sm font-medium">Message</label>
                 <button
                   type="button"
                   onClick={() => setAiWriterOpen((o) => !o)}
@@ -257,6 +263,7 @@ export default function Contact({ resumeUrl }: { resumeUrl: string }) {
                   </p>
                   <div className="mt-2 flex gap-2">
                     <input
+                      aria-label="What should the message say?"
                       value={brief}
                       onChange={(e) => setBrief(e.target.value)}
                       onKeyDown={(e) => {
@@ -282,6 +289,7 @@ export default function Contact({ resumeUrl }: { resumeUrl: string }) {
               )}
 
               <textarea
+                id="contact-message"
                 required
                 value={msg}
                 onChange={(e) => setMsg(e.target.value)}
@@ -304,12 +312,12 @@ export default function Contact({ resumeUrl }: { resumeUrl: string }) {
               )}
             </button>
             {sendStatus === "sent" && (
-              <p className="flex items-center gap-1.5 text-sm text-accent-text">
+              <p role="status" className="flex items-center gap-1.5 text-sm text-accent-text">
                 <Check size={14} /> Message sent — I&apos;ll get back to you soon.
               </p>
             )}
             {sendStatus === "error" && (
-              <p className="text-sm text-ink">
+              <p role="alert" className="text-sm text-ink">
                 Something went wrong sending that. Try again, or email me directly at{" "}
                 <a href={`mailto:${site.email}`} className="underline">
                   {site.email}

@@ -23,3 +23,12 @@ const snapshot = () => window.matchMedia(QUERY).matches && !window.matchMedia(RE
 export function useDesktopFx() {
   return useSyncExternalStore(subscribe, snapshot, () => false);
 }
+
+// wide screens only (the Dock shows from 1024px up); unlike useDesktopFx this does not care about the mouse or reduced motion
+const WIDE = "(min-width: 1024px)";
+function subscribeWide(cb: () => void) {
+  const m = window.matchMedia(WIDE);
+  m.addEventListener("change", cb);
+  return () => m.removeEventListener("change", cb);
+}
+export const useWideScreen = () => useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE).matches, () => false);

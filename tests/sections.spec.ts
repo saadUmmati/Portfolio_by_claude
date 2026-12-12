@@ -17,10 +17,10 @@ test.describe("desktop", () => {
     expect(body.length).toBeLessThan(1_000_000); // was ~1.96 MB
   });
 
-  test("work: every project is a name card (pixel transition) and opens its own page", async ({ page }) => {
+  test("work: every home project is a name card (pixel transition) and opens its own page", async ({ page }) => {
     await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
     const cards = page.locator("#work a[href^='/projects/']");
-    expect(await cards.count()).toBeGreaterThanOrEqual(8);
+    expect(await cards.count()).toBe(4);
     await expect(cards.first().locator("h3")).toBeVisible();
     await cards.first().click();
     await expect(page).toHaveURL(/\/projects\/.+/);

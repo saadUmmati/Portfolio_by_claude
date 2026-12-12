@@ -14,6 +14,7 @@ test("experience: chroma grid cards, click shows details, filters work", async (
   await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
   const section = page.locator("#experience");
   await section.evaluate((el) => el.scrollIntoView({ block: "start" }));
+  await section.locator("a[href^='#']").first().waitFor({ state: "attached" }); // the section loads when you scroll near it
   const cards = section.locator("a[href^='#']");
   const n = await cards.count();
   expect(n).toBeGreaterThan(2);

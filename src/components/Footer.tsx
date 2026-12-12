@@ -2,13 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, Sparkles } from "lucide-react";
+import { Mail, Sparkles } from "lucide-react";
 import { site } from "@/data/site";
 import { footerColumns, footerSocials } from "@/data/misc";
 import BackToTop from "@/components/BackToTop";
 import NewsletterForm from "@/components/NewsletterForm";
 import FollowingPointerCard from "@/components/FollowingPointerCard";
-import Cubes from "@/components/rb/Cubes/Cubes";
+import dynamic from "next/dynamic";
+import { useAfterIdle } from "@/lib/useAfterIdle";
+
+const Cubes = dynamic(() => import("@/components/rb/Cubes/Cubes"), { ssr: false });
 import { useDesktopFx } from "@/lib/usePointerFine";
 import { useIsDark } from "@/lib/useIsDark";
 
@@ -19,11 +22,12 @@ const linkCls = "cursor-hover inline-block transition-all duration-500 hover:tra
    Cubes is a canvas, so it is desktop only; phones get the plain footer. */
 export default function Footer() {
   const desktop = useDesktopFx();
+  const idle = useAfterIdle();
   const dark = useIsDark();
 
   return (
     <footer className="relative isolate mt-20 overflow-hidden bg-bg pt-20 pb-10">
-      {desktop && (
+      {desktop && idle && (
         <div aria-hidden="true" className="absolute top-1/2 left-1/2 z-0 aspect-square w-full -translate-x-1/2 -translate-y-1/2 opacity-70 blur-[1.5px]">
           <Cubes
             key={dark ? "dark" : "light"}
@@ -53,9 +57,9 @@ export default function Footer() {
               <p className="flex items-center gap-1.5 text-xs font-semibold tracking-widest text-accent-text uppercase">
                 <Sparkles size={13} /> Stay in the loop
               </p>
-              <h3 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">
+              <h2 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">
                 Get updates on AI, on-device engineering &amp; freelancing
-              </h3>
+              </h2>
               <p className="mt-1 text-sm">Follow along on LinkedIn: no spam, just real work and lessons learned.</p>
             </div>
             <NewsletterForm />
@@ -76,17 +80,13 @@ export default function Footer() {
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-line"><Mail size={13} /></span>
                 {site.email}
               </a>
-              <p className="flex items-center gap-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-line"><MapPin size={13} /></span>
-                {site.location}
-              </p>
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
             {footerColumns.map((col) => ({ ...col, links: col.heading === "Contact" ? col.links.filter((l) => l.label !== "LinkedIn" && l.label !== "GitHub") : col.links })).map((col) => (
               <div key={col.heading}>
-                <h3 className="font-mono text-label uppercase">{col.heading}</h3>
+                <h2 className="font-mono text-label uppercase">{col.heading}</h2>
                 <ul className="mt-4 space-y-2.5 text-sm">
                   {col.links.map((l) => (
                     <li key={l.label}>
@@ -101,7 +101,7 @@ export default function Footer() {
               </div>
             ))}
             <div>
-              <h3 className="font-mono text-label uppercase">Socials</h3>
+              <h2 className="font-mono text-label uppercase">Socials</h2>
               <ul className="mt-4 space-y-2.5 text-sm">
                 {footerSocials.map((s) => (
                   <li key={s.label}>

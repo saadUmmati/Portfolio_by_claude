@@ -100,7 +100,7 @@ export default function Loader() {
         className="fixed inset-0 z-[300] flex flex-col justify-between bg-black p-5 text-paper md:p-10"
       >
         <p data-fade className="font-mono text-xs tracking-[0.08em] uppercase">
-          {site.title} / {site.location}
+          {site.title}
         </p>
 
         <div className="relative">

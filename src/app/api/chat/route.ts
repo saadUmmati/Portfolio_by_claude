@@ -8,7 +8,7 @@ import { generateText, aiConfigured, NOT_CONNECTED, type AiMessage } from "@/lib
 // AI replies come from src/lib/ai.ts (Gemini, then Groq, then OpenRouter as each runs out of credits).
 
 const experienceContext = experience
-  .map((e) => `- ${e.role} at ${e.company} (${e.period}, ${e.location}): ${e.description}`)
+  .map((e) => `- ${e.role} at ${e.company} (${e.period}): ${e.description}`)
   .join("\n");
 
 const servicesContext = services

@@ -33,11 +33,12 @@ export default function Faq() {
   const items: AnimatedListEntry[] = faqs.slice(0, count).map((f, i) => ({ id: i, title: f.question, description: f.answer }));
 
   return (
-    <section ref={section} id="faq" className="py-20 md:py-32">
+    <section ref={section} className="py-20 md:py-32">
       <div className="container-page">
         <SectionHeader index="09" label="FAQ" title="Questions, answered." intro="Straight answers on how I work, what it costs to get started, and what to expect." />
         <div className="mt-12 max-w-4xl">
           <AnimatedList
+              ariaLabel="Frequently asked questions"
             items={items}
             animation="slide"
             stagger={0.06}

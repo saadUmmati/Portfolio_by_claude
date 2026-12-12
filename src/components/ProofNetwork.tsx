@@ -4,26 +4,6 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import { proofCategories, ProofNode } from "@/data/proofNetwork";
 import SectionHeader from "@/components/kit/SectionHeader";
 
-function useClock(timeZone: string) {
-  const [time, setTime] = useState("--:--:--");
-  useEffect(() => {
-    function update() {
-      setTime(
-        new Intl.DateTimeFormat("en-GB", {
-          timeZone,
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: false,
-        }).format(new Date())
-      );
-    }
-    update();
-    const id = setInterval(update, 1000);
-    return () => clearInterval(id);
-  }, [timeZone]);
-  return time;
-}
 
 interface Point {
   x: number;
@@ -45,8 +25,6 @@ export default function ProofNetwork() {
   const [linePoints, setLinePoints] = useState<{ id: string; a: Point; b: Point; color: string }[]>([]);
   const [hovered, setHovered] = useState<string | null>(null);
 
-  const pktTime = useClock("Asia/Karachi");
-  const nyTime = useClock("America/New_York");
 
   const measure = useCallback(() => {
     const panel = panelRef.current;
@@ -94,7 +72,7 @@ export default function ProofNetwork() {
   const hoveredNode = allNodes.find((n) => n.id === hovered);
 
   return (
-    <section id="proof" className="py-20 md:py-32">
+    <section className="py-20 md:py-32">
       <div className="container-page">
         <SectionHeader
           index="04"
@@ -213,16 +191,6 @@ export default function ProofNetwork() {
               );
             })()}
 
-          <div className="absolute bottom-4 left-4 space-y-1 font-mono text-xs text-muted">
-            <div className="flex items-center gap-2">
-              <span className="text-accent-text">PKT</span>
-              {pktTime}
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-accent-text">EST</span>
-              {nyTime}
-            </div>
-          </div>
         </div>
 
         {/* Mobile fallback: clean card grid, no scatter positioning */}

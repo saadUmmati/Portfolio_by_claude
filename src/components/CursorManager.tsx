@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import TargetCursor from "@/components/rb/TargetCursor/TargetCursor";
+import dynamic from "next/dynamic";
+import { useAfterIdle } from "@/lib/useAfterIdle";
+
+const TargetCursor = dynamic(() => import("@/components/rb/TargetCursor/TargetCursor"), { ssr: false });
 import { useDesktopFx } from "@/lib/usePointerFine";
 
 type Mode = "target" | "hero" | "own";
@@ -13,6 +16,7 @@ type Mode = "target" | "hero" | "own";
    Desktop mice only: phones and tablets keep the normal touch behaviour. */
 export default function CursorManager() {
   const desktop = useDesktopFx();
+  const idle = useAfterIdle();
   const [mode, setMode] = useState<Mode>("target");
 
   useEffect(() => {
@@ -26,7 +30,7 @@ export default function CursorManager() {
     return () => window.removeEventListener("pointermove", onMove);
   }, [desktop]);
 
-  if (!desktop || mode !== "target") return null;
+  if (!desktop || !idle || mode !== "target") return null;
   return (
     <TargetCursor
       targetSelector="a, button, input, textarea, select, summary, [role='button'], .cursor-hover"

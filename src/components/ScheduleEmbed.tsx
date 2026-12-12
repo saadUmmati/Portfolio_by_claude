@@ -6,9 +6,11 @@ import { Loader2 } from "lucide-react";
 // Your real Calendly link, used as the default. Override by setting
 // NEXT_PUBLIC_CALENDLY_URL in .env.local if you ever want to swap it.
 const DEFAULT_CALENDLY_URL = "https://calendly.com/saadiahmed";
-const CALENDLY_URL = process.env.NEXT_PUBLIC_CALENDLY_URL || DEFAULT_CALENDLY_URL;
+const CALENDLY_BASE = (process.env.NEXT_PUBLIC_CALENDLY_URL || DEFAULT_CALENDLY_URL).replace(/\/$/, "");
 
-export default function ScheduleEmbed() {
+// eventSlug = the last part of one Calendly event link (calendly.com/<you>/<eventSlug>). Without it the whole page is shown.
+export default function ScheduleEmbed({ eventSlug }: { eventSlug?: string }) {
+  const CALENDLY_URL = eventSlug ? `${CALENDLY_BASE}/${eventSlug}` : CALENDLY_BASE;
   const [status, setStatus] = useState<"loading" | "loaded" | "error">("loading");
 
   useEffect(() => {
@@ -36,7 +38,7 @@ export default function ScheduleEmbed() {
       clearTimeout(timeout);
       document.body.removeChild(script);
     };
-  }, []);
+  }, [CALENDLY_URL]);
 
   if (!CALENDLY_URL) {
     return (
@@ -82,7 +84,7 @@ export default function ScheduleEmbed() {
         </div>
       )}
       <div
-        className={`calendly-inline-widget w-full min-w-[280px] rounded-2xl border border-border ${
+        className={`calendly-inline-widget w-full min-w-[280px] rounded-2xl ${
           status === "loaded" ? "h-[650px] sm:h-[700px]" : "hidden"
         }`}
         data-url={CALENDLY_URL}

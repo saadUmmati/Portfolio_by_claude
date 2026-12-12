@@ -3,7 +3,11 @@
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { BookOpen, Briefcase, FileText, Home, Layers, Mail, Moon, Sun, User } from "lucide-react";
-import Dock, { type DockItemData } from "@/components/rb/Dock/Dock";
+import dynamic from "next/dynamic";
+import type { DockItemData } from "@/components/rb/Dock/Dock";
+import { useWideScreen } from "@/lib/usePointerFine";
+
+const Dock = dynamic(() => import("@/components/rb/Dock/Dock"), { ssr: false });
 import MenuOverlay from "@/components/MenuOverlay";
 import { useMotion } from "@/components/motion/MotionProvider";
 import { switchTheme } from "@/lib/themeTransition";
@@ -13,6 +17,7 @@ const SECTIONS = ["work", "about", "services", "experience", "contact"];
 /* Navigation as a vertical dock on the right edge (icons grow toward the mouse, labels on hover).
    Phones get a Menu button at the top-left that opens the full-screen menu instead. */
 export default function DockNav() {
+  const wide = useWideScreen();
   const pathname = usePathname();
   const router = useRouter();
   const { lenisRef } = useMotion();
@@ -62,7 +67,7 @@ export default function DockNav() {
   return (
     <>
       <div className="dock-host pointer-events-none fixed inset-y-0 right-0 z-[60] hidden w-28 lg:block">
-        <Dock items={items} position="right" showLabels showIndicators tiles={false} accentColor="#8b5cf6" />
+        {wide && <Dock items={items} position="right" showLabels showIndicators tiles={false} accentColor="#8b5cf6" />}
       </div>
 
       <div className="fixed top-4 left-4 z-[60] flex items-center gap-3 md:top-6 md:left-6">

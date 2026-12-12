@@ -43,7 +43,8 @@ export default function TypewriterText({
   const shown = reduced ? text.length : n;
   const done = shown >= text.length;
   return (
-    <Tag ref={ref as never} className={className} aria-label={text}>
+    <Tag ref={ref as never} className={className}>
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true">
         {text.slice(0, shown)}
         <span className={`ml-1 inline-block h-[0.85em] w-[0.08em] translate-y-[0.1em] bg-accent ${done ? "animate-pulse" : ""}`} />

@@ -7,65 +7,27 @@ export interface MeetingType {
 }
 
 // Each active meeting type gets its own /schedule/[slug] booking page with a Calendly embed.
+// The slug MUST match the last part of the matching Calendly event link: calendly.com/<your-name>/<slug>
 export const meetingTypes: MeetingType[] = [
+  {
+    slug: "project-discussion",
+    title: "Project Discussion",
+    duration: "30 min",
+    description: "Tell me about your project: what you want to build, the timeline, and what it should cost. You leave with a clear next step and a quote.",
+    active: true,
+  },
   {
     slug: "technical-consultation",
     title: "Technical Consultation",
-    duration: "30 min",
-    description:
-      "Get expert advice on your Android or web project. Discuss architecture, tech stack, and best practices.",
-    active: true,
-  },
-  {
-    slug: "on-device-ai-consultation",
-    title: "On-Device AI Consultation",
-    duration: "30 min",
-    description:
-      "Discuss whether an on-device AI feature (clustering, semantic search, classification) is feasible for your app, and how to approach it.",
-    active: true,
-  },
-  {
-    slug: "android-architecture-review",
-    title: "Android Architecture Review",
     duration: "45 min",
-    description:
-      "A deep-dive review of your Android app's architecture, with actionable recommendations for MVVM, background work, and scalability.",
-    active: true,
-  },
-  {
-    slug: "career-mentorship",
-    title: "Career & Job Search Mentorship",
-    duration: "45 min",
-    description:
-      "One-on-one mentoring for developers navigating certifications, portfolios, or the AI/ML job search.",
+    description: "Expert advice on your AI, Android, automation or web project: architecture, tech stack and the best way to get it built.",
     active: true,
   },
   {
     slug: "quick-questions",
     title: "Quick Questions",
     duration: "15 min",
-    description: "Have a quick question? Book a short call to get immediate answers and guidance.",
-    active: true,
-  },
-  {
-    slug: "project-discussion",
-    title: "Project Discussion",
-    duration: "45 min",
-    description: "Discuss your project requirements, timeline, and get a quote for development services.",
-    active: true,
-  },
-  {
-    slug: "freelance-contract-discussion",
-    title: "Freelance / Contract Discussion",
-    duration: "30 min",
-    description: "Talk through scope and terms for a freelance or contract engagement.",
-    active: true,
-  },
-  {
-    slug: "general-meeting",
-    title: "General Meeting",
-    duration: "30 min",
-    description: "Schedule a meeting for any other topic not covered above. Flexible discussion on your needs.",
+    description: "A short call for a quick question and immediate guidance.",
     active: true,
   },
 ];

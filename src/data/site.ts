@@ -13,8 +13,7 @@ export const site = {
     "I build on-device AI, LLM-powered agents, and automation systems — from Android apps with real-time ML clustering to AI-powered products shipped end to end.",
   email: "msaadisiddiqui@gmail.com",
   whatsapp: "923125696938",
-  location: "Wah Cantt, Pakistan",
-  availability: "Available for New Opportunities",
+  availability: "Available for new AI projects",
   socials: {
     linkedin: "https://www.linkedin.com/in/muhammadsaadahmed/",
     linkedinCompany: "https://www.linkedin.com/company/saad-tech-works",
@@ -32,9 +31,10 @@ export const site = {
   ] as Stat[],
   about: {
     heading: "Hi, I'm Muhammad Saad Ahmed — AI Engineer",
-    body: `I'm a BSCS graduate (NUTECH '25) working as an AI Automation Engineer at HashDev Solutions. I previously worked as an AI Systems Engineer at CloudGate Technologies, and I'm also Co-Founder & COO at SHS Creators.
+    body: `I'm an AI Automation Engineer at HashDev Solutions and Co-Founder & COO at SHS Creators. Before that, I worked as an AI Systems Engineer at CloudGate Technologies.
 
-I specialize in bringing machine learning on-device — real-time clustering, ONNX-optimized models, and semantic search — into production Android apps. Beyond mobile, I build LLM-powered AI agents, chatbots, and automation systems, and work as a trained automation engineer connecting tools, APIs, and workflows end to end.`,
+I specialize in bringing machine learning on-device into production Android apps. Beyond mobile, I build LLM-powered AI agents, chatbots, and automation systems, and work as a trained automation engineer connecting tools, APIs, and workflows end to end.
+`,
     specialties: [
       "On-Device AI & ML (ONNX, quantized models)",
       "AI Agents & LLM Integration",
@@ -45,8 +45,6 @@ I specialize in bringing machine learning on-device — real-time clustering, ON
       "Google Professional ML Engineer (Certified)",
       "AWS ML Specialty (Certified)",
       "AWS Certified DevOps Engineer – Professional (Certified)",
-      "National Financial Literacy Program for Youth (NIBAF)",
-      "Create a Website Using WordPress (Coursera)",
       "Content Creation (LinkedIn, 12,000+ followers)",
       "Mobile App Architecture",
       "API Development & Integration",

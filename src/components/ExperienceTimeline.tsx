@@ -30,7 +30,7 @@ export default function ExperienceTimeline() {
   const active = items.find((e) => e.id === selected) ?? items[0];
 
   return (
-    <section id="experience" className="scroll-mt-28 py-20 md:py-32">
+    <section className="py-20 md:py-32">
       <div className="container-page">
         <SectionHeader index="07" label="Experience" title="Where I’ve worked" intro="My professional journey and the roles I’ve held throughout my career." />
 
@@ -74,7 +74,7 @@ export default function ExperienceTimeline() {
                 )}
                 <div>
                   <h3 className="text-2xl font-bold">{active.company}</h3>
-                  <p className="font-mono text-label uppercase">{active.location} · {active.period}</p>
+                  <p className="font-mono text-label uppercase">{active.period}</p>
                 </div>
               </div>
               {active.companyUrl && (

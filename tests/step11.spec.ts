@@ -32,13 +32,13 @@ test("blog article: copy link works", async ({ page, context }) => {
   await expect(page.getByRole("button", { name: "Link copied" }).first()).toBeVisible();
 });
 
-test("testimonials: every card has a quote, a name and a star rating", async ({ page }) => {
+test("testimonials: every card has a quote, a name and a link to its project", async ({ page }) => {
   await page.goto(`${BASE}/testimonials`, { waitUntil: "networkidle" });
   const cards = page.locator("figure");
-  expect(await cards.count()).toBeGreaterThanOrEqual(4);
+  expect(await cards.count()).toBe(8);
   await expect(cards.first().locator("blockquote")).toBeVisible();
   await expect(cards.first().locator("figcaption")).toBeVisible();
-  await expect(cards.first().getByRole("img", { name: /out of 5 stars/ })).toBeVisible();
+  await expect(cards.first().getByRole("link", { name: /↗/ })).toBeVisible();
 });
 
 test("schedule: meeting cards open a booking page with the embed frame", async ({ page }) => {
@@ -78,6 +78,7 @@ test("proof network: soft shapes, no outlines, hover shows a card", async ({ pag
   const section = page.locator("#proof");
   await section.evaluate((el) => el.scrollIntoView({ block: "start" }));
   const node = section.getByRole("button").first();
+  await node.waitFor({ state: "attached" });
   await node.hover();
   await expect(section.locator(".shadow-xl")).toBeVisible();
   expect(await node.evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe("0px");
@@ -101,4 +102,16 @@ test("phone: no sideways scroll on the step 11 pages", async ({ browser }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), p).toBeLessThanOrEqual(1);
   }
   await ctx.close();
+});
+
+test("step 13b: no location, no clocks, no example images, 3 meeting types, 5 FAQs", async ({ page }) => {
+  await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+  const text = await page.locator("body").innerText();
+  expect(text).not.toMatch(/Wah Cantt|Karachi|Pakistan|PKT/);
+  await page.goto(`${BASE}/schedule`, { waitUntil: "networkidle" });
+  expect(await page.locator("main ul a[href^='/schedule/']").count()).toBe(3);
+  await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+  await page.locator("#faq").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(2600);
+  expect(await page.locator("#faq [role='option']").count()).toBe(5);
 });

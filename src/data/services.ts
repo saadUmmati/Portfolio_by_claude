@@ -40,6 +40,7 @@ export const services: Service[] = [
       { label: "Chatbot conversation flow", src: "/images/gallery/chatbot-conversation-flow.jpg" },
     ],
   },
+
   {
     slug: "multi-step-autonomous-agents",
     category: "🧠 AI Agents & Automation",
@@ -59,6 +60,7 @@ export const services: Service[] = [
       { label: "Agent tool-calling diagram", src: "/images/gallery/agent-tool-calling-diagram.jpg" },
     ],
   },
+
   {
     slug: "rag-implementation",
     category: "🧠 AI Agents & Automation",
@@ -78,6 +80,7 @@ export const services: Service[] = [
       { label: "RAG", src: "/images/gallery/rag-implementation.jpg" },
     ],
   },
+
   {
     slug: "llm-fine-tuning-prompt-engineering",
     category: "🧠 AI Agents & Automation",
@@ -97,6 +100,7 @@ export const services: Service[] = [
       { label: "LLM fine-tuning & prompt engineering", src: "/images/gallery/llm-fine-tuning-prompt-engineering.jpg" },
     ],
   },
+
   {
     slug: "workflow-automation-n8n-zapier-make",
     category: "🧠 AI Agents & Automation",
@@ -116,6 +120,7 @@ export const services: Service[] = [
       { label: "n8n workflow diagram", src: "/images/gallery/n8n-workflow-diagram.jpg" },
     ],
   },
+
   {
     slug: "b2b-sales-automation-lead-enrichment",
     category: "🧠 AI Agents & Automation",
@@ -135,6 +140,7 @@ export const services: Service[] = [
       { label: "B2B sales & lead enrichment", src: "/images/gallery/b2b-sales-automation-lead-enrichment.jpg" },
     ],
   },
+
   {
     slug: "customer-support-automation",
     category: "🧠 AI Agents & Automation",
@@ -154,6 +160,7 @@ export const services: Service[] = [
       { label: "Customer support automation", src: "/images/gallery/customer-support-automation.jpg" },
     ],
   },
+
   {
     slug: "ai-content-generation-pipelines",
     category: "🧠 AI Agents & Automation",
@@ -173,6 +180,7 @@ export const services: Service[] = [
       { label: "AI content generation pipelines", src: "/images/gallery/ai-content-generation-pipelines.jpg" },
     ],
   },
+
   {
     slug: "email-crm-automation",
     category: "🧠 AI Agents & Automation",
@@ -192,6 +200,7 @@ export const services: Service[] = [
       { label: "Email & CRM automation", src: "/images/gallery/email-crm-automation.jpg" },
     ],
   },
+
   {
     slug: "voice-ai-ivr-automation",
     category: "🧠 AI Agents & Automation",
@@ -211,6 +220,7 @@ export const services: Service[] = [
       { label: "Voice AI / IVR automation", src: "/images/gallery/voice-ai-ivr-automation.jpg" },
     ],
   },
+
   {
     slug: "whatsapp-business-api-automation",
     category: "🧠 AI Agents & Automation",
@@ -230,6 +240,7 @@ export const services: Service[] = [
       { label: "WhatsApp Business API automation", src: "/images/gallery/whatsapp-business-api-automation.jpg" },
     ],
   },
+
   {
     slug: "langgraph-multi-agent-systems",
     category: "🧠 AI Agents & Automation",
@@ -249,6 +260,7 @@ export const services: Service[] = [
       { label: "LangGraph multi-agent system design", src: "/images/gallery/langgraph-multi-agent-systems.jpg" },
     ],
   },
+
   {
     slug: "custom-gpt-claude-assistant-setup",
     category: "🧠 AI Agents & Automation",
@@ -268,63 +280,29 @@ export const services: Service[] = [
       { label: "Custom GPT / Claude assistant setup", src: "/images/gallery/custom-gpt-claude-assistant-setup.jpg" },
     ],
   },
+
   {
     slug: "on-device-ml-model-integration",
     category: "🤖 On-Device & Applied AI",
     emoji: "📱",
-    title: "On-Device ML Model Integration (ONNX/TFLite)",
-    shortDescription: "Get a trained model running directly on a mobile device — no server round-trip required.",
-    longDescription: "Integration of a trained model into a mobile app via ONNX Runtime or TFLite, handling the export, runtime setup, and on-device inference pipeline end to end.",
-    tags: ["ONNX", "TFLite", "On-Device ML"],
-    whatsIncluded: ["Model export to ONNX/TFLite", "Android runtime integration", "Inference pipeline wired into your app", "Real-device performance testing (not just simulator)"],
-    deliveryDays: 12,
+    title: "On-Device ML Model Integration & AI Apps",
+    shortDescription: "Apps that run the AI model on the phone itself: fast, private and working offline, with no server round-trip.",
+    longDescription: "I take a trained model and make it run inside your mobile app: export to ONNX or TFLite, quantization so it runs smoothly on real phones, the runtime setup and a complete on-device inference pipeline. The same approach powers my own ClipGallery app, which groups and names photos with DINOv2 and CLIP entirely on the device. The result is an app where the intelligence ships with the app: instant responses, no per-request cloud cost and user data that never leaves the phone.",
+    tags: ["ONNX", "TFLite", "DINOv2", "On-Device AI"],
+    whatsIncluded: ["Model export to ONNX or TFLite", "Quantization for real-world phones", "Android runtime and inference pipeline wired into your app", "On-device features such as clustering, search or classification", "Testing on real devices, including budget ones"],
+    deliveryDays: 14,
     revisions: "3 revisions",
     faqs: [
-      { question: "What if my model isn't currently exportable to ONNX/TFLite?", answer: "Most architectures are, but some operators need workarounds — I'll flag any export blockers early, before the integration work starts." },
-      { question: "Will this work on older/budget Android devices?", answer: "That's specifically what I test for — benchmarking on the cheapest device in your target range, not just a flagship." },
+      { question: "What if my model isn't currently exportable to ONNX or TFLite?", answer: "Most architectures are, but some operators need workarounds. I flag any export blockers early, before the integration work starts." },
+      { question: "Will this work on older or budget Android devices?", answer: "That is what I test for: benchmarking on the cheapest device in your target range, not just a flagship." },
+      { question: "Have you built an on-device AI app before?", answer: "Yes. ClipGallery is an Android gallery app with fully on-device AI clustering and naming, built with quantized DINOv2 and CLIP." },
     ],
     gallery: [
       { label: "Sample integration screen", src: "/images/gallery/sample-integration-screen.jpg" },
+      { label: "ClipGallery clustering UI", src: "/images/gallery/clipgallery-clustering-ui.jpg" },
     ],
   },
-  {
-    slug: "model-quantization-optimization",
-    category: "🤖 On-Device & Applied AI",
-    emoji: "⚡",
-    title: "Model Quantization & Optimization",
-    shortDescription: "Shrink and speed up a model for mobile hardware without wrecking its accuracy.",
-    longDescription: "INT8 quantization (static or dynamic, depending on architecture) to cut model size and inference time significantly, with real accuracy validation against the original model.",
-    tags: ["Quantization", "ONNX", "Performance"],
-    whatsIncluded: ["Static or dynamic INT8 quantization", "Calibration using representative data", "Accuracy validation vs. the original model", "Mixed-precision fallback if needed on sensitive layers"],
-    deliveryDays: 10,
-    revisions: "2 revisions",
-    faqs: [
-      { question: "How much accuracy do I lose with quantization?", answer: "Depends on the model and calibration data quality — done properly, the loss is usually small enough to be imperceptible for the task, and I validate this before delivery." },
-      { question: "How much faster does this actually make inference?", answer: "Commonly a significant speedup on hardware with integer acceleration, which most modern phone chipsets have — exact numbers depend on your specific model." },
-    ],
-    gallery: [
-      { label: "Before/after benchmark", src: "/images/gallery/before-after-benchmark.jpg" },
-    ],
-  },
-  {
-    slug: "semantic-search-embeddings",
-    category: "🤖 On-Device & Applied AI",
-    emoji: "🔍",
-    title: "Semantic Search / Embeddings Implementation",
-    shortDescription: "Search that understands meaning, not just keyword matches.",
-    longDescription: "Embedding-based semantic search implementation — for documents, products, or images — so search results match intent rather than requiring exact keyword overlap.",
-    tags: ["Embeddings", "Semantic Search", "Vector Search"],
-    whatsIncluded: ["Embedding model selection for your content type", "Vector index setup and search implementation", "Relevance tuning", "Integration into your existing app/site"],
-    deliveryDays: 10,
-    revisions: "3 revisions",
-    faqs: [
-      { question: "What kind of content can this search over?", answer: "Text, product catalogs, and images (via CLIP-style embeddings) are all viable, depending on what you need searched." },
-      { question: "Does this replace our existing search entirely?", answer: "It can run alongside or replace keyword search, depending on your use case — happy to scope which fits better." },
-    ],
-    gallery: [
-      { label: "Model pipeline diagram", src: "/images/gallery/model-pipeline-diagram.jpg" },
-    ],
-  },
+
   {
     slug: "ai-recommendation-systems",
     category: "🤖 On-Device & Applied AI",
@@ -344,25 +322,7 @@ export const services: Service[] = [
       { label: "AI-powered recommendation system", src: "/images/gallery/ai-recommendation-systems.jpg" },
     ],
   },
-  {
-    slug: "anomaly-detection-systems",
-    category: "🤖 On-Device & Applied AI",
-    emoji: "🚨",
-    title: "Anomaly Detection Systems",
-    shortDescription: "Catch the outliers that matter — fraud, defects, or unusual system behavior — automatically.",
-    longDescription: "An anomaly detection pipeline tuned to your specific data — flagging genuinely unusual patterns without drowning your team in false positives.",
-    tags: ["Anomaly Detection", "Machine Learning", "Monitoring"],
-    whatsIncluded: ["Anomaly detection approach suited to your data type", "Model training and threshold tuning", "Alerting/notification integration", "False-positive rate tuned to your tolerance"],
-    deliveryDays: 12,
-    revisions: "3 revisions",
-    faqs: [
-      { question: "What kinds of anomalies can this catch?", answer: "Depends on the domain — transaction fraud, sensor/system irregularities, unusual user behavior. I'll scope detection to your specific case." },
-      { question: "How do you avoid constant false alarms?", answer: "Threshold tuning against your real historical data, with the false-positive/false-negative trade-off set to match what your team can actually act on." },
-    ],
-    gallery: [
-      { label: "Anomaly detection system", src: "/images/gallery/anomaly-detection-systems.jpg" },
-    ],
-  },
+
   {
     slug: "computer-vision-object-detection",
     category: "🤖 On-Device & Applied AI",
@@ -382,120 +342,27 @@ export const services: Service[] = [
       { label: "Computer vision system", src: "/images/gallery/computer-vision-object-detection.jpg" },
     ],
   },
+
   {
-    slug: "on-device-image-clustering",
-    category: "🤖 On-Device & Applied AI",
-    emoji: "🖼️",
-    title: "On-Device Photo/Image Clustering Systems",
-    shortDescription: "Automatically organize photos into meaningful groups — entirely on-device, no cloud round-trip.",
-    longDescription: "On-device semantic clustering using models like DINOv2 or CLIP, quantized to run efficiently on a phone — the same approach behind ClipGallery, one of my own shipped projects.",
-    tags: ["DINOv2", "CLIP", "On-Device AI"],
-    whatsIncluded: ["Quantized clustering model (DINOv2/CLIP-based)", "On-device clustering pipeline", "Semantic cluster naming", "Real-device performance testing"],
-    deliveryDays: 14,
-    revisions: "3 revisions",
-    faqs: [
-      { question: "Have you built something like this before?", answer: "Yes — this is the approach behind ClipGallery, an Android gallery app I built with fully on-device AI clustering." },
-      { question: "Does clustering quality hold up on large photo libraries?", answer: "That's specifically what real-device testing catches — clustering behaves differently at scale than in a small test set, and I validate against realistic library sizes." },
-    ],
-    gallery: [
-      { label: "ClipGallery clustering UI", src: "/images/gallery/clipgallery-clustering-ui.jpg" },
-    ],
-  },
-  {
-    slug: "ar-measurement-spatial-apps",
-    category: "🤖 On-Device & Applied AI",
-    emoji: "📐",
-    title: "AR-Based Measurement & Spatial Apps",
-    shortDescription: "AR-powered measurement and spatial-awareness features for Android.",
-    longDescription: "ARCore-based measurement and spatial apps — combining AR tracking with depth estimation for features like room measurement, object sizing, or spatial placement.",
-    tags: ["ARCore", "Computer Vision", "Android"],
-    whatsIncluded: ["ARCore integration and spatial tracking", "Depth estimation where needed", "Measurement/spatial UI implementation", "Real-device accuracy testing"],
-    deliveryDays: 16,
-    revisions: "3 revisions",
-    faqs: [
-      { question: "How accurate is AR-based measurement?", answer: "Good enough for most practical use cases (room dimensions, object sizing), though it has real physical limits worth discussing upfront for your specific use case." },
-      { question: "Does this need special hardware?", answer: "ARCore-compatible Android devices, which covers the large majority of modern phones." },
-    ],
-    gallery: [
-      { label: "AR measurement prototype", src: "/images/gallery/ar-measurement-prototype.jpg" },
-    ],
-  },
-  {
-    slug: "native-android-development",
+    slug: "android-application-development",
     category: "📱 Mobile Development",
     emoji: "📲",
-    title: "Native Android App Development (Kotlin)",
-    shortDescription: "A native Android app built in Kotlin with clean, maintainable architecture from day one.",
-    longDescription: "Native Android development using Kotlin and MVVM architecture — built for maintainability from the start, not retrofitted later.",
-    tags: ["Kotlin", "Android", "MVVM"],
-    whatsIncluded: ["Kotlin & MVVM architecture", "Jetpack components", "Offline-first data layer where needed", "Play Store-ready build"],
+    title: "Android Application Development (Kotlin)",
+    shortDescription: "A complete Android app built in Kotlin with a clean, maintainable architecture from day one.",
+    longDescription: "From first screens to a finished, tested app: Android development in Kotlin with MVVM and Jetpack components, built for maintainability from the start instead of retrofitted later. I can work from your design or make sensible UI decisions with you along the way, and I leave you with a codebase another developer can pick up.",
+    tags: ["Kotlin", "Android", "MVVM", "Jetpack"],
+    whatsIncluded: ["Kotlin and MVVM architecture", "Jetpack components", "A clean, documented codebase", "Testing on real devices"],
     deliveryDays: 21,
     revisions: "3 revisions",
     faqs: [
-      { question: "Can you work from an existing design, or do you need one provided?", answer: "I can build from a provided design, or work with rougher direction and make reasonable UI decisions along the way — happy to discuss which fits your project." },
-      { question: "Will the codebase be maintainable by another developer later?", answer: "That's a specific priority — clean MVVM architecture and documentation so the app isn't dependent on one person to maintain." },
+      { question: "Can you work from an existing design, or do you need one provided?", answer: "I can build from a provided design, or work from rougher direction and make reasonable UI decisions along the way. Happy to discuss which fits your project." },
+      { question: "Will the codebase be maintainable by another developer later?", answer: "That is a priority: clean MVVM architecture and documentation, so the app does not depend on one person." },
     ],
     gallery: [
       { label: "App screen flow", src: "/images/gallery/app-screen-flow.jpg" },
     ],
   },
-  {
-    slug: "android-modernization-mvvm-refactors",
-    category: "📱 Mobile Development",
-    emoji: "🔧",
-    title: "Android App Modernization / MVVM Refactors",
-    shortDescription: "Modernize a legacy Android codebase without a full rewrite.",
-    longDescription: "Refactoring an existing Android app toward MVVM architecture incrementally — addressing technical debt and maintainability without the risk and cost of a ground-up rewrite.",
-    tags: ["MVVM", "Android", "Refactoring"],
-    whatsIncluded: ["Architecture audit of the existing codebase", "Incremental MVVM migration plan", "Refactor execution without breaking existing features", "Documentation of the new architecture"],
-    deliveryDays: 18,
-    revisions: "3 revisions",
-    faqs: [
-      { question: "Do you rewrite the whole app or refactor incrementally?", answer: "Incrementally, by default — a full rewrite is rarely worth the risk unless the existing codebase is genuinely unsalvageable, which I'll assess honestly upfront." },
-      { question: "Will this cause downtime or break existing features?", answer: "The whole point of an incremental approach is avoiding that — refactoring happens in a way that keeps the app shippable throughout." },
-    ],
-    gallery: [
-      { label: "Architecture diagram", src: "/images/gallery/architecture-diagram.jpg" },
-    ],
-  },
-  {
-    slug: "offline-first-mobile-architecture",
-    category: "📱 Mobile Development",
-    emoji: "📴",
-    title: "Offline-First Mobile Architecture",
-    shortDescription: "An app that works fully without a connection, not one that merely tolerates losing one.",
-    longDescription: "Offline-first architecture design — local data layers, sync strategies, and conflict resolution — so core features work with zero connectivity, not just gracefully degrade.",
-    tags: ["Offline-First", "Android", "Architecture"],
-    whatsIncluded: ["Local data layer design (Room/SQLite)", "Sync strategy for when connectivity returns", "Conflict resolution logic", "Testing under real offline conditions"],
-    deliveryDays: 16,
-    revisions: "3 revisions",
-    faqs: [
-      { question: "What's the difference between offline-first and just having a cache?", answer: "A cache shows stale data when offline. Offline-first means the app's core features actually function fully without a connection, with sync layered on top." },
-      { question: "How do you handle conflicting edits when connectivity returns?", answer: "Conflict resolution logic tailored to your data — last-write-wins, merge strategies, or manual resolution depending on what the data requires." },
-    ],
-    gallery: [
-      { label: "Offline-first mobile architecture", src: "/images/gallery/offline-first-mobile-architecture.jpg" },
-    ],
-  },
-  {
-    slug: "play-store-launch-optimization",
-    category: "📱 Mobile Development",
-    emoji: "🚀",
-    title: "Android App Store Launch & Play Store Optimization",
-    shortDescription: "Get your app launched, listed, and positioned to actually be found on the Play Store.",
-    longDescription: "End-to-end Play Store launch support — store listing setup, release configuration, and basic ASO (app store optimization) so your app is discoverable, not just published.",
-    tags: ["Play Store", "ASO", "Android"],
-    whatsIncluded: ["Play Store listing setup (copy, screenshots, metadata)", "Release build configuration & signing", "Basic app store optimization (keywords, category)", "Launch checklist and submission support"],
-    deliveryDays: 7,
-    revisions: "2 revisions",
-    faqs: [
-      { question: "Do you write the store listing copy too?", answer: "Yes — copy, keyword research for discoverability, and screenshot/metadata guidance are part of this." },
-      { question: "Can you help with an app that's already published but not getting downloads?", answer: "Yes — this also covers optimizing an existing listing, not just first-time launches." },
-    ],
-    gallery: [
-      { label: "Play Store listing mockup", src: "/images/gallery/play-store-listing-mockup.jpg" },
-    ],
-  },
+
   {
     slug: "fullstack-web-app-development",
     category: "💻 Web & Backend / SaaS",
@@ -516,6 +383,7 @@ export const services: Service[] = [
       { label: "Mobile responsive view", src: "/images/gallery/mobile-responsive-view.jpg" },
     ],
   },
+
   {
     slug: "saas-mvp-development",
     category: "💻 Web & Backend / SaaS",
@@ -535,6 +403,7 @@ export const services: Service[] = [
       { label: "Dashboard mockup", src: "/images/gallery/dashboard-mockup.jpg" },
     ],
   },
+
   {
     slug: "third-party-api-integrations",
     category: "💻 Web & Backend / SaaS",
@@ -554,6 +423,7 @@ export const services: Service[] = [
       { label: "Third-party API integration", src: "/images/gallery/third-party-api-integrations.jpg" },
     ],
   },
+
   {
     slug: "ecommerce-virtual-tryon-integration",
     category: "💻 Web & Backend / SaaS",
@@ -573,6 +443,7 @@ export const services: Service[] = [
       { label: "E-commerce & virtual try-on integration", src: "/images/gallery/ecommerce-virtual-tryon-integration.jpg" },
     ],
   },
+
   {
     slug: "ai-feasibility-assessments",
     category: "💡 Consulting & Advisory",
@@ -590,82 +461,6 @@ export const services: Service[] = [
     ],
     gallery: [
       { label: "AI feasibility assessment", src: "/images/gallery/ai-feasibility-assessments.jpg" },
-    ],
-  },
-  {
-    slug: "code-review-quality-audits",
-    category: "💡 Consulting & Advisory",
-    emoji: "🔍",
-    title: "Code Review & Quality Audits",
-    shortDescription: "A senior technical review before you ship, scale, or hand off a codebase.",
-    longDescription: "An architecture and code quality review — flagging bottlenecks, security concerns, and maintainability risks before they become expensive problems in production.",
-    tags: ["Code Review", "Architecture", "Quality Audit"],
-    whatsIncluded: ["Full architecture and code review", "Written findings with prioritized recommendations", "Follow-up call to walk through findings", "Specific, actionable fixes, not vague advice"],
-    deliveryDays: 5,
-    revisions: "1 revision",
-    faqs: [
-      { question: "What size codebase can you review?", answer: "Scales to the project — for larger codebases I'll scope a focused review of the highest-risk areas rather than attempt a line-by-line pass." },
-      { question: "Do you also implement the fixes?", answer: "Not by default for this service — it's the review and recommendations. Implementation can be scoped separately if needed." },
-    ],
-    gallery: [
-      { label: "Architecture review notes", src: "/images/gallery/architecture-review-notes.jpg" },
-    ],
-  },
-  {
-    slug: "fractional-cto-service",
-    category: "💡 Consulting & Advisory",
-    emoji: "🧭",
-    title: "Startup CTO-as-a-Service (Fractional)",
-    shortDescription: "Senior technical leadership for teams that need it without a full-time hire.",
-    longDescription: "Ongoing fractional CTO involvement — architecture decisions, vendor evaluation, hiring guidance, and technical direction — for startups before their needs justify a full-time technical executive.",
-    tags: ["Fractional CTO", "Consulting", "Startups"],
-    whatsIncluded: ["Regular scheduled technical leadership sessions", "Architecture and vendor decisions", "Hiring/team guidance as needed", "Direct availability for urgent technical calls"],
-    deliveryDays: 0,
-    revisions: "Ongoing engagement",
-    faqs: [
-      { question: "How much time commitment is this?", answer: "Scoped to what your stage actually needs — typically a defined number of hours or sessions per month, not full-time." },
-      { question: "When should we switch from this to a full-time hire?", answer: "Once technical decisions are happening daily rather than at checkpoints, or your team's grown enough to need constant availability — I'll tell you honestly when that point arrives." },
-    ],
-    gallery: [
-      { label: "Startup CTO service", src: "/images/gallery/fractional-cto-service.jpg" },
-    ],
-  },
-  {
-    slug: "team-technical-mentoring",
-    category: "💡 Consulting & Advisory",
-    emoji: "🎓",
-    title: "Team Technical Mentoring",
-    shortDescription: "Level up your engineers' skills in AI, automation, or Android through structured mentoring.",
-    longDescription: "Structured mentoring for your engineering team — AI/ML fundamentals, on-device AI, or Android architecture — tailored to where your team's skill gaps actually are.",
-    tags: ["Mentoring", "Team Training", "AI Education"],
-    whatsIncluded: ["Skills assessment to identify actual gaps", "Structured mentoring sessions", "Hands-on project guidance, not just lectures", "Progress check-ins"],
-    deliveryDays: 0,
-    revisions: "Ongoing engagement",
-    faqs: [
-      { question: "Is this one-on-one or for a whole team?", answer: "Either — scoped to whether you need individual mentoring or a team-wide upskilling program." },
-      { question: "What topics can you mentor on?", answer: "AI/ML fundamentals, on-device AI, LLM engineering, and Android/Kotlin development — the areas I work in directly." },
-    ],
-    gallery: [
-      { label: "Team technical mentoring", src: "/images/gallery/team-technical-mentoring.jpg" },
-    ],
-  },
-  {
-    slug: "technical-due-diligence-investors",
-    category: "💡 Consulting & Advisory",
-    emoji: "📋",
-    title: "Technical Due Diligence for Investors",
-    shortDescription: "An independent technical assessment of a startup's codebase and architecture before you invest.",
-    longDescription: "Technical due diligence for investors evaluating a startup — codebase quality, architecture risk, technical debt, and team capability, assessed independently and reported clearly.",
-    tags: ["Due Diligence", "Consulting", "Technical Assessment"],
-    whatsIncluded: ["Codebase and architecture review", "Technical debt and scalability risk assessment", "Written report suitable for investment decisions", "Follow-up call to discuss findings"],
-    deliveryDays: 7,
-    revisions: "1 revision",
-    faqs: [
-      { question: "How quickly can you turn around an assessment?", answer: "Typically about a week depending on codebase size — can be expedited for time-sensitive deals if needed." },
-      { question: "Is the report written for technical or non-technical stakeholders?", answer: "Both — clear enough for investment decision-makers, detailed enough to be credible to a technical co-founder or CTO on the other side." },
-    ],
-    gallery: [
-      { label: "Recommendation summary", src: "/images/gallery/recommendation-summary.jpg" },
     ],
   },
 ];

@@ -1,15 +1,13 @@
 import Hero from "@/components/Hero";
 import Stats from "@/components/Stats";
 import About from "@/components/About";
-import ProofNetwork from "@/components/ProofNetwork";
 import RecentBlogPosts from "@/components/RecentBlogPosts";
 import ServicesShowcase from "@/components/ServicesShowcase";
-import ToolsIntegrations from "@/components/ToolsIntegrations";
-import ExperienceTimeline from "@/components/ExperienceTimeline";
+import { LazyProof, LazyTools, LazyExperience } from "@/components/LazySections";
 import Testimonials from "@/components/Testimonials";
 import ClosingCta from "@/components/ClosingCta";
-import Faq from "@/components/Faq";
-import Contact from "@/components/Contact";
+import LazyFaq from "@/components/LazyFaq";
+import LazyContact from "@/components/LazyContact";
 import { getResumeUrl } from "@/sanity/resume";
 
 export default async function Home() {
@@ -20,14 +18,14 @@ export default async function Home() {
       <Stats />
       <About />
       <ServicesShowcase />
-      <ProofNetwork />
+      <LazyProof />
       <RecentBlogPosts />
-      <ToolsIntegrations />
-      <ExperienceTimeline />
+      <LazyTools />
+      <LazyExperience />
       <Testimonials />
-      <Faq />
+      <LazyFaq />
       <ClosingCta />
-      <Contact resumeUrl={resumeUrl} />
+      <LazyContact resumeUrl={resumeUrl} />
     </>
   );
 }

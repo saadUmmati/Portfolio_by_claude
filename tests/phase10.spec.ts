@@ -77,14 +77,14 @@ test.describe("desktop", () => {
   test("the typewriter heading finishes on /services and the globe loads at the bottom", async ({ page }) => {
     await page.goto(`${BASE}/services`, { waitUntil: "networkidle" });
     await expect(page.getByRole("heading", { level: 2, name: "What I can build for you" })).toBeVisible();
-    await page.getByText("Remote first").scrollIntoViewIfNeeded();
-    await expect(page.locator("section[aria-label='Where I work from'] canvas")).toBeVisible({ timeout: 8000 });
+    await page.getByText("Open to opportunities").scrollIntoViewIfNeeded();
+    await expect(page.locator("section[aria-label='Open to opportunities'] canvas")).toBeVisible({ timeout: 8000 });
   });
 
   test("/projects shows the same pixel-transition name cards as the home page", async ({ page }) => {
     await page.goto(`${BASE}/projects`, { waitUntil: "networkidle" });
     const cards = page.locator(".pixelated-image-card");
-    await expect(cards).toHaveCount(8);
+    await expect(cards).toHaveCount(13);
     await cards.first().hover();
     await page.waitForTimeout(1600);
     await expect(cards.first().locator(".pixelated-image-card__active img")).toBeVisible();
@@ -95,7 +95,9 @@ test.describe("desktop", () => {
     const footerTop = await page.locator("footer").evaluate((el) => getComputedStyle(el).borderTopWidth);
     expect(footerTop).toBe("0px");
     expect(await page.locator("footer > div.h-px").count()).toBe(0);
+    await page.locator("#contact").scrollIntoViewIfNeeded();
     const form = page.locator("#contact form").first();
+    await form.waitFor({ state: "attached" });
     expect(await form.evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe("0px");
     await page.getByRole("button", { name: "Contact options" }).hover();
     await page.getByRole("button", { name: "Chat with AI assistant" }).click();
@@ -155,6 +157,8 @@ test.describe("desktop", () => {
 
   test("tools & integrations is a logo scroller, FAQ pops in one by one", async ({ page }) => {
     await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+    await page.locator("#stack").scrollIntoViewIfNeeded();
+    await page.locator("#stack .logo-track").first().waitFor({ state: "attached" });
     expect(await page.locator("#stack .logo-track").count()).toBeGreaterThanOrEqual(2);
     await page.locator("#faq").scrollIntoViewIfNeeded();
     await page.waitForTimeout(3600);

@@ -9,10 +9,10 @@ test.beforeEach(async ({ page }) => {
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("/services: 34 services, the 4 main ones first, filters and search work", async ({ page }) => {
+test("/services: 22 services, the 4 main ones first, filters and search work", async ({ page }) => {
   await page.goto(`${BASE}/services`, { waitUntil: "networkidle" });
   const cards = page.locator("main ul li a[href^='/services/']");
-  await expect(cards).toHaveCount(34);
+  await expect(cards).toHaveCount(22);
   await expect(page.getByText("Main service", { exact: true })).toHaveCount(4);
   // the first four cards are the main services
   for (let i = 0; i < 4; i++) await expect(cards.nth(i).getByText("Main service")).toBeVisible();
@@ -20,13 +20,13 @@ test("/services: 34 services, the 4 main ones first, filters and search work", a
   const pills = page.getByRole("group", { name: "Filter services" }).getByRole("button");
   await pills.nth(1).click();
   await expect(pills.nth(1)).toHaveAttribute("aria-pressed", "true");
-  expect(await cards.count()).toBeLessThan(34);
+  expect(await cards.count()).toBeLessThan(22);
   await pills.nth(0).click();
-  await expect(cards).toHaveCount(34);
+  await expect(cards).toHaveCount(22);
 
   await page.getByRole("searchbox", { name: "Search services" }).fill("android");
   expect(await cards.count()).toBeGreaterThan(0);
-  expect(await cards.count()).toBeLessThan(34);
+  expect(await cards.count()).toBeLessThan(22);
 });
 
 test("no emoji appear in the category pills", async ({ page }) => {
@@ -35,10 +35,10 @@ test("no emoji appear in the category pills", async ({ page }) => {
   expect(text).not.toMatch(/\p{Extended_Pictographic}/u);
 });
 
-test("all 34 service pages load, have a working picture, FAQ, related services and a Start a project button", async ({ page }) => {
+test("all 22 service pages load, have a working picture, FAQ, related services and a Start a project button", async ({ page }) => {
   await page.goto(`${BASE}/services`, { waitUntil: "networkidle" });
   const hrefs = await page.locator("main ul li a[href^='/services/']").evaluateAll((els) => els.map((e) => e.getAttribute("href")!));
-  expect(hrefs.length).toBe(34);
+  expect(hrefs.length).toBe(22);
   for (const href of hrefs) {
     const res = await page.goto(`${BASE}${href}`, { waitUntil: "domcontentloaded" });
     expect(res?.status(), href).toBe(200);
@@ -75,7 +75,7 @@ test("phone: no sideways scroll on /services and a service page", async ({ brows
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
   await page.addInitScript(() => sessionStorage.setItem("loaded", "1"));
-  for (const path of ["/services", "/services/native-android-development"]) {
+  for (const path of ["/services", "/services/android-application-development"]) {
     await page.goto(`${BASE}${path}`, { waitUntil: "networkidle" });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow, path).toBeLessThanOrEqual(1);

@@ -11,6 +11,7 @@ export default function FaqAccordion({ items }: { items: { question: string; ans
 
   return (
     <AnimatedList
+      ariaLabel="Frequently asked questions about this service"
       items={entries}
       animation="slide"
       stagger={0.06}

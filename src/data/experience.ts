@@ -101,10 +101,7 @@ export const experience: ExperienceEntry[] = [
     tags: ["LinkedIn", "Content Creation", "B2B Marketing"],
     categories: ["Content Creation"],
     logoInitial: "N",
-    gallery: [
-      { label: "Campaign performance snapshot", src: "/images/gallery/campaign-performance-snapshot.jpg" },
-      { label: "Published post example", src: "/images/gallery/published-post-example.jpg" },
-    ],
+    gallery: [], // the old pictures were AI mock-ups with invented numbers; add real screenshots here when you have them
   },
   {
     id: "optiexperts",

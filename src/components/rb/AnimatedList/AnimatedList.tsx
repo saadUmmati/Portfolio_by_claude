@@ -37,6 +37,7 @@ type Animation = 'pop' | 'slide' | 'fade';
 type State = 'in' | 'above' | 'below';
 
 interface AnimatedListProps {
+  ariaLabel?: string;
   items?: AnimatedListItem[];
   onItemSelect?: (item: AnimatedListItem, index: number) => void;
   renderItem?: (item: AnimatedListItem, index: number, isSelected: boolean) => ReactNode;
@@ -153,6 +154,7 @@ const FADE_MASK = (() => {
 const size = (value: number | string) => (typeof value === 'number' ? `${value}px` : value);
 
 const AnimatedList = ({
+  ariaLabel = "List",
   items = DEFAULT_ITEMS,
   onItemSelect,
   renderItem,
@@ -543,6 +545,7 @@ const AnimatedList = ({
         ref={viewportRef}
         className={`animated-list__viewport${displayScrollbar ? '' : ' animated-list__viewport--bare'}`}
         role="listbox"
+        aria-label={ariaLabel}
         tabIndex={0}
         aria-activedescendant={selected >= 0 && selected < items.length ? `${baseId}-${selected}` : undefined}
         style={{

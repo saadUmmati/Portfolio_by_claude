@@ -8,6 +8,7 @@ export interface Project {
   longDescription: string;
   tags: string[];
   href: string;
+  hrefLabel?: string; // button text for href when it is not a code repository (default "View code")
   liveUrl?: string; // shows a second "Live Demo" link when set
   image?: string; // real hero image, falls back to a flat accent tile if omitted
   gallery?: { label: string; src: string }[]; // filled automatically from public/images/projects/<slug>/gallery-NN.png
@@ -231,4 +232,120 @@ navTogglers.forEach((btn) =>
 );`,
     },
   },
+  {
+    slug: "lead-generation-tool",
+    title: "Lead Generation Tool",
+    category: "AI & AUTOMATION",
+    description:
+      "A Python pipeline that finds local businesses, enriches their contact details from public websites, scores the leads, matches an offer and drafts personalized outreach with an LLM.",
+    longDescription:
+      "A Python-based lead generation and outreach pipeline for small, practical outbound sales. It discovers businesses through a local Google Maps scraper API, crawls each business website to collect public contact details (emails including obfuscated ones, mailto links, social links and a compact summary of the site) and flags sites that are blocked, thin or parked. A deterministic scoring and filtering layer decides which leads are worth contacting and matches each one to the right offer. Only then does an LLM write the pitch, with automatic fallback between Gemini and Groq when one fails or hits a rate limit. A FastAPI backend with a browser front end manages the workflow, and an evaluation harness measures extraction quality.",
+    tags: ["Python", "FastAPI", "LLM", "Gemini / Groq", "Web Scraping"],
+    href: "https://github.com/saadUmmati/lead-generation-tool-by-claude",
+    image: heroPath("lead-generation-tool"),
+    codeSnippet: {
+      language: "python",
+      code: `# Rules decide who gets a pitch; the LLM only writes the message afterwards.
+def is_eligible(lead: dict) -> bool:
+    if lead["site_status"] in {"blocked_or_parked", "none"}:
+        return False
+    return bool(lead["emails"] or lead["social_links"]) and lead["score"] >= MIN_SCORE
+
+def draft_pitches(leads, offers, llm):
+    for lead in filter(is_eligible, leads):
+        offer = match_offer(lead, offers)      # category + keyword rules, no black box
+        yield lead, llm.write_pitch(lead, offer)  # Gemini first, Groq as fallback`,
+    },
+  },
+  {
+    slug: "quiz-generation-automation",
+    title: "Automated Quiz Generation AI Automation",
+    category: "AI & AUTOMATION",
+    description:
+      "An n8n and Google Apps Script automation for education: a teacher enters a course, and the system generates verified prerequisite quizzes, grades the answers and reports the class's knowledge gaps.",
+    longDescription:
+      "Built for the education sector with n8n and Google Apps Script. A teacher enters a course name; an AI model generates the prerequisite topics, which are structured as JSON and checked by a verification step. If the prerequisites do not match the course, the flow loops back and regenerates them. Verified topics become quiz questions, a Google Form is created automatically with JavaScript, and the quiz is sent to the whole class using the roster's email addresses. The workflow then waits for submissions, grades the responses, calculates accuracy per topic, and has an AI step analyze the class's knowledge gaps. If gaps exist, refresher material goes to the students and a report to the professor; if not, only the professor gets the report. Node-level error handling (retry on fail, on-error routing) keeps the flow running when an AI module is unresponsive.",
+    tags: ["n8n", "Google Apps Script", "AI Agents", "EdTech", "Automation"],
+    href: "https://youtu.be/loEy0BTajEQ",
+    hrefLabel: "Watch walkthrough",
+    image: heroPath("quiz-generation-automation"),
+    codeSnippet: {
+      language: "javascript",
+      code: `// n8n Code node: only verified, on-topic prerequisites move on to quiz creation.
+const { course, prerequisites, verdict } = $input.first().json;
+
+if (verdict.related !== true) {
+  // loop back: regenerate the prerequisites for this course
+  return [{ json: { course, action: "regenerate" } }];
+}
+return [{ json: { course, prerequisites, action: "create_quiz" } }];`,
+    },
+  },
+  {
+    slug: "cost-material-estimator-java",
+    title: "Cost & Material Estimator (Java)",
+    category: "DESKTOP",
+    description:
+      "A Java Swing desktop application that estimates construction materials and costs from a few inputs: area, stories, materials, labor and extras.",
+    longDescription:
+      "A desktop application written in plain Java with Swing and AWT, with no external libraries. Users create a profile and log in, then enter construction details: area, number of stories, material types and labor. The estimator calculates quantities and costs for bricks, sand, gravel, iron, tiles and ceilings, plus windows and doors and other costs such as gardening, boring, furniture, wiring, appliances and sanitary work. Choices are made through combo boxes and checkboxes (including paint color), and each estimate is saved to a text file and printed to the console.",
+    tags: ["Java", "Swing", "Desktop App", "OOP"],
+    href: "https://github.com/saadUmmati/Cost-and-Material-estimator-in-JAVA",
+    image: heroPath("cost-material-estimator-java"),
+    codeSnippet: {
+      language: "java",
+      code: `// Quantity and cost for one material line, from the entered area and stories.
+double bricks = areaSqFt * stories * BRICKS_PER_SQFT;
+double bricksCost = bricks * pricePerBrick;
+
+double total = bricksCost + sandCost + gravelCost + ironCost + tilingCost + otherCosts;
+Files.writeString(Path.of("order.txt"), formatEstimate(total, lines));`,
+    },
+  },
+  {
+    slug: "movie-sentiment-nlp-pipeline",
+    title: "Movie Sentiment & NLP Pipeline",
+    category: "NLP & DATA",
+    description:
+      "A Python NLP pipeline that collects about 9,400 top-rated movie records from TMDB and cleans their text so it is ready for sentiment and recommendation models.",
+    longDescription:
+      "An end-to-end data collection and NLP preprocessing pipeline. It pulls roughly 9,400 top-rated movie records from the TMDB API and prepares the descriptions for model training: lowercasing and noise removal, expansion of internet slang (for example 'lol' to 'laughing out loud'), fast spelling correction with SymSpell, stopword removal and spaCy lemmatization. A checkpoint system saves progress to CSV and JSON so long runs can resume. The cleaned dataset (name, description, genre and lemmatized tokens) is the input for the next stages: training a sentiment analysis model and a content-based recommender.",
+    tags: ["Python", "NLP", "spaCy", "SymSpell", "TMDB API", "pandas"],
+    href: "https://github.com/saadUmmati/Sentiment_analyzer_for_movies",
+    image: heroPath("movie-sentiment-nlp-pipeline"),
+    codeSnippet: {
+      language: "python",
+      code: `# One record through the pipeline: normalize, expand slang, fix spelling, lemmatize.
+def preprocess(text: str) -> list[str]:
+    text = re.sub(r"[^a-z\s]", " ", text.lower())
+    text = expand_slang(text)                       # "lol" -> "laughing out loud"
+    text = symspell.lookup_compound(text, max_edit_distance=2)[0].term
+    return [t.lemma_ for t in nlp(text) if not t.is_stop]`,
+    },
+  },
+  {
+    slug: "caran-car-brand-website",
+    title: "Car'an Car Brand Website",
+    category: "WEB",
+    description:
+      "A responsive website for a car brand, built with plain HTML, CSS and JavaScript: a latest-models showcase, a mobile menu and a subscribe section.",
+    longDescription:
+      "A car brand website built from scratch with HTML, CSS and vanilla JavaScript, with no framework. It shows the brand's latest models in a card grid with a bold racing-style typeface, a navigation that sticks on larger screens and collapses into a toggled menu on phones, a subscribe section and a footer with page links.",
+    tags: ["HTML", "CSS", "JavaScript", "Responsive Design"],
+    href: "https://github.com/saadUmmati/Car-an",
+    image: heroPath("caran-car-brand-website"),
+    codeSnippet: {
+      language: "javascript",
+      code: `// Mobile menu: swap the visible state of the menu and its buttons.
+function toggleMenu() {
+  const open = mainMenu.classList.toggle("showMenu");
+  mainMenu.classList.toggle("hideMenu", !open);
+  button1.classList.toggle("hideMenu", open);
+  button2.classList.toggle("hideMenu", !open);
+}`,
+    },
+  },
 ];
+
+// The home page shows only these four, the projects most directly about AI. All projects live on /projects.
+export const homeProjectSlugs = ["clipgallery", "quiz-generation-automation", "lead-generation-tool", "e-wardrobe"];

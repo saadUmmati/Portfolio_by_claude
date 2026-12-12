@@ -49,7 +49,7 @@ export default async function ProjectDetailPage({
     name: project.title,
     description: project.description,
     url: `${site.url}/projects/${project.slug}`,
-    codeRepository: project.href,
+    ...(project.href.includes("github.com") ? { codeRepository: project.href } : {}),
     image: project.image ? `${site.url}${project.image}` : undefined,
     keywords: project.tags.join(", "),
     genre: project.category,

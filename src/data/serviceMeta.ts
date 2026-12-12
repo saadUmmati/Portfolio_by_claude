@@ -6,7 +6,7 @@ export const MAIN_SERVICE_PREFIXES = [
   "On-Device ML Model Integration",
   "Multi-Step Autonomous Agent Systems",
   "n8n / Zapier / Make Workflow Automation",
-  "Native Android App Development",
+  "Android Application Development",
 ];
 
 export const isMainService = (s: Pick<Service, "title">) => MAIN_SERVICE_PREFIXES.some((p) => s.title.startsWith(p));

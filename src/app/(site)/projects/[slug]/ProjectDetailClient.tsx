@@ -3,17 +3,22 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import ReactMarkdown from "react-markdown";
-import { ArrowUpRight, ArrowLeft, Sparkles } from "lucide-react";
+import dynamic from "next/dynamic";
+import { ArrowUpRight, ArrowLeft, Play, Sparkles } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import type { Project } from "@/data/projects";
 import type { ProjectStory } from "@/data/projectStories";
-import AiThinking from "@/components/AiThinking";
-import MultiStepLoader from "@/components/fx/MultiStepLoader";
+
 import { useDelayedFlag } from "@/lib/useDelayedFlag";
 import ArchitectureFlow from "@/components/ArchitectureFlow";
+import YouTubeEmbed from "@/components/YouTubeEmbed";
 import ProjectGallery, { type GalleryItem } from "@/components/ProjectGallery";
 import { display } from "@/components/hero/fonts";
+
+// Only needed after the visitor presses "Explain this project", so they load on demand.
+const ReactMarkdown = dynamic(() => import("react-markdown"), { ssr: false });
+const AiThinking = dynamic(() => import("@/components/AiThinking"), { ssr: false });
+const MultiStepLoader = dynamic(() => import("@/components/fx/MultiStepLoader"), { ssr: false });
 
 interface NextProject {
   slug: string;
@@ -87,7 +92,7 @@ export default function ProjectDetailClient({
 
   return (
     <div className="container-page py-8 sm:py-10 md:py-14">
-      <MultiStepLoader open={slow} title="Explaining this project" steps={["Opening the project notes", "Reading the code idea", "Picking the parts that matter", "Writing it in plain words"]} />
+      {slow && <MultiStepLoader open title="Explaining this project" steps={["Opening the project notes", "Reading the code idea", "Picking the parts that matter", "Writing it in plain words"]} />}
       <Link href="/projects" className="cursor-hover inline-flex items-center gap-1.5 font-mono text-label uppercase underline-offset-4 hover:underline">
         <ArrowLeft size={14} /> All projects
       </Link>
@@ -149,7 +154,7 @@ export default function ProjectDetailClient({
                 rel="noreferrer"
                 className="cursor-hover inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-bg transition-colors duration-500 hover:bg-accent hover:text-on-accent"
               >
-                <FaGithub size={14} /> View code
+                {project.href.includes("github.com") ? <FaGithub size={14} /> : <Play size={14} />} {project.hrefLabel ?? "View code"}
               </a>
               {project.liveUrl && (
                 <a
@@ -189,8 +194,15 @@ export default function ProjectDetailClient({
             </Block>
           )}
 
+          {story?.video && (
+            <Block n={num()} label="Video walkthrough">
+              <YouTubeEmbed id={story.video.youtubeId} title={story.video.title} />
+            </Block>
+          )}
+
           {gallery.length > 0 && (
-            <Block n={num()} label="Screenshots">
+            <Block n={num()} label="Visuals">
+              <p className="mb-5 max-w-2xl text-sm opacity-80">Illustrative renderings of the project, based on its real screens and structure.</p>
               <ProjectGallery items={gallery} />
             </Block>
           )}

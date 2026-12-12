@@ -45,7 +45,8 @@ export default function EncryptedText({
   }, [text, duration]);
 
   return (
-    <span ref={ref} className={className} aria-label={text}>
+    <span ref={ref} className={className}>
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true">
         {out.map((c, i) => (
           <span key={i} className={c.done ? "" : "text-accent-text"}>{c.ch}</span>

@@ -31,7 +31,7 @@ export default async function MeetingTypePage({ params }: { params: Promise<{ sl
 
       {/* the booking widget keeps its own look; only the frame around it is restyled */}
       <div className="mt-10 overflow-hidden rounded-[1.75rem] bg-line p-2 md:rounded-[2.25rem] md:p-3">
-        <ScheduleEmbed />
+        <ScheduleEmbed eventSlug={meeting.slug} />
       </div>
     </div>
   );

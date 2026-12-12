@@ -49,67 +49,27 @@ export const faqs = [
   {
     question: "Do you build on-device AI features, not just cloud-based AI?",
     answer:
-      "Yes — my focus is on-device AI: running quantized ONNX models directly on Android for clustering, semantic search, and classification without server round-trips.",
+      "Yes. On-device AI is my specialty: I optimize models (ONNX, TFLite, quantization) to run directly on the phone, so features are faster, more private and work offline. Most teams bolt AI onto a backend; I build it into the app itself.",
+  },
+  {
+    question: "Can you build AI chatbots and automation systems?",
+    answer:
+      "Yes, this is a core part of my work: RAG-based chatbots, LLM-powered agents, and workflow automation (n8n, API integrations) that connect your tools and remove repetitive manual work.",
   },
   {
     question: "Can you build a full Android app from scratch?",
     answer:
-      "Yes, I build native Android apps in Kotlin with MVVM architecture, from initial screens through Play Store submission.",
+      "Yes. I build native Android apps in Kotlin with MVVM architecture, from the first screens to a finished, tested app that another developer can maintain.",
   },
   {
     question: "Do you also do full-stack web development?",
     answer:
-      "Yes — I work across React/Next.js frontends and Node.js/API backends, particularly for AI-integrated products, and I handle both frontend and backend rather than just one side.",
+      "Yes. I work across React and Next.js front ends and Node.js backends, especially for AI-integrated products, and I handle both sides rather than just one.",
   },
   {
-    question: "Can you build AI-powered chatbots and automation systems?",
+    question: "Are you available for new projects and roles?",
     answer:
-      "Yes — this is a core part of my work. I build RAG-based chatbots, LLM-powered agents, and workflow automation (n8n, API integrations) that connect your tools and cut out repetitive manual work.",
-  },
-  {
-    question: "What certifications do you hold?",
-    answer:
-      "Five: Google Professional ML Engineer, AWS ML Specialty, AWS Certified DevOps Engineer – Professional, the National Financial Literacy Program for Youth (NIBAF), and Create a Website Using WordPress (Coursera).",
-  },
-  {
-    question: "Are you available for full-time roles?",
-    answer:
-      "Yes, I'm actively open to full-time remote AI/ML Engineering roles (US, UK, EU focus) as well as freelance/contract work.",
-  },
-  {
-    question: "Do you offer training or educational content creation services?",
-    answer:
-      "Yes — alongside development, I create educational content on AI and tech (12,000+ LinkedIn followers) and I'm open to structured training or mentoring engagements for teams.",
-  },
-  {
-    question: "What payment systems and e-commerce solutions do you implement?",
-    answer:
-      "I've integrated e-commerce and payment flows as part of full-stack builds, including a virtual try-on system in a live MERN store. Tell me your platform (Shopify, custom, etc.) and I can scope the right approach.",
-  },
-  {
-    question: "Which cloud platforms and databases do you work with?",
-    answer:
-      "AWS and Google Cloud on the platform side (backed by my AWS certifications), and Firebase, MongoDB, PostgreSQL, and SQLite on the database side, depending on what the project needs.",
-  },
-  {
-    question: "What is your experience level and track record on freelancing platforms?",
-    answer:
-      "I've delivered client work through Upwork and Fiverr alongside direct freelance engagements, spanning on-device AI, Android apps, and automation systems.",
-  },
-  {
-    question: "Can you help with technical mentoring or code reviews?",
-    answer:
-      "Yes — I offer this directly through the Career & Job Search Mentorship and Code Review options on the Schedule page.",
-  },
-  {
-    question: "Are you available for in-person meetings or consultations?",
-    answer:
-      "I'm based in Wah Cantt, Pakistan, and open to in-person meetings locally when practical. For everyone else, all consultations are available over video call.",
-  },
-  {
-    question: "What makes your development approach different from other developers?",
-    answer:
-      "I specialize specifically in on-device AI — most developers bolt AI onto a backend; I optimize models to run directly on the device, which means faster, more private, offline-capable features most teams don't know how to build.",
+      "Yes. I am open to freelance projects, contract work and full-time roles. Tell me what you have in mind and I will reply with a clear next step and a custom quote.",
   },
 ];
 

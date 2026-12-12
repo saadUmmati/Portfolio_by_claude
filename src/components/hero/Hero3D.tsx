@@ -30,16 +30,6 @@ function webglAvailable() {
   }
 }
 
-function Clock() {
-  const [t, setT] = useState("");
-  useEffect(() => {
-    const f = () => setT(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }).format(new Date()));
-    f();
-    const id = window.setInterval(f, 30000);
-    return () => window.clearInterval(id);
-  }, []);
-  return <span suppressHydrationWarning>{t || "--:--"}</span>;
-}
 
 /* The hero. Everyone gets the instant SVG poster + the name. Desktop browsers that have WebGL
    and no "reduce motion" setting also get the live 3D scene, pinned while you scroll: the camera
@@ -117,10 +107,6 @@ export default function Hero3D() {
         <p className="mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs tracking-[0.08em] uppercase">
           <span className="inline-block h-2.5 w-2.5 bg-accent" />
           {site.availability}
-          <span aria-hidden="true">/</span>
-          {site.location}
-          <span aria-hidden="true">/</span>
-          <span><Clock /> PKT</span>
         </p>
         <h1 aria-label={site.name}>
           <span className="block font-mono text-sm tracking-[0.08em] uppercase" aria-hidden="true">Muhammad</span>
@@ -140,7 +126,7 @@ export default function Hero3D() {
         Scroll &#8595;
       </p>
       <p className="absolute right-4 bottom-4 glass rounded-full px-4 py-2.5 font-mono text-xs tracking-[0.08em] uppercase">
-        {debug ? <span ref={fpsEl}>-- fps</span> : site.location}
+        {debug ? <span ref={fpsEl}>-- fps</span> : site.title}
       </p>
 
       <div ref={curtain} aria-hidden="true" className="absolute inset-0 bg-accent" style={{ clipPath: "inset(100% 0 0 0)" }} />

@@ -208,12 +208,11 @@ async function migrateTestimonials() {
       _id: `testimonial-${i++}`,
       _type: "testimonial",
       name: t.name,
-      role: t.role,
-      company: t.company,
-      platform: t.platform,
+      role: t.organization ?? t.location ?? "",
+      company: t.project,
+      platform: "Client",
       quote: t.quote,
       initials: t.initials,
-      rating: t.rating,
     });
     console.log("done");
   }

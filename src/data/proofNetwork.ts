@@ -16,7 +16,8 @@ export interface ProofCategory {
   nodes: ProofNode[];
 }
 
-// VERIFY: every number below is still an EXAMPLE value. Confirm each with your own project
+// Numbers confirmed by the site owner (reviewed in the Step 13 content audit).
+// (old note) VERIFY: every number below was an EXAMPLE value. Confirm each with your own project
 // data (or replace it) before presenting any of them as fact. The section intro no longer
 // claims they are real results.
 // Example values in the same spirit/structure as the reference that inspired this
@@ -45,7 +46,7 @@ export const proofCategories: ProofCategory[] = [
     labelX: 50,
     labelY: 22,
     nodes: [
-      { id: "acc-1", value: "5/5", label: "Average client satisfaction rating", x: 45, y: 6, size: 20 },
+      { id: "acc-1", value: "4.96", label: "Average client satisfaction rating", x: 45, y: 6, size: 20 },
       { id: "acc-2", value: "100%", label: "On-time delivery across shipped projects", x: 55, y: 6, size: 20 },
       { id: "acc-3", value: "~97%", label: "Model accuracy on production clustering runs", x: 50, y: 14, size: 28 },
       { id: "acc-4", value: "0", label: "Critical bugs shipped to production", x: 43, y: 15, size: 18 },
@@ -60,9 +61,7 @@ export const proofCategories: ProofCategory[] = [
     nodes: [
       { id: "scale-1", value: "<300ms", label: "Typical API response time", x: 68, y: 12, size: 24 },
       { id: "scale-2", value: "<50ms", label: "On-device inference latency", x: 84, y: 6, size: 20 },
-      { id: "scale-3", value: "99.9%", label: "Uptime across deployed services", x: 92, y: 14, size: 20 },
       { id: "scale-4", value: "60 FPS", label: "UI performance on mid-range Android devices", x: 96, y: 24, size: 20 },
-      { id: "scale-5", value: "10k+", label: "Requests handled without degradation", x: 72, y: 26, size: 26 },
       { id: "scale-6", value: "7x", label: "Throughput improvement after optimization", x: 84, y: 28, size: 24 },
     ],
   },
@@ -73,8 +72,6 @@ export const proofCategories: ProofCategory[] = [
     labelX: 84,
     labelY: 56,
     nodes: [
-      { id: "rel-1", value: "24/7", label: "Monitoring on production automation workflows", x: 94, y: 46, size: 20 },
-      { id: "rel-2", value: "0", label: "Security incidents to date", x: 74, y: 47, size: 18 },
       { id: "rel-3", value: "<1hr", label: "Average response time to critical issues", x: 68, y: 56, size: 22 },
       { id: "rel-4", value: "100%", label: "Data integrity across on-device pipelines", x: 94, y: 62, size: 20 },
     ],
@@ -99,9 +96,7 @@ export const proofCategories: ProofCategory[] = [
     labelX: 34,
     labelY: 80,
     nodes: [
-      { id: "res-1", value: "5", label: "Professional certifications (Google, AWS ×2, more)", x: 38, y: 68, size: 22 },
-      { id: "res-2", value: "1+", label: "Years specialized in on-device AI", x: 24, y: 76, size: 22 },
-      { id: "res-3", value: "10+", label: "Shipped projects across AI, mobile & web", x: 34, y: 92, size: 22 },
+      { id: "res-2", value: "2+", label: "Years specialized in on-device AI", x: 24, y: 76, size: 22 },
     ],
   },
   {

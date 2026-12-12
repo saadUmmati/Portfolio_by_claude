@@ -21,7 +21,7 @@ const icon = (label: string) => all.find((t) => t.label === label)?.Icon;
 /* Skills block, Desyres-style: statement on the left, and the tools panel anchored to the right corner. */
 export default function ToolsIntegrations() {
   return (
-    <section id="stack" className=" py-20 md:py-32">
+    <section className="py-20 md:py-32">
       <div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <SectionHeader index="06" label="Skills" title="The right tools change everything." />

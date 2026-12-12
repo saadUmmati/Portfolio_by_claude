@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import PixelTransition from "@/components/rb/PixelTransition/PixelTransition";
@@ -13,27 +13,32 @@ export default function ProjectCard({ slug, title, category, tags, image, index,
   slug: string; title: string; category: string; tags: string[]; image?: string; index: number; priority: boolean;
 }) {
   const canHover = useCanHover();
-  const revealed = useRef(false);
-  const wasRevealed = useRef(false);
+  const [hover, setHover] = useState(false);
+  const [focus, setFocus] = useState(false);
+  const [tapped, setTapped] = useState(false);
 
   return (
     <Link
       href={`/projects/${slug}`}
       aria-label={`${title}: view project`}
-      className="cursor-hover block"
-      onPointerDownCapture={() => { wasRevealed.current = revealed.current; }}
+      className="cursor-hover block rounded-[32px]"
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") setHover(true); }}
+      onPointerLeave={() => setHover(false)}
+      onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) setFocus(true); }}
+      onBlur={() => { setFocus(false); setTapped(false); }}
       onClick={(e) => {
         // On touch screens the first tap shows the picture, the second tap opens the project.
-        if (!canHover && !wasRevealed.current) e.preventDefault();
+        if (!canHover && !tapped) { e.preventDefault(); setTapped(true); }
       }}
     >
       <PixelTransition
+        active={hover || focus || tapped}
+        focusable={false}
         aspectRatio="4 / 3"
         gridSize={90}
         pixelColor="#8b5cf6"
         animationStepDuration={0.55}
         style={{ width: "100%", borderRadius: 32 }}
-        onActiveChange={(v) => { revealed.current = v; }}
         firstContent={
           <div className="flex h-full w-full flex-col justify-between bg-line p-6 md:p-8">
             <p className="flex items-center justify-between font-mono text-label uppercase">
