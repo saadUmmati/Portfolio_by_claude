@@ -28,10 +28,10 @@ export default function ClosingCta() {
         <span className="inline-block h-2.5 w-2.5 bg-accent" />
         Got an AI product in mind?
       </p>
-      <div ref={wrap} onMouseMove={desktop ? forward : undefined} className="relative isolate mt-6">
+      <div ref={wrap} onMouseMove={desktop ? forward : undefined} className="relative isolate mt-6 w-fit max-w-full">
         {desktop && (
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-            <ImageTrail items={TRAIL} size={40} aspectRatio={1.3} radius={0} threshold={38} lifetime={1.1} className="z-0!" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
+            <ImageTrail items={TRAIL} size={40} aspectRatio={1.3} radius={0} threshold={38} lifetime={1.1} className="z-20! overflow-hidden!" />
           </div>
         )}
         <h2 className="relative z-10" aria-label="Let’s build.">

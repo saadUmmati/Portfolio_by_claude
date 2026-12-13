@@ -115,3 +115,19 @@ test("step 13b: no location, no clocks, no example images, 3 meeting types, 5 FA
   await page.waitForTimeout(2600);
   expect(await page.locator("#faq [role='option']").count()).toBe(5);
 });
+
+test("small fixes: Schedule a call button beside Email, LinkedIn and Resume; trail pictures sit in front and are clipped", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+  await page.locator("#contact").scrollIntoViewIfNeeded();
+  const schedule = page.getByRole("link", { name: /schedule a call/i });
+  await expect(schedule).toBeVisible({ timeout: 8000 });
+  await expect(schedule).toHaveAttribute("href", "/schedule");
+  await expect(page.locator("#contact").getByRole("link", { name: "Email" })).toBeVisible();
+  await expect(page.locator("#contact").getByRole("link", { name: "LinkedIn" })).toBeVisible();
+  await expect(page.locator("#contact").getByRole("link", { name: /download resume/i })).toBeVisible();
+
+  const trail = page.locator("#start div.overflow-hidden.z-20").first();
+  await expect(trail).toBeAttached();
+  expect(await trail.evaluate((el) => getComputedStyle(el).overflow)).toBe("hidden");
+});

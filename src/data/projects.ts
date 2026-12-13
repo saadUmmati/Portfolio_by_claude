@@ -266,7 +266,7 @@ def draft_pitches(leads, offers, llm):
     longDescription:
       "Built for the education sector with n8n and Google Apps Script. A teacher enters a course name; an AI model generates the prerequisite topics, which are structured as JSON and checked by a verification step. If the prerequisites do not match the course, the flow loops back and regenerates them. Verified topics become quiz questions, a Google Form is created automatically with JavaScript, and the quiz is sent to the whole class using the roster's email addresses. The workflow then waits for submissions, grades the responses, calculates accuracy per topic, and has an AI step analyze the class's knowledge gaps. If gaps exist, refresher material goes to the students and a report to the professor; if not, only the professor gets the report. Node-level error handling (retry on fail, on-error routing) keeps the flow running when an AI module is unresponsive.",
     tags: ["n8n", "Google Apps Script", "AI Agents", "EdTech", "Automation"],
-    href: "https://youtu.be/loEy0BTajEQ",
+    href: "https://youtu.be/thytbwE3z6g",
     hrefLabel: "Watch walkthrough",
     image: heroPath("quiz-generation-automation"),
     codeSnippet: {

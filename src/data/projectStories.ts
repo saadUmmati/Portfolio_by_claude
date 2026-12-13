@@ -180,7 +180,7 @@ export const projectStories: Record<string, ProjectStory> = {
       { label: "Grade", detail: "Accuracy per topic" },
       { label: "Gap analysis", detail: "AI report, follow-up routing" },
     ],
-    video: { youtubeId: "loEy0BTajEQ", title: "Walkthrough of the Automated Quiz Generation workflow" },
+    video: { youtubeId: "thytbwE3z6g", title: "Walkthrough of the Automated Quiz Generation workflow" },
     galleryCaptions: ["The n8n workflow", "Knowledge-gap report"],
   },
   "cost-material-estimator-java": {

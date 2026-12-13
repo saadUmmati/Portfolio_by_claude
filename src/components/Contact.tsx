@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Sparkles, Copy, Check, Loader2, Download } from "lucide-react";
+import Link from "next/link";
+import { Mail, Sparkles, Copy, Check, Loader2, Download, CalendarCheck } from "lucide-react";
 import { FaLinkedin } from "react-icons/fa6";
 import { site } from "@/data/site";
 import Reveal from "@/components/Reveal";
@@ -132,25 +133,19 @@ export default function Contact({ resumeUrl }: { resumeUrl: string }) {
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href={`mailto:${site.email}`}
-              className="cursor-hover liquid-glass-light flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-foreground/90 transition-transform hover:scale-105"
+            <Link
+              href="/schedule"
+              className="cursor-hover flex items-center gap-2 rounded-full bg-accent px-5 py-2 text-sm font-medium text-on-accent transition-opacity duration-500 hover:opacity-85"
             >
+              <CalendarCheck size={14} /> Schedule a call
+            </Link>
+            <a href={`mailto:${site.email}`} className="cursor-hover flex items-center gap-2 rounded-full bg-line px-4 py-2 text-sm font-medium transition-colors duration-500 hover:bg-accent hover:text-on-accent">
               <Mail size={14} /> Email
             </a>
-            <a
-              href={site.socials.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="cursor-hover liquid-glass-light flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-foreground/90 transition-transform hover:scale-105"
-            >
+            <a href={site.socials.linkedin} target="_blank" rel="noreferrer" className="cursor-hover flex items-center gap-2 rounded-full bg-line px-4 py-2 text-sm font-medium transition-colors duration-500 hover:bg-accent hover:text-on-accent">
               <FaLinkedin size={14} /> LinkedIn
             </a>
-            <a
-              href={resumeUrl}
-              download
-              className="cursor-hover liquid-glass-light flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-foreground/90 transition-transform hover:scale-105"
-            >
+            <a href={resumeUrl} download className="cursor-hover flex items-center gap-2 rounded-full bg-line px-4 py-2 text-sm font-medium transition-colors duration-500 hover:bg-accent hover:text-on-accent">
               <Download size={14} /> Download Resume
             </a>
           </div>

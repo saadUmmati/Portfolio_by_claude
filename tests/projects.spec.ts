@@ -99,7 +99,7 @@ test("quiz project: the video loads only after pressing play", async ({ page }) 
   await page.goto(`${BASE}/projects/quiz-generation-automation`, { waitUntil: "networkidle" });
   expect(await page.locator("iframe[src*='youtube']").count()).toBe(0);
   await page.getByRole("button", { name: /play video/i }).click();
-  await expect(page.locator("iframe[src*='youtube-nocookie.com/embed/loEy0BTajEQ']")).toBeVisible();
+  await expect(page.locator("iframe[src*='youtube-nocookie.com/embed/thytbwE3z6g']")).toBeVisible();
 });
 
 test("home page shows only the 4 AI projects", async ({ page }) => {
