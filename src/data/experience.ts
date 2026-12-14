@@ -34,7 +34,7 @@ export const experience: ExperienceEntry[] = [
     company: "HashDev Solutions",
     companyUrl: "https://hashdevsol.com",
     logoSrc: "/images/hashdev-logo.png",
-    logoBg: "dark",
+    logoBg: "light",
     location: "Onsite",
     role: "AI Automation Engineer",
     period: "July 2026 - Present",
@@ -43,37 +43,29 @@ export const experience: ExperienceEntry[] = [
     tags: ["AI Automation", "Workflow Automation", "AI Agents"],
     categories: ["AI", "Consultations"],
     logoInitial: "H",
-    gallery: [
-      { label: "Agent tool-calling diagram", src: "/images/gallery/agent-tool-calling-diagram.jpg" },
-      { label: "n8n workflow diagram", src: "/images/gallery/n8n-workflow-diagram.jpg" },
-      { label: "Model pipeline diagram", src: "/images/gallery/model-pipeline-diagram.jpg" },
-      { label: "Architecture review notes", src: "/images/gallery/architecture-review-notes.jpg" },
-    ],
+    gallery: [], // Experience cards now use company logos instead of pictures
   },
   {
     id: "cloudgate",
     company: "CloudGate Technologies",
     companyUrl: "https://www.cloudgatetechnologies.com",
-    logoSrc: "https://www.cloudgatetechnologies.com/assets/images/logo/logo2.png",
+    logoSrc: "/images/logos/cloudgate.png",
+    logoBg: "light",
     location: "Onsite",
     role: "AI Systems Engineer",
     period: "March 2026 - July 2026",
     description:
-      "Embedding AI solutions directly into mobile applications: researching a hybrid ARCore + Depth Anything V2 (ONNX) measurement feature, building ClipGallery — an on-device gallery app with DINOv2-based semantic clustering — and shipping Melodix, a full Kotlin/XML music player with MediaSession, a foreground service, and notification controls.",
+      "Embedding AI solutions directly into mobile applications: researching a hybrid ARCore + Depth Anything V2 (ONNX) measurement feature, building ClipGallery — an on-device gallery app with DINOv2-based semantic clustering — and shipping Taskeen, a full Kotlin/XML music player with MediaSession, a foreground service, and notification controls.",
     tags: ["On-Device AI", "ONNX", "Android", "Kotlin", "ARCore", "MVVM"],
     categories: ["AI", "Mobile Apps"],
     logoInitial: "C",
-    gallery: [
-      { label: "ClipGallery clustering UI", src: "/images/gallery/clipgallery-clustering-ui.jpg" },
-      { label: "AR measurement prototype", src: "/images/gallery/ar-measurement-prototype.jpg" },
-      { label: "Melodix player screen", src: "/images/gallery/melodix-player-screen.jpg" },
-    ],
+    gallery: [], // Experience cards now use company logos instead of pictures
   },
   {
     id: "shs-creators",
     company: "SHS Creators",
     companyUrl: "https://shscreators.com",
-    logoSrc: "https://shscreators.com/logo.svg",
+    logoSrc: "/images/logos/shscreators.png",
     location: "Onsite",
     role: "Co-Founder & COO",
     period: "2025 - 2026",
@@ -82,17 +74,14 @@ export const experience: ExperienceEntry[] = [
     tags: ["Leadership", "AI Agents", "Automation", "Operations"],
     categories: ["Consultations", "AI"],
     logoInitial: "S",
-    logoBg: "dark",
-    gallery: [
-      { label: "Team workspace", src: "/images/gallery/team-workspace.jpg" },
-      { label: "Product roadmap snapshot", src: "/images/gallery/product-roadmap-snapshot.jpg" },
-    ],
+    logoBg: "light",
+    gallery: [], // Experience cards now use company logos instead of pictures
   },
   {
     id: "naano",
     company: "Naano",
     companyUrl: "https://www.naano.xyz",
-    logoSrc: "https://www.naano.xyz/lp/naano-logomark.png",
+    logoSrc: "/images/logos/naano.png",
     location: "Remote",
     role: "LinkedIn Creator",
     period: "June 2026 - Present",
@@ -107,8 +96,8 @@ export const experience: ExperienceEntry[] = [
     id: "optiexperts",
     company: "OptiExperts",
     companyUrl: "https://optiexperts.com",
-    logoSrc: "https://optiexperts.co.uk/cdn/shop/files/Footer_Logo_medium.png",
-    logoBg: "dark",
+    logoSrc: "/images/logos/optiexperts.png",
+    logoBg: "light",
     location: "Remote",
     role: "Prompt Engineer",
     period: "September 2024 - March 2025",
@@ -117,10 +106,7 @@ export const experience: ExperienceEntry[] = [
     tags: ["Prompt Engineering", "LLMs", "Chatbots"],
     categories: ["AI", "ChatBots"],
     logoInitial: "O",
-    gallery: [
-      { label: "Prompt engineering & fine-tuning workflow", src: "/images/gallery/llm-fine-tuning-prompt-engineering.jpg" },
-      { label: "Chatbot conversation flow", src: "/images/gallery/chatbot-conversation-flow.jpg" },
-    ],
+    gallery: [], // Experience cards now use company logos instead of pictures
   },
 ];
 

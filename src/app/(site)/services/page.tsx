@@ -7,13 +7,13 @@ import SectionHeader from "@/components/kit/SectionHeader";
 import GlobeSection from "@/components/GlobeSection";
 import ServicesExplorer, { type ServiceCard } from "@/components/ServicesExplorer";
 
-const description = "AI agents, on-device AI, mobile, web and consulting services, with a clear scope and a custom quote.";
+const description = "AI agents, workflow automation, on-device AI, Android and full-stack web services, each with a clear scope and a custom quote.";
 
 export const metadata: Metadata = {
   title: "Services",
   description,
   alternates: { canonical: "/services" },
-  openGraph: { title: `Services - ${site.name}`, description, url: "/services" },
+  openGraph: { title: `Services - ${site.name}`, description, url: "/services", images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Muhammad Saad Ahmed - AI Engineer" }] },
 };
 
 export default function ServicesPage() {

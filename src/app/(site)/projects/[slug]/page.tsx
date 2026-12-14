@@ -4,6 +4,7 @@ import { projects } from "@/data/projects";
 import { projectStories } from "@/data/projectStories";
 import { galleryFor } from "@/lib/projectGallery";
 import { site } from "@/data/site";
+import { breadcrumbLd } from "@/lib/breadcrumb";
 import ProjectDetailClient from "./ProjectDetailClient";
 
 export function generateStaticParams() {
@@ -59,6 +60,7 @@ export default async function ProjectDetailPage({
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd([{ name: "Projects", path: "/projects" }, { name: project.title, path: `/projects/${project.slug}` }])) }} />
       <ProjectDetailClient
         project={project}
         story={story}

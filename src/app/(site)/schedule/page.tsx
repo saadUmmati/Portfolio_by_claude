@@ -9,7 +9,7 @@ import ProjectContactSection from "@/components/ProjectContactSection";
 
 export const metadata: Metadata = {
   title: "Schedule a Meeting",
-  description: "Book a 1-1 session to discuss your project or get expert advice.",
+  description: "Book a 15, 30 or 45 minute video call to talk through your project, get technical advice or ask a quick question.",
   alternates: { canonical: "/schedule" },
 };
 

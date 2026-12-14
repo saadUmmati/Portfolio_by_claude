@@ -7,9 +7,9 @@ import ProjectsExplorer from "@/components/ProjectsExplorer";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Real projects across on-device AI, computer vision, mobile, and full-stack web.",
+  description: `${projects.length} projects across on-device AI, AI automation, computer vision, NLP, Android, desktop and web, each with the problem, the approach and the result.`,
   alternates: { canonical: "/projects" },
-  openGraph: { title: `Projects - ${site.name}`, description: "Real projects across on-device AI, computer vision, mobile, and full-stack web.", url: "/projects" },
+  openGraph: { title: `Projects - ${site.name}`, description: `${projects.length} projects across on-device AI, AI automation, computer vision, NLP, Android, desktop and web.`, url: "/projects", images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Muhammad Saad Ahmed - AI Engineer" }] },
 };
 
 export default function ProjectsPage() {

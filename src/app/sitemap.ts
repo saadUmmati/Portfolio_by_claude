@@ -3,6 +3,7 @@ import { site } from "@/data/site";
 import { blogPosts } from "@/data/blog";
 import { services } from "@/data/services";
 import { projects } from "@/data/projects";
+import { meetingTypes } from "@/data/meetings";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
@@ -16,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const now = new Date();
+  const parse = (d: string) => { const t = new Date(d); return isNaN(+t) ? now : t; };
 
   return [
     ...staticRoutes.map((r) => ({
@@ -38,9 +40,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...blogPosts.map((p) => ({
       url: `${site.url}/blog/${p.slug}`,
-      lastModified: now,
+      lastModified: parse(p.date),
       changeFrequency: "monthly" as const,
       priority: 0.6,
+    })),
+    ...meetingTypes.filter((m) => m.active).map((m) => ({
+      url: `${site.url}/schedule/${m.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
     })),
   ];
 }

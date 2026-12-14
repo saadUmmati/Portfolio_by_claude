@@ -131,3 +131,15 @@ test("small fixes: Schedule a call button beside Email, LinkedIn and Resume; tra
   await expect(trail).toBeAttached();
   expect(await trail.evaluate((el) => getComputedStyle(el).overflow)).toBe("hidden");
 });
+
+test("experience cards show company logos (whole, not cropped), never service diagrams", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+  await page.locator("#experience").evaluate((el) => el.scrollIntoView({ block: "start" }));
+  const imgs = page.locator("#experience .chroma-mono");
+  await imgs.first().waitFor({ state: "attached" });
+  const srcs = await imgs.evaluateAll((els) => els.map((e) => (e as HTMLImageElement).src));
+  expect(srcs.length).toBeGreaterThanOrEqual(4);
+  for (const s of srcs) expect(s).not.toContain("/images/gallery/");
+  expect(await page.locator("#experience .chroma-media[data-fit='contain']").count()).toBe(srcs.length);
+});

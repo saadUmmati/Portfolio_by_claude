@@ -26,20 +26,17 @@ export const metadata: Metadata = {
     site.name,
   ],
   authors: [{ name: site.name, url: site.url }],
-  alternates: { canonical: "/" },
   openGraph: {
     title: `${site.name} - ${site.title}`,
     description: site.tagline,
     url: site.url,
     siteName: site.name,
     type: "website",
-    images: [{ url: "/images/profile-photo.jpg", alt: `${site.name} - ${site.title}` }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} - ${site.title}`,
     description: site.tagline,
-    images: ["/images/profile-photo.jpg"],
   },
   icons: {
     icon: "/images/profile-image.jpg",

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Clock, ArrowLeft } from "lucide-react";
@@ -7,6 +8,17 @@ import { display } from "@/components/hero/fonts";
 
 export function generateStaticParams() {
   return meetingTypes.filter((m) => m.active).map((m) => ({ slug: m.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const m = meetingTypes.find((x) => x.slug === slug && x.active);
+  if (!m) return {};
+  return {
+    title: `${m.title} (${m.duration})`,
+    description: m.description,
+    alternates: { canonical: `/schedule/${m.slug}` },
+  };
 }
 
 export default async function MeetingTypePage({ params }: { params: Promise<{ slug: string }> }) {

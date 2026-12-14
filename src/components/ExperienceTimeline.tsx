@@ -19,8 +19,12 @@ export default function ExperienceTimeline() {
   const [selected, setSelected] = useState<string | null>(experience[0]?.id ?? null);
 
   const items = useMemo(() => (filter === "All" ? experience : experience.filter((e) => e.categories.includes(filter))), [filter]);
+  // Each card shows the company logo whole on a flat dark or light tile (a letter tile if the logo cannot load).
   const cards: ChromaItem[] = items.map((e, i) => ({
-    image: e.gallery.find((g) => g.src)?.src ?? monogram(e.company.charAt(0).toUpperCase(), i),
+    image: e.logoSrc ?? monogram(e.company.charAt(0).toUpperCase(), i),
+    fit: e.logoSrc ? "contain" : "cover",
+    mediaBg: "white", // the logos come on white squares
+    fallback: monogram(e.company.charAt(0).toUpperCase(), i),
     title: e.company,
     subtitle: `${e.role} · ${e.period}`,
     accent: "#8b5cf6",
@@ -57,7 +61,7 @@ export default function ExperienceTimeline() {
             if (id) setSelected(id);
           }}
         >
-          <ChromaGrid items={cards} columns={3} minCardWidth={260} gap={16} radius={260} softness={0} grayscale={1} dim={0.5} glow={0} borderGlow={0} reveal="spotlight" aspectRatio="4 / 3" cardRadius={24} showInfo frame={false} />
+          <ChromaGrid items={cards} columns={3} minCardWidth={260} gap={16} radius={260} softness={0} grayscale={1} dim={0.5} glow={0} borderGlow={0} reveal="spotlight" aspectRatio="4 / 3" cardRadius={24} showInfo={false} frame={false} />
         </div>
 
         {active && (

@@ -7,7 +7,7 @@ import { display } from "@/components/hero/fonts";
 
 export const metadata: Metadata = {
   title: "Links",
-  description: "All my links in one place.",
+  description: "All my links in one place: projects, services, resume, LinkedIn, GitHub and how to book a call.",
   alternates: { canonical: "/links" },
 };
 

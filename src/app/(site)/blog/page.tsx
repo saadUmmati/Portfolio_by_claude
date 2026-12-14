@@ -5,7 +5,7 @@ import BlogExplorer from "@/components/BlogExplorer";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Insights on AI, automation, and software engineering.",
+  description: "Practical articles on AI agents, automation, on-device AI and freelancing, written from real project experience.",
   alternates: { canonical: "/blog" },
 };
 

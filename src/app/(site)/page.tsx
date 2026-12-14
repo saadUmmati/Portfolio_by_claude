@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import Stats from "@/components/Stats";
 import About from "@/components/About";
@@ -9,6 +10,9 @@ import ClosingCta from "@/components/ClosingCta";
 import LazyFaq from "@/components/LazyFaq";
 import LazyContact from "@/components/LazyContact";
 import { getResumeUrl } from "@/sanity/resume";
+
+// The home page owns the "/" canonical (other pages set their own, so nothing is inherited by mistake).
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function Home() {
   const resumeUrl = await getResumeUrl();

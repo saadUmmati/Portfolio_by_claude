@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { blogPosts, type BlogBlock } from "@/data/blog";
 import { site } from "@/data/site";
+import { breadcrumbLd } from "@/lib/breadcrumb";
 import BlogHeaderArt from "@/components/BlogHeaderArt";
 import BlogSummarizeButton from "@/components/BlogSummarizeButton";
 import BlogCard, { blogCategory } from "@/components/BlogCard";
@@ -58,6 +59,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   return (
     <div className="container-page py-10 sm:py-12 md:py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd([{ name: "Blog", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }])) }} />
       <Link href="/blog" className="cursor-hover inline-flex items-center gap-1.5 font-mono text-label uppercase underline-offset-4 hover:underline">
         &#8592; All articles
       </Link>

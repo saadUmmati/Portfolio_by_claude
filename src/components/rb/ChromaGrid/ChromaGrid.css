@@ -200,3 +200,6 @@ a.chroma-card:focus-visible {
   opacity: var(--chroma-border);
   transition-duration: 0.3s;
 }
+
+/* site addition: logos are shown whole on a flat background */
+.chroma-media[data-fit='contain'] img { object-fit: contain; padding: 8%; box-sizing: border-box; }

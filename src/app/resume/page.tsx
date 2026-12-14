@@ -4,7 +4,7 @@ import { getResumeUrl } from "@/sanity/resume";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: `Resume - ${site.name}`,
+  title: "Resume",
   robots: { index: false, follow: false },
 };
 

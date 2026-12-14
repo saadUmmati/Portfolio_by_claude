@@ -12,6 +12,9 @@ export interface ChromaItem {
   url?: string;
   alt?: string;
   borderColor?: string;
+  fit?: 'cover' | 'contain'; // contain = show a logo whole instead of cropping it
+  mediaBg?: string; // flat background behind a contained logo
+  fallback?: string; // picture to use if image fails to load
 }
 
 export interface ChromaGridProps {
@@ -273,9 +276,9 @@ export const ChromaGrid = ({
           const body = (
             <>
               <span className="chroma-wash" aria-hidden="true" />
-              <div className="chroma-media" data-chroma-area="">
-                <img className="chroma-mono" src={item.image} alt={item.alt ?? item.title ?? ''} loading="lazy" />
-                <img className="chroma-color" src={item.image} alt="" aria-hidden="true" loading="lazy" />
+              <div className="chroma-media" data-chroma-area="" data-fit={item.fit ?? 'cover'} style={item.mediaBg ? { background: item.mediaBg } : undefined}>
+                <img className="chroma-mono" src={item.image} alt={item.alt ?? item.title ?? ''} loading="lazy" onError={(e) => { if (item.fallback && !e.currentTarget.src.startsWith('data:')) e.currentTarget.src = item.fallback; }} />
+                <img className="chroma-color" src={item.image} alt="" aria-hidden="true" loading="lazy" onError={(e) => { if (item.fallback && !e.currentTarget.src.startsWith('data:')) e.currentTarget.src = item.fallback; }} />
                 <span className="chroma-media-rim" aria-hidden="true" />
               </div>
               {showInfo && (item.title || item.subtitle) && (

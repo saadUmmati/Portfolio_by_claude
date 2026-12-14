@@ -6,7 +6,7 @@ import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Testimonials",
-  description: "What clients and colleagues say about working together.",
+  description: "What clients say about working with me on AI, automation and mobile projects, each linked to the project it is about.",
   alternates: { canonical: "/testimonials" },
 };
 

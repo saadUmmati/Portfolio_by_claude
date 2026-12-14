@@ -299,7 +299,7 @@ export const services: Service[] = [
     ],
     gallery: [
       { label: "Sample integration screen", src: "/images/gallery/sample-integration-screen.jpg" },
-      { label: "ClipGallery clustering UI", src: "/images/gallery/clipgallery-clustering-ui.jpg" },
+      { label: "ClipGallery clustering UI", src: "/images/projects/clipgallery/gallery-01.png" },
     ],
   },
 
